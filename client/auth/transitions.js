@@ -62,7 +62,8 @@ class AuthTransitions {
   }
 
   async splashToAuth(splashElement, authElement) {
-    if (this.transitioning) return;
+    if (!splashElement || !authElement) throw new Error('Elementos da transição de login não encontrados.');
+    if (this.transitioning) return false;
     this.transitioning = true;
     splashElement.style.transition = 'all 0.8s cubic-bezier(0.55, 0, 1, 0.45)';
     splashElement.style.opacity = '0';
@@ -71,14 +72,20 @@ class AuthTransitions {
     authElement.style.display = 'flex';
     authElement.style.opacity = '0';
     authElement.style.transform = 'scale(0.95)';
-    setTimeout(() => {
-      splashElement.style.display = 'none';
-      authElement.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
-      authElement.style.opacity = '1';
-      authElement.style.transform = 'scale(1)';
-      this.currentScreen = authElement;
-      this.transitioning = false;
-    }, 500);
+
+    // A Promise só termina quando a tela de abertura realmente foi removida.
+    await new Promise(resolve => {
+      setTimeout(() => {
+        splashElement.style.display = 'none';
+        authElement.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        authElement.style.opacity = '1';
+        authElement.style.transform = 'scale(1)';
+        this.currentScreen = authElement;
+        this.transitioning = false;
+        resolve();
+      }, 500);
+    });
+    return true;
   }
 
   async authToLobby(authElement, lobbyElement) {
