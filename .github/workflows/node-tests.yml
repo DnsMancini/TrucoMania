@@ -20,3 +20,7 @@ jobs:
         run: npm install
       - name: Executar testes
         run: npm test
+      - name: Auditar dependências
+        run: |
+          npm audit --json > npm-audit.json || true
+          node -e "const a=require('./npm-audit.json'); for (const [name,v] of Object.entries(a.vulnerabilities||{})) { console.log(name+' | '+v.severity+' | direct='+v.isDirect+' | range='+v.range+' | fix='+JSON.stringify(v.fixAvailable)); for (const item of v.via||[]) if (typeof item==='object') console.log('  - '+item.title+' | '+item.range+' | '+(item.url||'')); }"
