@@ -169,7 +169,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 - [ ] Revisar as personalidades de bots já existentes.
 - [ ] Criar níveis de dificuldade coerentes (fácil, normal, difícil e especialista).
-- [x] Ajustar decisões de cartas e apostas conforme contexto da partida. (21/12/2026 — corrigida decisão do bot quando parceiro e adversário empatam na maior carta: agora tenta desempatar se houver carta superior disponível, em vez de presumir que o parceiro está ganhando. Dois testes de regressão adicionados; GitHub Actions aprovou 30/30 testes; Render publicou o commit `24e283a` como `Live`.)
+- [~] Ajustar decisões de cartas e apostas conforme contexto da partida. (21/12/2026 — corrigida decisão de carta quando parceiro e adversário empatam na maior força; dois testes passaram na suíte de 30 testes e Render publicou `24e283a` como `Live`. Na revisão de apostas, corrigido também o caso em que um bot precisava responder quando seu parceiro humano estava desconectado: agora o bot usa a própria mão, e o agendamento de respostas encadeadas foi ligado ao servidor. Teste de regressão para esse cenário está em execução no CI; ampliar validação de estratégias e partidas completas.)
 - [ ] Evitar comportamento previsível, injusto ou que revele informação indevida.
 - [ ] Testar bots em partidas completas e registrar taxa de decisões inválidas.
 - [ ] Melhorar feedback visual de turno, placar, pedido de truco e fim de rodada.
