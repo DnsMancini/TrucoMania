@@ -42,8 +42,13 @@ service cloud.firestore {
                     && request.resource.data.nickname.size() >= 3
                     && request.resource.data.nickname.size() <= 15
                     && request.resource.data.nickname.matches('^[A-Za-zÀ-ÿ0-9_ ]+$')
-                    && request.resource.data.avatar is string
-                    && request.resource.data.avatar.size() <= 100
+                    && (
+                      (request.resource.data.avatar is string
+                       && request.resource.data.avatar.size() <= 100)
+                      || (request.resource.data.avatar == null
+                          && request.resource.data.avatarUrl is string
+                          && request.resource.data.avatarUrl.size() <= 2048)
+                    )
                     && (!('avatarUrl' in request.resource.data)
                         || (request.resource.data.avatarUrl is string
                             && request.resource.data.avatarUrl.size() <= 2048));
