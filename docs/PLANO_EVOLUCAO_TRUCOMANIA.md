@@ -107,7 +107,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [~] Unificar a autenticação do Socket.IO e o tratamento de renovação de token. (21/12/2026 — removido o fluxo duplicado injetado por `server/app.js`; renovação de token usa reconexão; logout desconecta. Corrigido também o descarte de eventos protegidos emitidos antes da conexão e a fila agora devolve erro quando a autenticação falha. Testes automatizados cobrem ambos os cenários e passaram; código `2c1dd1e` está `Live`. Ainda falta teste integrado de criação/entrada de sala e reconexão real.)
 - [~] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos. (21/12/2026 — fonte única `shared/firebase-config.json`; cliente consome `/config.js`; servidor e Firebase Admin usam o mesmo projeto; Admin SDK modular v14.7.0. Smoke test no site publicado confirmou resposta de `/config.js`, `projectId=trucomania-fe149` e carregamento antes de `auth/firebase.js`; servidor inicializa sem erro nos logs. Falta validar login e leitura/escrita Firestore com sessão real no navegador.)
 - [x] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores. (21/12/2026 — `server/game-engine.js` mantém a carta real apenas no estado interno; eventos públicos continuam ocultos. Teste automatizado confirmou comparação correta, vencedor da rodada e ausência de naipe/valor no payload público. GitHub Actions `Testes automatizados` concluiu com sucesso; commit de código `f1958b0` publicado no Render como `Live`.)
-- [ ] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração.
+- [~] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração. (21/12/2026 — servidor passou a carregar avatar/nickname do perfil Firestore e distribuir resumo público seguro; mesa atualiza avatares dos quatro jogadores, permite atualização durante a partida e restringe imagens ao Firebase Storage; painel admin agora mostra avatar e nickname. Revisão estática passou; aguardando sintaxe/CI e deploy.)
 - [ ] Revisar login, logout, recuperação de senha e persistência de sessão.
 - [ ] Revisar permissões de jogador e administrador no servidor, sem confiar apenas no cliente.
 - [ ] Revisar mensagens de erro e estados de carregamento para evitar telas travadas.
@@ -123,6 +123,16 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - Teste automatizado adicionado para confirmar comparação de cartas reais, vencedor correto e ausência de naipe/valor nos eventos públicos.
 - Criado `npm test` e workflow `.github/workflows/node-tests.yml` para executar a suíte em pushes e pull requests para `main`.
 - Validação: teste automatizado aprovado no GitHub Actions; commit `f1958b0` publicado no Render (`Live`). Os caminhos de restauração (`gameStateRestore`) continuam enviando mãos/cartas ocultas por `socketHandler-core.js` e `socketHandler.js`, sem expor o estado privado.
+
+
+### Correção em andamento — avatar e nickname — 21/12/2026
+
+- Criado `server/playerProfile.js` para normalizar nickname, emoji e URL de avatar; URLs públicas só são aceitas via HTTPS nos hosts oficiais do Firebase Storage (`firebasestorage.googleapis.com` e `storage.googleapis.com`).
+- A autenticação Socket.IO carrega o perfil salvo em `players/{uid}`; resumos enviados à mesa incluem nome, nickname, avatar e presença, sem expor UID ou e-mail.
+- `handStart`, restauração de partida e `playerStatus` usam o mesmo resumo; atualização de avatar relê o Firestore no servidor e atualiza os quatro jogadores da mesa.
+- `client/game.js` renderiza imagem/emoji para os quatro lugares; CSS que escondia os jogadores/avatares foi corrigido.
+- Painel administrativo agora mostra coluna de avatar e prioriza `nickname` em vez de depender de `displayName`/`name`.
+- Testes adicionados para origem segura de imagens, resumo público, bots, limites de nickname e exibição no jogo/admin. Pendente: sintaxe/CI e deploy.
 
 ## Fase 2 — Motor de jogo e multiplayer confiáveis
 
