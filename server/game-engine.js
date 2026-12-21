@@ -101,11 +101,16 @@ class Game4P {
     if (!this.roundCards[this.currentRound]) this.roundCards[this.currentRound] = new Array(NUM_PLAYERS).fill(null);
     if (this.roundCards[this.currentRound][playerIndex]) return false;
     const played = hand.splice(cardIndex, 1)[0];
-    const publicCard = hidden || this.maoDeFerro ? { hidden: true } : played;
+    const hideCard = hidden || this.maoDeFerro;
+    const publicCard = hideCard ? { hidden: true } : played;
     if (this.offlineActionTimer) { clearTimeout(this.offlineActionTimer); this.offlineActionTimer = null; }
     if (this.playersInRound === 0) this.roundStarter = playerIndex;
-    this.roundCards[this.currentRound][playerIndex] = publicCard; this.playersInRound++;
-    this.emit('cardPlayed', { player: playerIndex, card: publicCard, hidden: publicCard.hidden === true, round: this.currentRound }, 'all');
+
+    // O servidor mantém a carta real para calcular a rodada. A ocultação
+    // acontece somente no evento público enviado aos clientes.
+    this.roundCards[this.currentRound][playerIndex] = played;
+    this.playersInRound++;
+    this.emit('cardPlayed', { player: playerIndex, card: publicCard, hidden: hideCard, round: this.currentRound }, 'all');
     if (this.playersInRound === NUM_PLAYERS) this.resolveRound();
     else { this.currentPlayer = (playerIndex + 3) % NUM_PLAYERS; this.emit('turn', { currentPlayer: this.currentPlayer }, 'all'); this.scheduleOfflineTurn(); }
     return true;
