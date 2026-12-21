@@ -120,3 +120,22 @@ test('bot parceiro responde com a própria mão quando o humano da equipe está 
   assert.deepEqual(game.scores, [9, 0]);
   clearTimers(game);
 });
+
+
+test('progressão completa chega a doze pontos e não permite nova aposta', () => {
+  const { game } = createGame();
+  assert.equal(game.callBet(0, 'truco'), true);
+  assert.equal(game.respondBet(1, 'retruco'), true);
+  assert.equal(game.respondBet(0, 'valenove'), true);
+  assert.equal(game.betState.level, 'valenove');
+  assert.equal(game.betState.responderTeam, 1);
+  assert.equal(game.respondBet(1, 'valedoze'), true);
+  assert.equal(game.betState.level, 'valedoze');
+  assert.equal(game.betState.responderTeam, 0);
+  assert.equal(game.respondBet(0, 'accept'), true);
+  assert.equal(game.handValue, 12);
+  assert.equal(game.betState, null);
+  assert.equal(game.turnStage, 'play');
+  assert.equal(game.callBet(0, 'truco'), false);
+  clearTimers(game);
+});
