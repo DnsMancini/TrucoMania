@@ -116,7 +116,8 @@ test('quatro sockets autenticados iniciam mesa e jogador reconectado recupera es
     const joined = await callbackEvent(sockets[i], 'joinRoom', {
       roomCode, playerName: 'Jogador ' + i
     });
-    assert.equal(joined.roomCode, roomCode);
+    assert.equal(joined.ok, true);
+    assert.equal(joined.pending, true);
   }
 
   const room = rooms.get(roomCode);
