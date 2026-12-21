@@ -1,9 +1,12 @@
 const fs = require('fs');
 const path = require('path');
-const admin = require('firebase-admin');
+const { initializeApp, cert, applicationDefault } = require('firebase-admin/app');
+const { getAuth } = require('firebase-admin/auth');
+const { getFirestore, FieldValue } = require('firebase-admin/firestore');
 const firebaseConfig = require('../shared/firebase-config.json');
 
 let initialized = false;
+let app;
 
 function parseServiceAccountFromEnv() {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
@@ -18,7 +21,6 @@ function parseServiceAccountFromEnv() {
 
 function parseServiceAccountFromFile() {
   const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH || '/etc/secrets/firebase-service-account.json';
-
   const resolvedPath = path.isAbsolute(serviceAccountPath)
     ? serviceAccountPath
     : path.join(__dirname, '..', serviceAccountPath);
@@ -37,29 +39,27 @@ function parseServiceAccountFromFile() {
 }
 
 function initFirebaseAdmin() {
-  if (initialized) return;
+  if (initialized) return app;
 
   const credentials = parseServiceAccountFromEnv() || parseServiceAccountFromFile();
-  const options = {};
+  const options = {
+    credential: credentials ? cert(credentials) : applicationDefault(),
+    projectId: process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId
+  };
 
-  if (credentials) {
-    options.credential = admin.credential.cert(credentials);
-  } else {
-    options.credential = admin.credential.applicationDefault();
-  }
-
-  options.projectId = process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId;
-
-  admin.initializeApp(options);
+  app = initializeApp(options);
   initialized = true;
-  console.log('[admin] Firebase Admin inicializado.');
+  console.log('[admin] Firebase Admin inicializado (API modular).');
+  return app;
 }
 
 initFirebaseAdmin();
 
-const db = admin.firestore();
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 module.exports = {
-  admin,
-  db
+  auth,
+  db,
+  FieldValue
 };
