@@ -109,7 +109,7 @@ test('quatro sockets autenticados iniciam mesa e jogador reconectado recupera es
     const joined = await callbackEvent(sockets[i], 'joinRoom', {
       roomCode, playerName: 'Jogador ' + i
     });
-    assert.equal(joined.ok, true);
+    assert.equal(joined.roomCode, roomCode);
   }
 
   const room = rooms.get(roomCode);
@@ -135,6 +135,10 @@ test('quatro sockets autenticados iniciam mesa e jogador reconectado recupera es
   assert.equal(room.players.filter(player => player.uid === uid).length, 1);
   assert.ok(replacementSocket.last('gameStateRestore'));
   assert.equal(room.game.turnStage, 'play');
+  const restoredCard = room.game.hands[playerIndex][0];
+  const played = await callbackEvent(replacementSocket, 'playCard', restoredCard);
+  assert.equal(played.ok, true, 'jogador reconectado consegue jogar a carta da vez');
+  assert.notEqual(room.game.currentPlayer, playerIndex);
   if (room.game.offlineActionTimer) clearTimeout(room.game.offlineActionTimer);
   for (const timer of room.offlineTimers.values()) clearTimeout(timer);
   room.offlineTimers.clear();
@@ -159,10 +163,8 @@ test('socket desconectado durante aposta agenda fallback e reconexão cancela o 
   for (let i = 1; i < 4; i++) await callbackEvent(sockets[i], 'joinRoom', { roomCode, playerName: 'Jogador ' + i });
   const room = rooms.get(roomCode);
   const challenger = room.game.currentPlayer;
-  assert.equal(await callbackEvent(sockets[challenger], 'callBet', 'truco'), undefined);
-  // O evento callBet é callback-based; usa uma chamada direta com callback explícito para verificar.
   const result = await callbackEvent(sockets[challenger], 'callBet', 'truco');
-  if (!room.game.betState) assert.equal(result?.error, undefined);
+  assert.equal(result.ok, true);
   const responder = room.game.betState.responderTeam;
   const responderIndex = room.players.findIndex((player, index) => index % 2 === responder);
   const oldSocket = sockets[responderIndex];
