@@ -94,7 +94,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 **Objetivo:** fazer o fluxo principal funcionar de forma confiável antes de adicionar novas funcionalidades.
 
 - [x] Corrigir cadastro: campos, validação de e-mail, nickname, senha e confirmação. (21/12/2026 — campo de nickname restaurado e validação HTML do e-mail corrigida em `client/index.html`; revisão do HTML e publicação no Render confirmadas; usuário realizou cadastro com o nickname `dnsmancini`, confirmando o fluxo funcional de cadastro.)
-- [ ] Unificar a autenticação do Socket.IO e o tratamento de renovação de token.
+- [~] Unificar a autenticação do Socket.IO e o tratamento de renovação de token. (21/12/2026 — removido o fluxo duplicado injetado por `server/app.js`; `client/socket-auth.js` passou a desconectar/reconectar para renovar o token e desconectar no logout. Revisão estática concluída; deploy e teste funcional de salas/reconexão ainda pendentes.)
 - [ ] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos.
 - [ ] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores.
 - [ ] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração.
@@ -251,6 +251,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 |---|---|---|---|---|
 | 21/12/2026 | Fase 0 — levantamento inicial | Análise anterior do repositório | Revisão inicial registrada na conversa; revalidação pendente | Levantamento inicial concluído |
 | 21/12/2026 | Fase 1 — correção do cadastro | `client/index.html` e plano mestre | Revisão HTML, deploy Render `live` e cadastro funcional confirmado pelo usuário (`dnsmancini`) | Cadastro corrigido e validado funcionalmente |
+| 21/12/2026 | Fase 1 — autenticação Socket.IO | `server/app.js`, `client/socket-auth.js` | Revisão estática confirmou um único fluxo de autenticação; deploy Render iniciado/na fila, sem teste funcional ainda | Correção implementada; aguardando deploy e validação |
 
 ## Decisões atuais do projeto
 
