@@ -39,7 +39,6 @@
   #hand3 { right:118px; top:50%; transform:translateY(-50%); }
   #mao { bottom:24px; left:50%; transform:translateX(-50%); padding-bottom:0; }
   .player { display:flex !important; z-index:2050; font-size:17px; font-weight:800; text-shadow:0 2px 4px rgba(0,0,0,.85); }
-  .player .avatar { display:none !important; }
   #p0 { left:50%; bottom:118px; transform:translateX(-50%); }
   #p1 { left:28px; top:50%; transform:translateY(-50%); }
   #p2 { top:22px; left:50%; transform:translateX(-50%); }
