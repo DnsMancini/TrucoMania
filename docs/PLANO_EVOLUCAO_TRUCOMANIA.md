@@ -235,7 +235,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [ ] Revisar logs, auditoria e alertas sem registrar senhas, tokens ou dados sensíveis.
 - [ ] Revisar validação de entradas, rate limiting, CORS, sessões e proteção contra abuso.
 - [ ] Revisar regras e permissões do Firebase/Firestore/Storage.
-- [~] Corrigir vulnerabilidades conhecidas nas dependências sem atualizações forçadas. (21/12/2026 — auditoria identificou 22 vulnerabilidades; `firebase-admin` atualizado para 14.7.0 com migração da API legada para modular; CI passou a aplicar somente correções compatíveis e registrar o relatório residual. Aguardando CI, lockfile atualizado, testes e nova contagem.)
+- [x] Corrigir vulnerabilidades conhecidas nas dependências sem atualizações forçadas. (21/12/2026 — `firebase-admin` atualizado para 14.7.0 com migração para API modular; dependência `firebase` do Node removida por não ser usada pelo backend; `qs` atualizado por override compatível; `npm audit fix` sem `--force` atualizou transitivas e lockfile. GitHub Actions e build Render confirmaram **0 vulnerabilidades**; testes automatizados passaram; commit `4e41909` publicado como `Live`.)
 - [~] Criar testes automatizados para fluxos críticos e configurar CI. (21/12/2026 — criado workflow GitHub Actions e testes iniciais para mão de ferro e exports modulares do Firebase Admin; ampliar cobertura para autenticação, regras de aposta e integração de salas.)
 - [ ] Definir monitoramento de disponibilidade, erros, latência e uso de recursos.
 - [ ] Definir política de backup e recuperação.
@@ -271,7 +271,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - Render está usando Node.js 24.14.1 e o workflow usa Node.js 22, ambos compatíveis com o requisito da versão 14.
 - `server/firebaseAdmin.js`, `server/adminRoutes.js` e `server/socketHandler-core.js` foram migrados para `initializeApp`, `cert`, `applicationDefault`, `getAuth`, `getFirestore` e `FieldValue` modulares.
 - O workflow foi ajustado para aplicar apenas `npm audit fix` (sem `--force`), executar testes, auditar novamente e salvar o `package-lock.json` atualizado quando houver mudanças.
-- Pendente: confirmar CI verde após a migração, conferir a nova auditoria, validar o deploy e exercitar autenticação/Firestore. Não declarar segurança concluída apenas por ausência de erros de build.
+- Validação concluída: GitHub Actions passou nos dois testes; `npm audit` retornou 0 vulnerabilidades; Render instalou 226 pacotes, registrou 0 vulnerabilidades, inicializou Firebase Admin modular e publicou o commit `4e41909` como `Live`. A validação de login e chamadas Firestore pelo navegador permanece na tarefa de configuração Firebase.
 
 ## Registro de execução e revisões
 
@@ -282,6 +282,8 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 0 — levantamento inicial | Análise anterior do repositório | Revisão inicial registrada na conversa; revalidação pendente | Levantamento inicial concluído |
 | 21/12/2026 | Fase 1 — correção do cadastro | `client/index.html` e plano mestre | Revisão HTML, deploy Render `live` e cadastro funcional confirmado pelo usuário (`dnsmancini`) | Cadastro corrigido e validado funcionalmente |
 | 21/12/2026 | Fase 1 — autenticação Socket.IO | `server/app.js`, `client/socket-auth.js` | Revisão estática confirmou um único fluxo de autenticação; deploy Render iniciado/na fila, sem teste funcional ainda | Correção implementada; aguardando deploy e validação |
+| 21/12/2026 | Fase 1 — mão de ferro | `server/game-engine.js`, `tests/mao-de-ferro.test.js`, `.github/workflows/node-tests.yml` | Teste automatizado aprovou cartas reais no servidor, vencedor correto e payload público oculto; Render `Live` | Correção concluída e validada |
+| 21/12/2026 | Fase 8 — dependências e segurança | `package.json`, `package-lock.json`, `server/firebaseAdmin.js`, `server/adminRoutes.js`, `server/socketHandler-core.js`, CI | Migração Firebase Admin modular; `npm audit` = 0 vulnerabilidades; 2 testes passaram; Render `Live` no commit `4e41909` | Dependências corrigidas e lockfile publicado |
 
 ## Decisões atuais do projeto
 
