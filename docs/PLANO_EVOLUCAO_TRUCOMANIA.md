@@ -149,6 +149,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 - [ ] Documentar regras implementadas: distribuição, ordem de jogo, rodadas, pontuação, empate, mão de 11 e mão de ferro.
 - [x] Corrigir e testar o desempate da terceira rodada: se cada dupla venceu uma das duas primeiras e a terceira empata, vence quem ganhou a primeira. (21/12/2026 — regra corrigida em `server/game-engine.js`; 3 testes cobrem primeira vitória, três empates e vencedor da terceira rodada; CI passou com 23 testes; commit `161c7ed` publicado no Render como `Live`.)
+- [~] Corrigir quem abre a próxima rodada quando parceiros empatam com a maior carta: deve ser o primeiro deles na ordem de jogo. (21/12/2026 — motor agora percorre a ordem real a partir de `roundStarter`; teste específico criado; aguardando CI e deploy.)
 - [~] Criar testes automatizados para regras e situações-limite. (21/12/2026 — 23 testes no CI cobrem mão de ferro, desempate, perfil, Storage/Firestore, fila Socket.IO e atomicidade administrativa; ainda ampliar para fluxo completo de apostas, quatro jogadores e reconexão.)
 - [ ] Validar apostas de truco, retruco, seis, nove e doze.
 - [ ] Validar encerramento, abandono, desconexão, reconexão e substituição por bot.
