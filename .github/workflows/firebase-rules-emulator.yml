@@ -23,7 +23,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: '25'
       - name: Instalar ferramentas isoladas para os testes
         run: npm install --no-save --package-lock=false @firebase/rules-unit-testing firebase firebase-tools
       - name: Executar regras no emulador Firestore e Storage
