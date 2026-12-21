@@ -9,7 +9,7 @@ const htmlSource = fs.readFileSync(path.join(root, 'client/index.html'), 'utf8')
 
 test('auth startup does not register a second unguarded Firebase observer', () => {
   assert.equal(
-    /^\\s*auth\\.onAuthStateChanged\\s*\\(/m.test(authSource),
+    /^\s*auth\.onAuthStateChanged\s*\(/m.test(authSource),
     false,
     'A restauração inicial deve ser controlada apenas por initAuthFlow().'
   );
