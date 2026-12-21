@@ -86,28 +86,60 @@ class Game4P extends BaseGame4P {
   }
 
   scheduleOfflineResponse() {
-    if (this.checkBotTurn && this.betState) {
-      const team = this.betState.responderTeam;
-      const teamPlayers = [team, team + 2];
-      const hasBotResponder = teamPlayers.some(index => this.players[index]?.isBot);
-      const hasOnlineHumanResponder = teamPlayers.some(index => this.players[index] && !this.players[index].isBot && this.players[index].online !== false);
-      if (hasBotResponder && hasOnlineHumanResponder) return;
-    }
-
     if (this.turnStage !== 'respond' || !this.betState) return;
     if (this.offlineActionTimer) clearTimeout(this.offlineActionTimer);
 
-    const team = this.betState.responderTeam;
-    const teamPlayers = [team, team + 2];
+    const responderTeam = this.betState.responderTeam;
+    const teamPlayers = [responderTeam, responderTeam + 2];
+    const botResponder = teamPlayers.find(index => this.players[index]?.isBot);
     const humanPlayers = teamPlayers.filter(index => this.players[index] && !this.players[index].isBot);
+    const hasOnlineHumanResponder = humanPlayers.some(index => this.players[index].online !== false);
+
+    // Se o parceiro humano está desconectado, o bot da mesma equipe precisa
+    // responder usando a própria mão, sem assumir as cartas do parceiro.
+    if (botResponder !== undefined && humanPlayers.length > 0 && !hasOnlineHumanResponder) {
+      const pendingBet = this.betState;
+      this.offlineActionTimer = setTimeout(() => {
+        this.offlineActionTimer = null;
+        if (this.turnStage !== 'respond' || this.betState !== pendingBet) return;
+        const bot = this.players[botResponder];
+        if (!bot?.isBot) return;
+        const context = {
+          hand: this.hands[botResponder] || [],
+          vira: this.vira,
+          handValue: this.handValue,
+          maoDe11: this.maoDe11,
+          betState: this.betState,
+          playerIndex: botResponder,
+          scores: this.scores,
+          setWins: this.setWins,
+          roundWins: this.roundWins,
+          currentRound: this.currentRound,
+          roundCards: this.roundCards,
+          turnStage: this.turnStage,
+          style: bot.style
+        };
+        const action = chooseBotBet(context.hand, this.vira?.rank, pendingBet.level, context);
+        if (action) {
+          this.respondBet(botResponder, action);
+          this.checkBotResponse?.();
+          this.checkBotTurn?.();
+        }
+      }, 700);
+      return;
+    }
+
+    // Com um humano conectado na equipe, a decisão continua sendo dele.
+    if (botResponder !== undefined && hasOnlineHumanResponder) return;
     if (humanPlayers.length === 0) return;
 
     const responsePlayer = humanPlayers.find(index => this.players[index].online === false);
     if (responsePlayer === undefined) return;
     const responsePlayerId = this.players[responsePlayer]?.id;
+    const pendingBet = this.betState;
     this.offlineActionTimer = setTimeout(() => {
       this.offlineActionTimer = null;
-      if (this.turnStage !== 'respond' || !this.betState) return;
+      if (this.turnStage !== 'respond' || this.betState !== pendingBet) return;
       const p = this.players[responsePlayer];
       if (!p || p.isBot || p.id !== responsePlayerId || p.online !== false) return;
       const context = {
@@ -125,7 +157,7 @@ class Game4P extends BaseGame4P {
         turnStage: this.turnStage,
         style: p.style
       };
-      const action = chooseBotBet(context.hand, this.vira?.rank, this.betState.level, context);
+      const action = chooseBotBet(context.hand, this.vira?.rank, pendingBet.level, context);
       if (action) this.respondBet(responsePlayer, action);
     }, DECISION_TIMEOUT);
   }
