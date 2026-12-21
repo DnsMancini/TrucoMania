@@ -7,6 +7,13 @@ const firebasePath = require.resolve('../server/firebaseAdmin');
 const corePath = require.resolve('../server/socketHandler-core');
 const profilePath = require.resolve('../server/playerProfile');
 
+const originalSetTimeout = global.setTimeout;
+global.setTimeout = (callback, delay, ...args) => {
+  const timer = originalSetTimeout(callback, delay, ...args);
+  if (delay >= 90000 && typeof timer.unref === 'function') timer.unref();
+  return timer;
+};
+
 const fakePlayers = new Map();
 const fakeAuth = {
   async verifyIdToken(token) {
