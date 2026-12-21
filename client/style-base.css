@@ -57,10 +57,9 @@ body { margin: 0; background: #0b0b0b; font-family: Arial, sans-serif; color: wh
   #hand1{left:calc(50% - (var(--table-size)/2) - 16px);} #hand3{right:calc(50% - (var(--table-size)/2) - 16px);} #hand2{top:calc(50% - (var(--table-size)/2) - 8px);} #mao{bottom:max(8px,var(--safe-bottom));}
 }
 
-/* Os avatares ficam ocultos; os nomes permanecem visíveis. */
+/* Jogadores com avatar e nome visíveis em telas grandes. */
 @media (min-width:769px) {
-  .player { display:flex !important; z-index:2050; font-size:17px; font-weight:800; text-shadow:0 2px 4px rgba(0,0,0,.85); }
-  .player .avatar { display:none !important; }
+  .player { display:flex !important; z-index:2050; font-size:15px; font-weight:800; text-shadow:0 2px 4px rgba(0,0,0,.85); }
   #p0{left:50%;bottom:118px;transform:translateX(-50%);} #p1{left:28px;top:50%;transform:translateY(-50%);} #p2{top:22px;left:50%;transform:translateX(-50%);} #p3{right:28px;top:50%;transform:translateY(-50%);}
   #p0 .name,#p1 .name,#p2 .name,#p3 .name{margin:0;}
   #painelEventosPartida{top:34px;right:28px;left:auto;width:300px;} .evento-partida{padding:7px 10px;border-radius:8px;font-size:13px;line-height:1.2;background:rgba(5,10,8,.78);box-shadow:0 5px 16px rgba(0,0,0,.3);}
