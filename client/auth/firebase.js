@@ -1,18 +1,15 @@
 // =============================================
-// TRUCOMANIA FIREBASE - MODO ONLINE (100% Firebase)
+// TRUCOMANIA FIREBASE - CONFIGURAÇÃO CENTRALIZADA
 // =============================================
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAbuVNRLpOHoYEr8m8QHK2SqJ4oMn-7GAQ",
-  authDomain: "trucomania-fe149.firebaseapp.com",
-  projectId: "trucomania-fe149",
-  storageBucket: "trucomania-fe149.firebasestorage.app",
-  messagingSenderId: "838967045086",
-  appId: "1:838967045086:web:bdb65c50d95c48b804cb4f",
-  measurementId: "G-FZQS567CEF"
-};
+const firebaseConfig = window.__TRUCOMANIA_CONFIG__?.firebaseConfig;
 
-console.log('[FIREBASE] Verificando configuração...');
+if (!firebaseConfig || !firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.projectId || !firebaseConfig.appId) {
+  console.error('[FIREBASE] Configuração pública ausente ou incompleta em /config.js');
+  throw new Error('Configuração do Firebase indisponível. Atualize a página ou contate o suporte.');
+}
+
+console.log('[FIREBASE] Verificando configuração do projeto:', firebaseConfig.projectId);
 
 // =============================================
 // INICIALIZAÇÃO FIREBASE
@@ -23,17 +20,17 @@ let db;
 let storage;
 
 try {
-  firebase.initializeApp(firebaseConfig);
-  console.log('[FIREBASE] App inicializado com sucesso');
-  
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+
   auth = firebase.auth();
   db = firebase.firestore();
   storage = firebase.storage();
-  
+
+  console.log('[FIREBASE] App inicializado com sucesso');
   console.log('[FIREBASE] Modo ONLINE ativo');
 } catch (e) {
   console.error('[FIREBASE] ERRO FATAL ao inicializar Firebase:', e.message);
-  throw new Error('Falha na inicialização do Firebase. Verifique as credenciais.');
+  throw new Error('Falha na inicialização do Firebase. Verifique a configuração do projeto.');
 }
 
 // Atribuir às variáveis globais
