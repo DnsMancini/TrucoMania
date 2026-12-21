@@ -89,13 +89,23 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - P2: completar convites/chat, ranking e loja; planejar persistência de salas e presença para reinícios/múltiplas instâncias.
 - Não alterar nem marcar itens como concluídos apenas com base nesta inspeção estática. A próxima revisão deve executar a aplicação e reproduzir os defeitos antes de implementar as correções.
 
+
+### Correção em andamento — configuração Firebase — 21/12/2026
+
+- Fonte pública única criada em `shared/firebase-config.json`.
+- `server/app.js` publica a configuração central em `/config.js`, permitindo sobrescrita por variáveis de ambiente sem devolver valores vazios quando não configuradas.
+- `client/auth/firebase.js` deixou de inicializar com configuração fixa e agora usa a configuração entregue pelo servidor, validando os campos essenciais.
+- `server/firebaseAdmin.js` usa o mesmo `projectId` central como padrão, mantendo `FIREBASE_PROJECT_ID` como sobrescrita.
+- Revisão estática: 7 verificações aprovadas, incluindo ordem de carregamento de `/config.js` antes de `auth/firebase.js`.
+- Pendente: confirmar deploy `Live`, resposta real de `/config.js`, inicialização Firebase no navegador e login/acesso aos dados. Não marcar concluído antes dessas verificações.
+
 ## Fase 1 — Recuperação e correções críticas
 
 **Objetivo:** fazer o fluxo principal funcionar de forma confiável antes de adicionar novas funcionalidades.
 
 - [x] Corrigir cadastro: campos, validação de e-mail, nickname, senha e confirmação. (21/12/2026 — campo de nickname restaurado e validação HTML do e-mail corrigida em `client/index.html`; revisão do HTML e publicação no Render confirmadas; usuário realizou cadastro com o nickname `dnsmancini`, confirmando o fluxo funcional de cadastro.)
 - [~] Unificar a autenticação do Socket.IO e o tratamento de renovação de token. (21/12/2026 — removido o fluxo duplicado injetado por `server/app.js`; `client/socket-auth.js` passou a desconectar/reconectar para renovar o token e desconectar no logout. Revisão estática concluída; deploy e teste funcional de salas/reconexão ainda pendentes.)
-- [ ] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos.
+- [~] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos. (21/12/2026 — criada fonte única `shared/firebase-config.json`; cliente passou a consumir `/config.js`; servidor e Firebase Admin usam o mesmo projeto, com variáveis de ambiente como sobrescrita. Revisão estática aprovada; deploy e teste funcional ainda pendentes.)
 - [ ] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores.
 - [ ] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração.
 - [ ] Revisar login, logout, recuperação de senha e persistência de sessão.
