@@ -1,0 +1,28 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+
+const root = path.resolve(__dirname, '..');
+const authSource = fs.readFileSync(path.join(root, 'client/auth/auth.js'), 'utf8');
+const htmlSource = fs.readFileSync(path.join(root, 'client/index.html'), 'utf8');
+
+test('auth startup does not register a second unguarded Firebase observer', () => {
+  assert.equal(
+    authSource.includes('auth.onAuthStateChanged'),
+    false,
+    'A restauração inicial deve ser controlada apenas por initAuthFlow().'
+  );
+});
+
+test('DOMContentLoaded always starts the guarded authentication flow', () => {
+  assert.match(
+    authSource,
+    /document\.addEventListener\('DOMContentLoaded',[\s\S]*?initAuthFlow\(\)/
+  );
+  assert.match(authSource, /typeof firebase === 'undefined' \|\| typeof auth === 'undefined'/);
+});
+
+test('auth script URL is versioned to bypass the previously cached startup code', () => {
+  assert.match(htmlSource, /auth\/auth\.js\?v=3/);
+});
