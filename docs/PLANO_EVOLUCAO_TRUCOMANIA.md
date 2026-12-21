@@ -154,7 +154,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [ ] Validar apostas de truco, retruco, seis, nove e doze.
 - [ ] Validar encerramento, abandono, desconexão, reconexão e substituição por bot.
 - [ ] Garantir que cartas, pontuação e resultado sejam calculados exclusivamente no servidor.
-- [~] Garantir que o cliente não controle a ocultação das cartas fora da mão de ferro. (21/12/2026 — identificado que `playCard()` aceitava `hidden: true` junto de uma carta válida, permitindo esconder carta fora da regra; servidor agora decide a visibilidade exclusivamente por `maoDeFerro`; teste de regressão adicionado. CI e deploy desta correção pendentes.)
+- [x] Garantir que o cliente não controle a ocultação das cartas fora da mão de ferro. (21/12/2026 — identificado que `playCard()` aceitava `hidden: true` junto de uma carta válida, permitindo esconder carta fora da regra; servidor agora decide a visibilidade exclusivamente por `maoDeFerro`; teste de regressão aprovado. GitHub Actions passou com 31/31 testes e Render publicou o commit `a816ce6` como `Live`.)
 - [ ] Impedir ações duplicadas, fora de turno ou incompatíveis com o estado da partida.
 - [ ] Revisar sincronização dos quatro jogadores e tratamento de latência.
 - [ ] Definir o comportamento de salas após reinício do processo no Render.
