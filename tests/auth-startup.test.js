@@ -32,3 +32,11 @@ test('restored Firebase session hides splash before entering the lobby', () => {
   assert.match(enterLobbyBody, /splashScreen\.style\.display\s*=\s*'none'/);
   assert.match(enterLobbyBody, /splashScreen\.style\.opacity\s*=\s*'0'/);
 });
+
+
+test('perfil restaurado normaliza nickname para respeitar as regras de criação do Firestore', () => {
+  assert.match(authSource, /function normalizarNicknamePerfil\(value\)/);
+  assert.match(authSource, /\.slice\(0, 15\)/);
+  assert.match(authSource, /candidate\.length >= 3 \? candidate : 'Jogador'/);
+  assert.match(authSource, /const nickname = normalizarNicknamePerfil\(user\.displayName \|\| emailNome \|\| 'Jogador'\)/);
+});
