@@ -140,7 +140,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - O repositório não tinha `storage.rules`, `firebase.json` nem `.firebaserc`; portanto, as regras efetivamente ativas no console não podiam ser verificadas nem reproduzidas pelo código.
 - Criado `storage.rules` alinhado ao upload atual: somente `avatars/{uid}.jpg`; leitura individual para usuários autenticados; listagem bloqueada; criação/substituição exige dono, JPEG, até 2 MB e metadata `uploadedBy` igual ao UID; remoção apenas pelo dono; todo o restante negado.
 - Criados `firebase.json` apontando para `firestore.rules` e `storage.rules`, e `.firebaserc` com projeto padrão `trucomania-fe149`.
-- Testes estáticos adicionados para confirmar caminho, limites, metadata, bloqueio de listagem e projeto configurado.
+- Testes estáticos adicionados para confirmar caminho, limites, metadata, bloqueio de listagem, projeto configurado e proteção de saldo no Firestore; suíte total chegou a 18 testes aprovados e `npm audit` permanece em 0.
 - Importante: isso versiona a configuração desejada, mas ainda não altera as regras ativas no Firebase. A publicação depende de autenticação Firebase CLI/plugin; não afirmar que o Storage em produção já está protegido por essas regras.
 
 ## Fase 2 — Motor de jogo e multiplayer confiáveis
@@ -253,7 +253,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [ ] Corrigir indicadores e fontes de dados inconsistentes entre usuários, jogadores e partidas.
 - [ ] Revisar logs, auditoria e alertas sem registrar senhas, tokens ou dados sensíveis.
 - [ ] Revisar validação de entradas, rate limiting, CORS, sessões e proteção contra abuso.
-- [~] Revisar regras e permissões do Firebase/Firestore/Storage. (21/12/2026 — Firestore rules revisadas; criada `storage.rules` restritiva para avatar, `firebase.json` e `.firebaserc` para versionar o deploy. Testes estáticos aprovados; regras ainda não foram aplicadas ao projeto Firebase, pois não há sessão/credencial de deploy disponível neste ambiente.)
+- [~] Revisar regras e permissões do Firebase/Firestore/Storage. (21/12/2026 — Firestore rules revisadas e cobertas por testes; criada `storage.rules` restritiva para avatar, `firebase.json` e `.firebaserc` para versionar o deploy. CI passou com 18 testes e `npm audit` em 0 vulnerabilidades; Render `Live`. As regras ainda não foram aplicadas ao projeto Firebase, pois não há sessão/credencial de deploy disponível neste ambiente.)
 - [x] Corrigir vulnerabilidades conhecidas nas dependências sem atualizações forçadas. (21/12/2026 — `firebase-admin` atualizado para 14.7.0 com migração para API modular; dependência `firebase` do Node removida por não ser usada pelo backend; `qs` atualizado por override compatível; `npm audit fix` sem `--force` atualizou transitivas e lockfile. GitHub Actions e build Render confirmaram **0 vulnerabilidades**; testes automatizados passaram; commit `4e41909` publicado como `Live`.)
 - [~] Criar testes automatizados para fluxos críticos e configurar CI. (21/12/2026 — criado workflow GitHub Actions e testes iniciais para mão de ferro e exports modulares do Firebase Admin; ampliar cobertura para autenticação, regras de aposta e integração de salas.)
 - [ ] Definir monitoramento de disponibilidade, erros, latência e uso de recursos.
@@ -307,6 +307,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 1 — smoke test Firebase | `tests/live-config-smoke.test.js`, CI | Site publicado respondeu `/config.js`; projeto Firebase e ordem de scripts confirmados; total de 5 testes passou e auditoria ficou em 0 vulnerabilidades | Configuração publicada confirmada; login/Firestore real pendente |
 | 21/12/2026 | Fase 1 — perfil/avatar na mesa e admin | `server/playerProfile.js`, `server/socketHandler-core.js`, `server/game-engine.js`, `client/game.js`, `client/admin.js`, CSS, testes | 12 testes passaram; `node --check` validou scripts; URLs restritas ao Firebase Storage; Render `Live` no commit `4b8de15` | Implementado e publicado; inspeção visual na validação final |
 | 21/12/2026 | Fase 8 — regras Firebase Storage | `storage.rules`, `firebase.json`, `.firebaserc`, `tests/storage-rules.test.js` | Regras alinhadas ao upload de avatar e 3 testes estáticos adicionados; aplicação no projeto Firebase ainda não confirmada | Versionado; aguarda deploy de regras |
+| 21/12/2026 | Fase 8 — regras Firestore | `firestore.rules`, `tests/firestore-rules.test.js` | Testes confirmaram leitura privada e bloqueio de alterações de moedas/gems/rank/estatísticas; suíte total 18 testes, CI verde | Revisado e coberto; deploy Firebase permanece pendente |
 
 ## Decisões atuais do projeto
 
