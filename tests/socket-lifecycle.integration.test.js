@@ -8,7 +8,9 @@ const corePath = require.resolve('../server/socketHandler-core');
 const profilePath = require.resolve('../server/playerProfile');
 
 const originalSetTimeout = global.setTimeout;
+const capturedOfflineTimeouts = [];
 global.setTimeout = (callback, delay, ...args) => {
+  if (delay === 90000) capturedOfflineTimeouts.push(callback);
   const timer = originalSetTimeout(callback, delay, ...args);
   if (delay >= 90000 && typeof timer.unref === 'function') timer.unref();
   return timer;
@@ -188,5 +190,49 @@ test('socket desconectado durante aposta agenda fallback e reconexão cancela o 
   for (const timer of room.offlineTimers.values()) clearTimeout(timer);
   room.offlineTimers.clear();
   room.game.cancelTimers?.();
+  rooms.delete(roomCode);
+});
+
+
+test('jogador desconectado vira bot após timeout de 90s sem duplicar assento', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const sockets = [];
+  for (let i = 0; i < 4; i++) {
+    const socket = new FakeSocket('timeout-socket-' + i);
+    io.connect(socket);
+    await callbackEvent(socket, 'authenticate', 'token-timeout-user-' + i);
+    sockets.push(socket);
+  }
+  const created = await callbackEvent(sockets[0], 'createRoom', {
+    playerName: 'Timeout 0', options: { fillWithBots: false, visibility: 'private' }
+  });
+  const roomCode = created.roomCode;
+  for (let i = 1; i < 4; i++) {
+    await callbackEvent(sockets[i], 'joinRoom', { roomCode, playerName: 'Timeout ' + i });
+  }
+  const room = rooms.get(roomCode);
+  const index = room.game.currentPlayer;
+  const player = room.players[index];
+  const oldSocketId = player.id;
+  const before = capturedOfflineTimeouts.length;
+  sockets[index].disconnect();
+  const timeoutCallback = capturedOfflineTimeouts[before];
+  assert.equal(typeof timeoutCallback, 'function', 'capturado timeout de 90 segundos');
+  assert.equal(room.players[index].online, false);
+  assert.equal(room.players[index].pendingReplace, true);
+
+  timeoutCallback();
+
+  assert.equal(room.players[index].isBot, true, 'assento substituído por bot');
+  assert.equal(room.players[index].online, true);
+  assert.notEqual(room.players[index].id, oldSocketId);
+  assert.equal(room.players.filter(p => p.uid === player.uid).length, 0, 'jogador desconectado não duplicado');
+  assert.equal(room.players.length, 4, 'mesa mantém exatamente quatro assentos');
+  assert.ok(room.game, 'partida segue ativa');
+  for (const timer of room.offlineTimers.values()) clearTimeout(timer);
+  room.offlineTimers.clear();
+  room.game.cancelTimers?.();
+  if (room.game.offlineActionTimer) clearTimeout(room.game.offlineActionTimer);
   rooms.delete(roomCode);
 });
