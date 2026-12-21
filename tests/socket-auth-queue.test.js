@@ -54,7 +54,7 @@ test('evento protegido emitido antes da conexão aguarda autenticação e é env
   socket.connected = true;
   await bridge.handlers.connect();
 
-  assert.deepEqual(bridge.emitted, ['authenticate', 'createRoom']);
+  assert.deepEqual(bridge.emitted, ['authenticate', 'createRoom', 'getRooms']);
   assert.equal(socket.__trucoManiaAuthenticated, true);
 });
 
