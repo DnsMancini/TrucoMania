@@ -38,6 +38,14 @@ test('Mão de 11 não toma decisão automática enquanto há humano online na eq
   const end = gameSource.indexOf('scheduleOfflineResponse()', start);
   const method = gameSource.slice(start, end);
   assert.match(method, /humanPlayers\.some\(index => this\.players\[index\]\.online !== false\)\) return/);
-  assert.match(method, /this\.players\[decisionPlayer\]\.online !== false\) return/);
+  assert.match(method, /humanPlayers\.find\(index => this\.players\[index\]\.online === false\)/);
   assert.match(method, /player\.online !== false\) return/);
+});
+
+
+test('bot não toma decisão da Mão de 11 quando o parceiro humano está online', () => {
+  const start = socketCore.indexOf('function checkBotResponse');
+  const end = socketCore.indexOf('function processPendingJoins', start);
+  const method = socketCore.slice(start, end);
+  assert.match(method, /teamPlayers\.some\(index=>room\.players\[index\]&&!room\.players\[index\]\.isBot&&room\.players\[index\]\.online!==false\)\)return/);
 });
