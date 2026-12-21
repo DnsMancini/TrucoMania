@@ -106,7 +106,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [x] Corrigir cadastro: campos, validação de e-mail, nickname, senha e confirmação. (21/12/2026 — campo de nickname restaurado e validação HTML do e-mail corrigida em `client/index.html`; revisão do HTML e publicação no Render confirmadas; usuário realizou cadastro com o nickname `dnsmancini`, confirmando o fluxo funcional de cadastro.)
 - [~] Unificar a autenticação do Socket.IO e o tratamento de renovação de token. (21/12/2026 — removido o fluxo duplicado injetado por `server/app.js`; `client/socket-auth.js` passou a desconectar/reconectar para renovar o token e desconectar no logout. Revisão estática concluída; deploy e teste funcional de salas/reconexão ainda pendentes.)
 - [~] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos. (21/12/2026 — criada fonte única `shared/firebase-config.json`; cliente passou a consumir `/config.js`; servidor e Firebase Admin usam o mesmo projeto, com variáveis de ambiente como sobrescrita. Revisão estática aprovada; deploy e teste funcional ainda pendentes.)
-- [~] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores. (21/12/2026 — `server/game-engine.js` agora guarda a carta real em `roundCards` e emite somente `{ hidden: true }` aos clientes; criada cobertura em `tests/mao-de-ferro.test.js`, comando `npm test` e workflow GitHub Actions. Aguardando execução do CI; revisar reconexão/estado restaurado e validar resultado da rodada antes de concluir.)
+- [x] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores. (21/12/2026 — `server/game-engine.js` mantém a carta real apenas no estado interno; eventos públicos continuam ocultos. Teste automatizado confirmou comparação correta, vencedor da rodada e ausência de naipe/valor no payload público. GitHub Actions `Testes automatizados` concluiu com sucesso; commit de código `f1958b0` publicado no Render como `Live`.)
 - [ ] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração.
 - [ ] Revisar login, logout, recuperação de senha e persistência de sessão.
 - [ ] Revisar permissões de jogador e administrador no servidor, sem confiar apenas no cliente.
@@ -122,7 +122,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - Correção: o estado privado do servidor mantém as cartas efetivamente jogadas; o evento `cardPlayed` continua enviando apenas a representação oculta durante a mão de ferro.
 - Teste automatizado adicionado para confirmar comparação de cartas reais, vencedor correto e ausência de naipe/valor nos eventos públicos.
 - Criado `npm test` e workflow `.github/workflows/node-tests.yml` para executar a suíte em pushes e pull requests para `main`.
-- Pendente: resultado do CI, revisar todos os caminhos de restauração/reconexão e validar deploy. Não marcar concluído antes disso.
+- Validação: teste automatizado aprovado no GitHub Actions; commit `f1958b0` publicado no Render (`Live`). Os caminhos de restauração (`gameStateRestore`) continuam enviando mãos/cartas ocultas por `socketHandler-core.js` e `socketHandler.js`, sem expor o estado privado.
 
 ## Fase 2 — Motor de jogo e multiplayer confiáveis
 
