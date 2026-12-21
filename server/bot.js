@@ -150,7 +150,17 @@ function chooseCard(hand, viraRank, context = {}) {
   const strongestOnTable = currentRoundCards.reduce((max, card) => card && !card.hidden ? Math.max(max, cardStrength(card, viraRank)) : max, -Infinity);
   const teammateIndex = (playerIndex + 2) % 4;
   const teammateCard = currentRoundCards[teammateIndex] || null;
-  const teammateWinning = Boolean(teammateCard && !teammateCard.hidden && cardStrength(teammateCard, viraRank) === strongestOnTable);
+  const teammateStrength = teammateCard && !teammateCard.hidden ? cardStrength(teammateCard, viraRank) : -Infinity;
+  // O parceiro só está efetivamente ganhando se nenhuma carta adversária
+  // também estiver empatada na maior força. Um empate entre equipes ainda
+  // pode ser desfeito pelo jogador atual, então não descarte automaticamente.
+  const strongestTeams = currentRoundCards.reduce((teams, card, index) => {
+    if (card && !card.hidden && cardStrength(card, viraRank) === strongestOnTable) teams.add(index % 2);
+    return teams;
+  }, new Set());
+  const teammateWinning = Boolean(
+    teammateStrength === strongestOnTable && strongestTeams.size === 1 && strongestTeams.has(team)
+  );
   const beatingCards = validCards.filter(item => item.strength > strongestOnTable).sort((a, b) => a.strength - b.strength);
   const sortedAsc = validCards.slice().sort((a, b) => a.strength - b.strength);
   const sortedDesc = validCards.slice().sort((a, b) => b.strength - a.strength);
