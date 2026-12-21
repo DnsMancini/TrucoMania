@@ -1,5 +1,5 @@
 const express = require('express');
-const { admin, db } = require('./firebaseAdmin');
+const { auth, db, FieldValue } = require('./firebaseAdmin');
 
 const router = express.Router();
 
@@ -31,7 +31,7 @@ async function writeAuditLog({ adminUid, action, targetUid, before, after, reaso
     before: before || null,
     after: after || null,
     reason: typeof reason === 'string' ? reason.trim().slice(0, 500) || null : null,
-    createdAt: admin.firestore.FieldValue.serverTimestamp()
+    createdAt: FieldValue.serverTimestamp()
   });
 }
 
@@ -43,7 +43,7 @@ async function writeTransaction({ uid, type, amount, balanceBefore, balanceAfter
     balanceBefore,
     balanceAfter,
     source,
-    createdAt: admin.firestore.FieldValue.serverTimestamp()
+    createdAt: FieldValue.serverTimestamp()
   });
 }
 
@@ -94,7 +94,7 @@ async function requireAdmin(req, res, next) {
       return res.status(401).json({ error: 'Token ausente.' });
     }
 
-    const decoded = await admin.auth().verifyIdToken(token);
+    const decoded = await auth.verifyIdToken(token);
     const userDoc = await db.collection(COLLECTIONS.authUsers).doc(decoded.uid).get();
     const role = userDoc.exists ? userDoc.data()?.role : null;
 
@@ -209,7 +209,7 @@ async function adjustBalance(req, res, signal) {
       const after = signal === 1 ? before + delta : Math.max(0, before - delta);
       if (!Number.isSafeInteger(after)) throw new Error('balance_overflow');
 
-      tx.update(ref, { coins: after, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
+      tx.update(ref, { coins: after, updatedAt: FieldValue.serverTimestamp() });
       return { before, after, user };
     });
 
@@ -253,7 +253,7 @@ router.post('/ban-user', async (req, res) => {
     if (!snap.exists) return res.status(404).json({ error: 'Usuário não encontrado.' });
     const before = snap.data();
 
-    await ref.update({ banned, updatedAt: admin.firestore.FieldValue.serverTimestamp() });
+    await ref.update({ banned, updatedAt: FieldValue.serverTimestamp() });
     await writeAuditLog({
       adminUid: req.adminUser.uid,
       action: banned ? 'ban_user' : 'unban_user',
