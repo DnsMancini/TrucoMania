@@ -295,6 +295,13 @@ async function saveProfileNickname(uid, nickname) {
 function enterLobby() {
   AuthLog.info('ENTRANDO NO LOBBY:', currentUserData?.nickname || 'desconhecido');
 
+  // Quando o Firebase restaura uma sessão existente, o fluxo vai direto ao lobby.
+  // A splash precisa ser escondida aqui também, ou continuará cobrindo a página.
+  if (splashScreen) {
+    splashScreen.style.opacity = '0';
+    splashScreen.style.display = 'none';
+  }
+
   try {
     if (typeof authTransitions !== 'undefined') {
       authTransitions.authToLobby(authOverlay, document.getElementById('lobby'));
