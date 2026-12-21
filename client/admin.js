@@ -36,11 +36,32 @@ function renderStats(data) {
   ].map(([k, v]) => `<div class="card"><strong>${k}</strong><div>${escapeHtml(v)}</div></div>`).join('');
 }
 
+function safeAvatarUrl(value) {
+  if (typeof value !== 'string' || value.length > 2048) return null;
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || !['firebasestorage.googleapis.com', 'storage.googleapis.com'].includes(url.hostname)) return null;
+    return url.href;
+  } catch {
+    return null;
+  }
+}
+
+function renderUserAvatar(user) {
+  const emoji = escapeHtml(user.avatar || '🎮');
+  const url = safeAvatarUrl(user.avatarUrl);
+  if (!url) return `<span class="user-avatar">${emoji}</span>`;
+  return `<span class="user-avatar">${emoji}<img src="${escapeHtml(url)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()" /></span>`;
+}
+
 function renderUsers(users) {
   const tbody = document.querySelector('#usersTable tbody');
   tbody.innerHTML = users.map((u) => `
     <tr>
-      <td>${escapeHtml(u.uid)}</td><td>${escapeHtml(u.displayName || u.name || '-')}</td><td>${escapeHtml(u.email || '-')}</td>
+      <td>${escapeHtml(u.uid)}</td>
+      <td>${renderUserAvatar(u)}</td>
+      <td>${escapeHtml(u.nickname || u.displayName || u.name || '-')}</td>
+      <td>${escapeHtml(u.email || '-')}</td>
       <td>${escapeHtml(u.coins || 0)}</td><td>${escapeHtml(u.gems || 0)}</td><td>${escapeHtml(u.rank || '-')}</td>
       <td>
         <button onclick="changeCoins('${escapeHtml(u.uid)}', 1)">+ moedas</button>
