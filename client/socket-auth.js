@@ -121,10 +121,14 @@
       if (protectedEvents.has(eventName) && !socket.__trucoManiaAuthenticated) {
         socket.__trucoAuthQueue.push({ eventName, args: [eventName, ...eventArgs] });
         console.warn('[SOCKET-AUTH] Evento protegido aguardando autenticação:', eventName);
+
+        // Se o socket ainda está conectando, o listener "connect" fará a
+        // autenticação e liberará a fila. Não descarte o evento prematuramente.
+        if (!socket.connected) return socket;
+
         authenticateSocket(socket, 'evento protegido').then((ok) => {
           socket.__trucoManiaAuthenticated = ok;
-          if (ok) flushQueue(socket, true);
-          else if (!socket.connected) flushQueue(socket, false);
+          flushQueue(socket, ok);
         });
         return socket;
       }
@@ -146,6 +150,7 @@
 
     socket.on('authError', (data) => {
       socket.__trucoManiaAuthenticated = false;
+      flushQueue(socket, false);
       console.error('[SOCKET-AUTH] Servidor recusou a sessão:', data?.message || 'Sessão inválida');
     });
 
