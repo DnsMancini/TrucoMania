@@ -123,7 +123,17 @@ class Game4P {
     const strongestPlayers = [];
     for (let i = 0; i < NUM_PLAYERS; i++) { const card = round[i]; if (card && !card.hidden && cardStrength(card, this.vira.rank) === maxStrength) strongestPlayers.push(i); }
     const strongestTeams = [...new Set(strongestPlayers.map(i => i % 2))];
-    const winnerPlayer = strongestTeams.length === 1 ? strongestPlayers[0] : -1; const winnerTeam = winnerPlayer === -1 ? -1 : winnerPlayer % 2;
+    let winnerPlayer = -1;
+    if (strongestTeams.length === 1) {
+      for (let offset = 0; offset < NUM_PLAYERS; offset++) {
+        const candidate = (this.roundStarter - offset + NUM_PLAYERS) % NUM_PLAYERS;
+        if (strongestPlayers.includes(candidate)) {
+          winnerPlayer = candidate;
+          break;
+        }
+      }
+    }
+    const winnerTeam = winnerPlayer === -1 ? -1 : winnerPlayer % 2;
     this.roundWinners[this.currentRound] = winnerTeam; if (winnerTeam !== -1) this.roundWins[winnerTeam]++;
     this.emit('roundResult', { round: this.currentRound, winner: winnerPlayer }, 'all');
     if (this.currentRound === 1) {
