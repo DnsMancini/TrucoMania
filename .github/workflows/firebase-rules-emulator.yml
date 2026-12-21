@@ -29,4 +29,4 @@ jobs:
       - name: Executar regras no emulador Firestore e Storage
         env:
           FIREBASE_PROJECT_ID: demo-trucomania
-        run: npx firebase emulators:exec --project demo-trucomania --only firestore,storage "node --test tests/firebase-rules.emulator.test.js"
+        run: npx firebase emulators:exec --project demo-trucomania --only firestore,storage "node --test tests/firebase-rules-emulator.cjs"
