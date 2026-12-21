@@ -100,18 +100,49 @@ async function initAuthFlow() {
 
     const loadingBar = document.getElementById('splashLoadingBar');
     if (loadingBar && typeof AuthTransitions !== 'undefined') {
-      AuthTransitions.animateLoading(loadingBar, 2000).catch(() => {});
+      await AuthTransitions.animateLoading(loadingBar, 2000).catch((error) => {
+        AuthLog.warn('Animação de carregamento interrompida:', error?.message || error);
+      });
     } else {
       await new Promise(r => setTimeout(r, 1500));
     }
 
     if (typeof firebase === 'undefined' || typeof auth === 'undefined') {
-      AuthLog.warn('Firebase não carregou, pulando verificação de sessão');
+      AuthLog.warn('Firebase não carregou, abrindo login como alternativa');
       forceShowLoginScreen();
       return;
     }
 
-    const user = auth.currentUser;
+    // Aguarda o Firebase concluir a restauração da sessão persistida.
+    // Ler auth.currentUser imediatamente pode retornar null durante a inicialização.
+    const user = await new Promise((resolve) => {
+      let settled = false;
+      let unsubscribe = null;
+      const finish = (resolvedUser) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(authStateTimeout);
+        if (typeof unsubscribe === 'function') unsubscribe();
+        resolve(resolvedUser || null);
+      };
+      const authStateTimeout = setTimeout(() => {
+        AuthLog.warn('Firebase demorou para restaurar a sessão; usando estado atual');
+        finish(auth.currentUser || null);
+      }, 5000);
+      try {
+        unsubscribe = auth.onAuthStateChanged(
+          (resolvedUser) => finish(resolvedUser),
+          (error) => {
+            AuthLog.warn('Não foi possível confirmar a sessão Firebase:', error?.message || error);
+            finish(auth.currentUser || null);
+          }
+        );
+      } catch (error) {
+        AuthLog.warn('Falha ao observar sessão Firebase:', error?.message || error);
+        finish(auth.currentUser || null);
+      }
+    });
+
     authCheckResolved = true;
     if (initTimeoutId) clearTimeout(initTimeoutId);
     
