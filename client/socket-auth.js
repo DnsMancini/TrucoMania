@@ -91,14 +91,18 @@
       if (!user) {
         socket.__trucoManiaAuthenticated = false;
         socket.__trucoAuthUid = null;
+        socket.__trucoAuthQueue = [];
+        if (socket.connected) socket.disconnect();
         return;
       }
 
+      // O servidor não aceita um segundo authenticate no mesmo socket.
+      // Reconectar cria uma sessão Socket.IO nova, que será autenticada
+      // pelo listener "connect" com o token atualizado.
       if (socket.connected && socket.__trucoManiaAuthenticated && socket.__trucoAuthUid === user.uid) {
         socket.__trucoManiaAuthenticated = false;
-        const ok = await authenticateSocket(socket, 'renovação do token');
-        socket.__trucoManiaAuthenticated = ok;
-        if (ok) flushQueue(socket, true);
+        socket.disconnect();
+        socket.connect();
       }
     });
   }
