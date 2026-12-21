@@ -10,7 +10,7 @@
   const originalIo = io;
   let currentSocket = null;
   let authListenerRegistered = false;
-  const protectedEvents = new Set(['createRoom', 'joinRoom', 'randomMatch', 'reconnectToGame', 'leaveRoom', 'playCard', 'callBet', 'respondBet', 'respondMaoDe11', 'fleeHand']);
+  const protectedEvents = new Set(['createRoom', 'joinRoom', 'randomMatch', 'reconnectToGame', 'leaveRoom', 'playCard', 'callBet', 'respondBet', 'respondMaoDe11', 'fleeHand', 'refreshPlayerProfile']);
 
   async function authenticateSocket(socket, reason) {
     if (!socket || !socket.connected) return false;
