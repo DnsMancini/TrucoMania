@@ -23,6 +23,19 @@ jobs:
         run: npm install
       - name: Aplicar correções compatíveis de dependências
         run: npm audit fix || true
+      - name: Validar sintaxe JavaScript
+        run: |
+          node --check server/app.js
+          node --check server/firebaseAdmin.js
+          node --check server/playerProfile.js
+          node --check server/adminRoutes.js
+          node --check server/socketHandler-core.js
+          node --check server/game-engine.js
+          node --check server/game.js
+          node --check client/game.js
+          node --check client/admin.js
+          node --check client/auth/profile.js
+          node --check client/socket-auth.js
       - name: Executar testes
         run: npm test
       - name: Salvar lockfile atualizado
