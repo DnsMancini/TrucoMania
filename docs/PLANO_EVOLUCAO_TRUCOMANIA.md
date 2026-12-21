@@ -149,8 +149,8 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 - [ ] Documentar regras implementadas: distribuição, ordem de jogo, rodadas, pontuação, empate, mão de 11 e mão de ferro.
 - [x] Corrigir e testar o desempate da terceira rodada: se cada dupla venceu uma das duas primeiras e a terceira empata, vence quem ganhou a primeira. (21/12/2026 — regra corrigida em `server/game-engine.js`; 3 testes cobrem primeira vitória, três empates e vencedor da terceira rodada; CI passou com 23 testes; commit `161c7ed` publicado no Render como `Live`.)
-- [~] Corrigir quem abre a próxima rodada quando parceiros empatam com a maior carta: deve ser o primeiro deles na ordem de jogo. (21/12/2026 — motor agora percorre a ordem real a partir de `roundStarter`; teste específico criado; aguardando CI e deploy.)
-- [~] Criar testes automatizados para regras e situações-limite. (21/12/2026 — 23 testes no CI cobrem mão de ferro, desempate, perfil, Storage/Firestore, fila Socket.IO e atomicidade administrativa; ainda ampliar para fluxo completo de apostas, quatro jogadores e reconexão.)
+- [x] Corrigir quem abre a próxima rodada quando parceiros empatam com a maior carta: deve ser o primeiro deles na ordem de jogo. (21/12/2026 — motor percorre a ordem real a partir de `roundStarter`; teste aprovado; suíte com 24 testes passou; commit `55a6852` publicado no Render como `Live`.)
+- [~] Criar testes automatizados para regras e situações-limite. (21/12/2026 — 24 testes no CI cobrem mão de ferro, desempate, ordem de início, perfil, Storage/Firestore, fila Socket.IO e atomicidade administrativa; ainda ampliar para fluxo completo de apostas, quatro jogadores e reconexão.)
 - [ ] Validar apostas de truco, retruco, seis, nove e doze.
 - [ ] Validar encerramento, abandono, desconexão, reconexão e substituição por bot.
 - [ ] Garantir que cartas, pontuação e resultado sejam calculados exclusivamente no servidor.
@@ -313,6 +313,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 8 — regras Firestore | `firestore.rules`, `tests/firestore-rules.test.js` | Testes confirmaram leitura privada e bloqueio de alterações de moedas/gems/rank/estatísticas; suíte total 18 testes, CI verde | Revisado e coberto; deploy Firebase permanece pendente |
 | 21/12/2026 | Fase 8 — atomicidade de saldo e auditoria | `server/adminRoutes.js`, `tests/admin-atomicity.test.js` | 2 testes de atomicidade aprovados; suíte total 20 testes; Render `Live` no commit `f293ef0` | Correção publicada e validada |
 | 21/12/2026 | Fase 2 — desempate da terceira rodada | `server/game-engine.js`, `tests/truco-tie-break.test.js` | 3 testes confirmam primeira vitória em empate da terceira, três empates sem ponto e vencedor da terceira quando há decisão; suíte total 23 testes; Render `Live` no commit `161c7ed` | Regra corrigida e publicada |
+| 21/12/2026 | Fase 2 — ordem de início após empate entre parceiros | `server/game-engine.js`, `tests/truco-round-starter.test.js` | Teste confirmou que quem jogou primeiro entre os parceiros com maior carta inicia a próxima; suíte 24 testes; Render `Live` no commit `55a6852` | Regra corrigida e publicada |
 
 ## Decisões atuais do projeto
 
