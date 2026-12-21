@@ -73,44 +73,6 @@ app.get('/', (_req, res) => {
   let reconnectButton = null;
   let reconnectStateSetup = false;
 
-  const authenticateSocket = async (user) => {
-    if (!user || typeof socket === 'undefined') return false;
-    if (socketAuthenticated) return true;
-    if (authenticationInProgress) return authenticationInProgress;
-    authenticationInProgress = (async () => {
-      try {
-        const token = await user.getIdToken();
-        if (!socket.connected) {
-          socket.connect();
-          await new Promise((resolve) => {
-            if (socket.connected) return resolve();
-            socket.once('connect', resolve);
-          });
-        }
-        return await new Promise((resolve) => {
-          socket.emit('authenticate', token, (result) => {
-            if (result && result.ok) {
-              socketAuthenticated = true;
-              console.log('[socket-auth] Socket autenticado com Firebase.');
-              resolve(true);
-              return;
-            }
-            socketAuthenticated = false;
-            console.error('[socket-auth] Falha ao autenticar:', result?.error || 'Erro desconhecido');
-            resolve(false);
-          });
-        });
-      } catch (error) {
-        socketAuthenticated = false;
-        console.error('[socket-auth] Não foi possível autenticar:', error.message);
-        return false;
-      } finally {
-        authenticationInProgress = null;
-      }
-    })();
-    return authenticationInProgress;
-  };
-
   const hideReconnectButton = () => { if (reconnectButton) reconnectButton.style.display = 'none'; };
 
   const showReconnectButton = () => {
@@ -125,11 +87,6 @@ app.get('/', (_req, res) => {
       reconnectButton.textContent = '↩️ Retornar à partida';
       entryPanel.appendChild(reconnectButton);
       reconnectButton.onclick = () => {
-        if (!socketAuthenticated) {
-          const user = typeof auth !== 'undefined' ? auth.currentUser : null;
-          if (user) authenticateSocket(user);
-          return;
-        }
         reconnectButton.disabled = true;
         reconnectButton.textContent = '↩️ Retornando...';
         socket.emit('reconnectToGame', (result) => {
@@ -164,10 +121,6 @@ app.get('/', (_req, res) => {
     // enviava createRoom antes de autenticar o Socket.IO.
     if (document.getElementById('roomVisibility')) {
       createButton.onclick = async () => {
-        const user = typeof auth !== 'undefined' ? auth.currentUser : null;
-        if (!user) return alert('Não autenticado. Faça login novamente.');
-        const authenticated = await authenticateSocket(user);
-        if (!authenticated) return alert('Não autenticado. Tente novamente.');
         const name = document.getElementById('nameInput')?.value.trim() || 'Jogador';
         const visibility = document.getElementById('roomVisibility')?.value || 'public';
         const fillWithBots = document.getElementById('roomFillBots')?.checked !== false;
@@ -257,32 +210,21 @@ app.get('/', (_req, res) => {
 
   const setup = () => {
     if (typeof auth === 'undefined' || typeof socket === 'undefined') return;
-    const originalEmit = socket.emit.bind(socket);
-    const protectedEvents = new Set(['createRoom', 'joinRoom', 'randomMatch']);
-    socket.emit = (...args) => {
-      const eventName = args[0];
-      if (!protectedEvents.has(eventName)) return originalEmit(...args);
-      const user = auth.currentUser;
-      if (!user) {
-        const callback = typeof args[args.length - 1] === 'function' ? args[args.length - 1] : null;
-        if (callback) callback({ error: 'Não autenticado' });
-        return socket;
-      }
-      const callback = typeof args[args.length - 1] === 'function' ? args.pop() : null;
-      authenticateSocket(user).then((authenticated) => {
-        if (!authenticated) { if (callback) callback({ error: 'Não autenticado' }); return; }
-        if (callback) args.push(callback);
-        originalEmit(...args);
-      });
-      return socket;
-    };
-    socket.on('authenticated', (data) => { socketAuthenticated = true; if (data?.reconnectAvailable) showReconnectButton(); else hideReconnectButton(); });
+    // A autenticação é centralizada em client/socket-auth.js.
+    // Este script mantém apenas a interface de reconexão e os controles do lobby.
+    socket.on('authenticated', (data) => {
+      socketAuthenticated = true;
+      if (data?.reconnectAvailable) showReconnectButton();
+      else hideReconnectButton();
+    });
     socket.on('authError', () => { socketAuthenticated = false; });
     socket.on('disconnect', () => { socketAuthenticated = false; });
-    socket.on('connect', () => { socketAuthenticated = false; if (auth.currentUser) authenticateSocket(auth.currentUser); });
     auth.onAuthStateChanged((user) => {
-      if (user) authenticateSocket(user);
-      else { socketAuthenticated = false; hideReconnectButton(); if (socket.connected) socket.disconnect(); }
+      if (!user) {
+        socketAuthenticated = false;
+        hideReconnectButton();
+        if (socket.connected) socket.disconnect();
+      }
     });
     setupReconnectGameState();
     setupLobbyRoomControls();
