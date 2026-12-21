@@ -110,7 +110,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [x] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração. (21/12/2026 — servidor carrega perfil Firestore e distribui resumo público seguro; mesa exibe avatar dos quatro jogadores, sincroniza alteração durante a partida e aceita imagens apenas do Firebase Storage; painel admin mostra avatar e prioriza nickname. 12 testes passaram, sintaxe JS validada e commit `4b8de15` publicado no Render como `Live`; inspeção visual final fica para a etapa de validação.)
 - [ ] Revisar login, logout, recuperação de senha e persistência de sessão.
 - [ ] Revisar permissões de jogador e administrador no servidor, sem confiar apenas no cliente.
-- [ ] Revisar mensagens de erro e estados de carregamento para evitar telas travadas.
+- [~] Revisar mensagens de erro e estados de carregamento para evitar telas travadas. (21/12/2026 — corrigido o boot do login: aguarda o primeiro estado de autenticação do Firebase, aguarda a animação da barra e torna a transição splash→login realmente aguardável; timeout de 5 s para restauração de sessão e cache-busting de `auth.js?v=2`. Aguardando CI e deploy para validar em produção.)
 - [ ] Executar testes de regressão dos fluxos corrigidos.
 
 **Critério de conclusão:** cadastro, login, autenticação em tempo real e partidas básicas funcionam sem erros críticos; revisão de segurança e regressão aprovada.
