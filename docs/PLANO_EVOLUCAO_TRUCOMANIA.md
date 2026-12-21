@@ -321,7 +321,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 1 — login preso na splash | `client/auth/auth.js`, `client/index.html`, `tests/auth-startup.test.js` | Identificado o caminho de sessão já autenticada: `enterLobby()` não escondia `splashScreen`, que permanecia sobre o lobby. Corrigido para ocultar a splash antes da transição; teste de regressão adicionado. CI/Render e teste na guia normal pendentes. | Correção específica em validação; não considerar resolvido até confirmação funcional |
 
 
-| 21/12/2026 | Fase 2 — teste de transporte Socket.IO real | `tests/socket-transport.integration.test.js`, `socket.io-client` | Criado teste de integração com servidor Socket.IO em porta local, quatro clientes WebSocket reais, autenticação, criação/entrada na sala, partida, desconexão, autenticação de retorno, restauração de assento e jogada após reconexão. CI run 107 em andamento; teste ainda não aprovado. | Implementado no repositório; aguarda CI. Teste determinístico de timeout de 90s e substituição por bot permanece pendente |
+| 21/12/2026 | Fase 2 — teste de transporte Socket.IO real | `tests/socket-transport.integration.test.js`, `socket.io-client` | Criado teste de integração com servidor Socket.IO em porta local, quatro clientes WebSocket reais, autenticação, criação/entrada na sala, partida, desconexão, autenticação de retorno, restauração de assento e jogada após reconexão. CI run 107 passou; suíte atual aprovada. Novo teste determinístico do timeout de 90s foi adicionado em `tests/socket-lifecycle.integration.test.js` para executar callback de timeout capturado sem esperar 90 segundos; CI da nova alteração pendente. | Transporte real validado no run 107; takeover de bot agora coberto por teste determinístico aguardando CI |
 
 ## Decisões atuais do projeto
 
@@ -335,3 +335,5 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - Manter depósitos, transferências de valor, apostas/inscrições resgatáveis e saques desativados até validação específica.
 - Manter anúncios, VIP, itens cosméticos e patrocínios como alternativas de receita.
 - Testes automatizados e simulações precedem testes em aparelhos físicos.
+
+| 21/12/2026 | Fase 2 — takeover determinístico após timeout offline | `tests/socket-lifecycle.integration.test.js` | Teste criado: desconecta jogador atual, captura e dispara manualmente o callback real do timeout de 90.000 ms, confirma substituição por bot, mesmo assento, quatro posições e partida ainda ativa. CI após commit `ef92781e` pendente. | Teste adicionado; aguarda execução automatizada |
