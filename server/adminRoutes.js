@@ -23,30 +23,6 @@ function parsePositiveAdjustment(value) {
   return n;
 }
 
-async function writeAuditLog({ adminUid, action, targetUid, before, after, reason }) {
-  await db.collection(COLLECTIONS.auditLogs).add({
-    adminUid,
-    action,
-    targetUid,
-    before: before || null,
-    after: after || null,
-    reason: typeof reason === 'string' ? reason.trim().slice(0, 500) || null : null,
-    createdAt: FieldValue.serverTimestamp()
-  });
-}
-
-async function writeTransaction({ uid, type, amount, balanceBefore, balanceAfter, source = 'admin_panel' }) {
-  await db.collection(COLLECTIONS.transactions).add({
-    uid,
-    type,
-    amount,
-    balanceBefore,
-    balanceAfter,
-    source,
-    createdAt: FieldValue.serverTimestamp()
-  });
-}
-
 function buildSuspiciousAlerts(transactions, matches) {
   const alerts = [];
   const txByUser = new Map();
@@ -200,34 +176,47 @@ async function adjustBalance(req, res, signal) {
 
   try {
     const targetUid = uid.trim();
-    const ref = db.collection(COLLECTIONS.players).doc(targetUid);
+    const playerRef = db.collection(COLLECTIONS.players).doc(targetUid);
+    const transactionRef = db.collection(COLLECTIONS.transactions).doc();
+    const auditRef = db.collection(COLLECTIONS.auditLogs).doc();
+    const type = signal === 1 ? 'admin_adjust_add' : 'admin_adjust_remove';
+    const action = signal === 1 ? 'add_coins' : 'remove_coins';
+    const signedAmount = signal === 1 ? delta : -delta;
+    const safeReason = typeof reason === 'string' ? reason.trim().slice(0, 500) || null : null;
+
     const result = await db.runTransaction(async (tx) => {
-      const snap = await tx.get(ref);
+      const snap = await tx.get(playerRef);
       if (!snap.exists) throw new Error('user_not_found');
+
       const user = snap.data();
-      const before = Number.isSafeInteger(Number(user.coins)) && Number(user.coins) >= 0 ? Number(user.coins) : 0;
+      const before = Number.isSafeInteger(Number(user.coins)) && Number(user.coins) >= 0
+        ? Number(user.coins)
+        : 0;
       const after = signal === 1 ? before + delta : Math.max(0, before - delta);
       if (!Number.isSafeInteger(after)) throw new Error('balance_overflow');
 
-      tx.update(ref, { coins: after, updatedAt: FieldValue.serverTimestamp() });
-      return { before, after, user };
-    });
+      const timestamp = FieldValue.serverTimestamp();
+      tx.update(playerRef, { coins: after, updatedAt: timestamp });
+      tx.create(transactionRef, {
+        uid: targetUid,
+        type,
+        amount: signedAmount,
+        balanceBefore: before,
+        balanceAfter: after,
+        source: 'admin_panel',
+        createdAt: timestamp
+      });
+      tx.create(auditRef, {
+        adminUid: req.adminUser.uid,
+        action,
+        targetUid,
+        before: { coins: before },
+        after: { coins: after },
+        reason: safeReason,
+        createdAt: timestamp
+      });
 
-    await writeTransaction({
-      uid: targetUid,
-      type: signal === 1 ? 'admin_adjust_add' : 'admin_adjust_remove',
-      amount: signal === 1 ? delta : -delta,
-      balanceBefore: result.before,
-      balanceAfter: result.after
-    });
-
-    await writeAuditLog({
-      adminUid: req.adminUser.uid,
-      action: signal === 1 ? 'add_coins' : 'remove_coins',
-      targetUid,
-      before: { coins: result.before },
-      after: { coins: result.after },
-      reason
+      return { before, after };
     });
 
     res.json({ ok: true, before: result.before, after: result.after });
@@ -238,38 +227,48 @@ async function adjustBalance(req, res, signal) {
     res.status(500).json({ error: 'Falha ao ajustar saldo.' });
   }
 }
-
 router.post('/add-coins', (req, res) => adjustBalance(req, res, 1));
 router.post('/remove-coins', (req, res) => adjustBalance(req, res, -1));
 
 router.post('/ban-user', async (req, res) => {
   const body = req.body && typeof req.body === 'object' && !Array.isArray(req.body) ? req.body : {};
   const { uid, banned, reason } = body;
-  if (typeof uid !== 'string' || !uid.trim() || uid.trim().length > 128 || typeof banned !== 'boolean') return res.status(400).json({ error: 'uid/banned inválidos.' });
+  if (typeof uid !== 'string' || !uid.trim() || uid.trim().length > 128 || typeof banned !== 'boolean') {
+    return res.status(400).json({ error: 'uid/banned inválidos.' });
+  }
+
   try {
     const targetUid = uid.trim();
-    const ref = db.collection(COLLECTIONS.players).doc(targetUid);
-    const snap = await ref.get();
-    if (!snap.exists) return res.status(404).json({ error: 'Usuário não encontrado.' });
-    const before = snap.data();
+    const playerRef = db.collection(COLLECTIONS.players).doc(targetUid);
+    const auditRef = db.collection(COLLECTIONS.auditLogs).doc();
+    const safeReason = typeof reason === 'string' ? reason.trim().slice(0, 500) || null : null;
 
-    await ref.update({ banned, updatedAt: FieldValue.serverTimestamp() });
-    await writeAuditLog({
-      adminUid: req.adminUser.uid,
-      action: banned ? 'ban_user' : 'unban_user',
-      targetUid,
-      before: { banned: before.banned || false },
-      after: { banned },
-      reason
+    const result = await db.runTransaction(async (tx) => {
+      const snap = await tx.get(playerRef);
+      if (!snap.exists) throw new Error('user_not_found');
+
+      const before = snap.data()?.banned === true;
+      const timestamp = FieldValue.serverTimestamp();
+      tx.update(playerRef, { banned, updatedAt: timestamp });
+      tx.create(auditRef, {
+        adminUid: req.adminUser.uid,
+        action: banned ? 'ban_user' : 'unban_user',
+        targetUid,
+        before: { banned: before },
+        after: { banned },
+        reason: safeReason,
+        createdAt: timestamp
+      });
+      return { before };
     });
 
-    res.json({ ok: true });
+    res.json({ ok: true, before: result.before, banned });
   } catch (error) {
+    if (error.message === 'user_not_found') return res.status(404).json({ error: 'Usuário não encontrado.' });
     console.error('[admin] Erro ban-user:', error);
     res.status(500).json({ error: 'Falha ao atualizar banimento.' });
   }
 });
-
 router.get('/transactions', async (_req, res) => {
   try {
     const snap = await db.collection(COLLECTIONS.transactions).orderBy('createdAt', 'desc').limit(200).get();
