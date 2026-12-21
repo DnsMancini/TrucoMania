@@ -40,3 +40,8 @@ test('perfil restaurado normaliza nickname para respeitar as regras de criação
   assert.match(authSource, /candidate\.length >= 3 \? candidate : 'Jogador'/);
   assert.match(authSource, /const nickname = normalizarNicknamePerfil\(user\.displayName \|\| emailNome \|\| 'Jogador'\)/);
 });
+
+test('criação alternativa de perfil inclui o email exigido pelas regras do Firestore', () => {
+  const saveBody = authSource.match(/async function saveProfileNickname\(uid, nickname\) \{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.match(saveBody, /email: auth\.currentUser\?\.email \|\| ''/);
+});
