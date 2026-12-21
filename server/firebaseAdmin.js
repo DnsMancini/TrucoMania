@@ -1,6 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 const admin = require('firebase-admin');
+const firebaseConfig = require('../shared/firebase-config.json');
 
 let initialized = false;
 
@@ -47,9 +48,7 @@ function initFirebaseAdmin() {
     options.credential = admin.credential.applicationDefault();
   }
 
-  if (process.env.FIREBASE_PROJECT_ID) {
-    options.projectId = process.env.FIREBASE_PROJECT_ID;
-  }
+  options.projectId = process.env.FIREBASE_PROJECT_ID || firebaseConfig.projectId;
 
   admin.initializeApp(options);
   initialized = true;
