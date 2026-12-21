@@ -600,21 +600,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 });
 
-auth.onAuthStateChanged(async (user) => {
-  if (user) {
-    if (currentState === AUTH_STATE.LOGIN || currentState === AUTH_STATE.REGISTER) {
-      AuthLog.info('[onAuthStateChanged] Usuário detectado na tela de auth');
-      try {
-        await loadUserProfile(user);
-        setTimeout(() => {
-          if (currentState !== AUTH_STATE.AUTHENTICATED) enterLobby();
-        }, 300);
-      } catch (err) {
-        AuthLog.error('[onAuthStateChanged] Erro:', err);
-      }
-    }
-  }
-});
+// A restauração inicial da sessão é controlada exclusivamente por initAuthFlow().
+// Não registrar um segundo observador global aqui: ele podia competir com a tela de login.
 
 async function logout() {
   AuthLog.info('Logout');
