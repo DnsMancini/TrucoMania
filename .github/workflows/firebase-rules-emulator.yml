@@ -1,0 +1,32 @@
+name: Testes das regras Firebase (Emulador)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  firebase-rules-emulator:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configurar Java para os emuladores Firebase
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Instalar ferramentas isoladas para os testes
+        run: npm install --no-save --package-lock=false @firebase/rules-unit-testing firebase firebase-tools
+      - name: Executar regras no emulador Firestore e Storage
+        env:
+          FIREBASE_PROJECT_ID: demo-trucomania
+        run: npx firebase emulators:exec --project demo-trucomania --only firestore,storage "node --test tests/firebase-rules.emulator.test.js"
