@@ -26,3 +26,9 @@ test('DOMContentLoaded always starts the guarded authentication flow', () => {
 test('auth script URL is versioned to bypass the previously cached startup code', () => {
   assert.match(htmlSource, /auth\/auth\.js\?v=3/);
 });
+
+test('restored Firebase session hides splash before entering the lobby', () => {
+  const enterLobbyBody = authSource.match(/function enterLobby\(\) \{([\s\S]*?)\n\}/)?.[1] || '';
+  assert.match(enterLobbyBody, /splashScreen\.style\.display\s*=\s*'none'/);
+  assert.match(enterLobbyBody, /splashScreen\.style\.opacity\s*=\s*'0'/);
+});
