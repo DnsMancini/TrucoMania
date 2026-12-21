@@ -133,7 +133,7 @@ class Game4P {
       if (first !== -1 && first === second) return this.endHand(first);
     }
     if (this.roundWins[0] >= 2 || this.roundWins[1] >= 2) return this.endHand(this.roundWins[0] >= 2 ? 0 : 1);
-    if (this.currentRound >= 2) { const previousWinner = [...this.roundWinners].reverse().find(team => team !== -1); return this.endHand(winnerTeam !== -1 ? winnerTeam : (previousWinner ?? -1)); }
+    if (this.currentRound >= 2) { const firstRoundWinner = this.roundWinners[0]; return this.endHand(winnerTeam !== -1 ? winnerTeam : (firstRoundWinner ?? -1)); }
     this.currentRound++; this.playersInRound = 0;
     const nextRoundStarter = winnerPlayer !== -1 ? winnerPlayer : this.roundStarter;
     this.roundStarter = nextRoundStarter; this.currentPlayer = nextRoundStarter;
