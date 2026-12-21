@@ -47,13 +47,47 @@ O modelo de negócio a ser considerado no planejamento inclui:
   - Resultado registrado na conversa de planejamento: aplicação Node.js/Express/Socket.IO, cliente web, Firebase Authentication/Firestore/Storage e deploy no Render.
   - Foram identificados pontos de atenção em cadastro, autenticação Socket.IO, configuração Firebase, mão de ferro, social, economia, persistência de salas e ausência de testes automatizados.
   - Esta marcação confirma o levantamento inicial, não substitui a revalidação do código atual.
-- [ ] Revalidar a branch `main`, os últimos commits, a estrutura de pastas e os arquivos principais.
-- [ ] Inventariar funcionalidades existentes e separar: funcionando, parcial, quebrada e não implementada.
-- [ ] Identificar integrações, variáveis de ambiente, serviços Firebase e configuração de deploy sem expor segredos.
+- [x] Revalidar a branch `main`, os últimos commits, a estrutura de pastas e os arquivos principais. (21/12/2026 — confirmado HEAD `696d145`; último commit de código identificado: integração do Social Hub em 11/09/2026; arquivos principais e estrutura revisados.)
+- [~] Inventariar funcionalidades existentes e separar: funcionando, parcial, quebrada e não implementada. (Levantamento estático inicial concluído; falta executar a aplicação e validar fluxos em ambiente real.)
+- [x] Identificar integrações, variáveis de ambiente, serviços Firebase e configuração de deploy sem expor segredos. (21/12/2026 — Node/Express/Socket.IO, Firebase Auth/Firestore/Storage e Render; configuração web dinâmica existe, mas o cliente principal ainda usa configuração Firebase fixa.)
 - [ ] Criar uma linha de base reproduzível: instalação, inicialização, logs e comportamento atual.
 - [ ] Registrar riscos e dependências antes de qualquer alteração.
 
 **Critério de conclusão:** inventário atualizado, aplicação inicializável no ambiente de desenvolvimento e lista de problemas priorizada.
+
+
+### Revalidação estática — 21/12/2026
+
+**Estado do repositório**
+- Branch oficial: `main`.
+- HEAD consultado: `696d145` (commit do plano mestre).
+- Último commit anterior de código identificado: `30c5acf` — merge do Social Hub, em 11/09/2026.
+- Estrutura principal confirmada: `client/`, `server/`, `docs/`, `index.js`, `package.json`, `render.yaml` e `firestore.rules`.
+- Não foram encontrados diretórios `.github/workflows/`, `test/` ou `tests/`; `package.json` possui somente o script `start`, sem scripts de teste ou lint.
+- `README.md` permanece praticamente vazio.
+- Deploy configurado no Render como serviço Node, região Oregon, plano Free, branch `main`, build `npm install` e start `node index.js`.
+
+**Funcionalidades identificadas por leitura de código (ainda não equivalem a teste de funcionamento)**
+- Presentes: autenticação Firebase, perfil/avatar, lobby, salas públicas/privadas, entrada por código, partida aleatória, jogo multiplayer por Socket.IO, bots, reconexão, painel administrativo, ajustes administrativos de moedas, histórico administrativo de transações e sistema de amizades/presença.
+- Parciais ou demonstrativas: área de chat apresenta mensagens estáticas no HTML; não foi localizada implementação de troca de mensagens no servidor; convites de amigos para partidas não foram localizados; ranking e loja aparecem na navegação, mas não foi identificada implementação funcional completa.
+- Economia atual: saldo `coins/gems` no documento `players`; ajuste de moedas feito pelo administrador; não foi localizada compra de moedas, carteira de jogador, inscrição em duelo, pagamento automático de prêmio ou saque.
+- Histórico de partidas: o painel administrativo consulta a coleção `matches`, mas o fluxo de encerramento da partida localizado atualiza vitórias/derrotas e remove a sala; não foi localizado registro da partida em `matches`.
+- Estado multiplayer: salas mantidas em `Map()` na memória do processo; reinício do servidor perde as salas e partidas ativas.
+
+**Defeitos e riscos confirmados na leitura estática**
+1. **Cadastro — bloqueador:** `client/index.html` não contém o campo `regNickname`, embora `client/auth/auth.js` o exija. O campo de e-mail tem `maxlength="15"`, `pattern="[A-Za-zÀ-ÿ0-9_ ]+"` e `autocomplete="nickname"`; o padrão rejeita o caractere `@` de um endereço de e-mail. O formulário pode ser bloqueado pela validação nativa antes do JavaScript concluir o cadastro.
+2. **Mão de ferro — defeito de regra:** `server/game-engine.js` guarda em `roundCards` a representação pública `{ hidden: true }` durante a mão de ferro. A implementação efetivamente usada é a subclasse `Game4P` de `server/game.js`, cujo `resolveRound()` também ignora cartas ocultas. Assim, o servidor perde a informação necessária para comparar as cartas jogadas e pode tratar todas como empate. A correção deve manter cartas reais em estado privado do servidor e ocultar apenas os dados enviados aos clientes.
+3. **Autenticação Socket.IO — duplicidade a investigar/corrigir:** `client/index.html` carrega `socket-auth.js`; além disso, `server/app.js` injeta outro fluxo de autenticação no HTML servido pela rota raiz. O servidor rejeita um segundo evento `authenticate` em socket já autenticado. Os dois fluxos podem disputar a autenticação; é necessário consolidar em um único mecanismo e testar reconexão/renovação de token.
+4. **Configuração Firebase — divergência:** `server/app.js` publica `window.__TRUCOMANIA_CONFIG__` por `/config.js`, mas `client/auth/firebase.js` inicializa Firebase com configuração fixa. O painel administrativo carrega `config.js`. Se as variáveis do Render apontarem para projeto diferente do valor fixo no cliente, autenticação e dados podem divergir.
+5. **Economia — trilha não plenamente atômica:** o ajuste administrativo altera o saldo em transação Firestore e, em seguida, grava o registro financeiro e o log de auditoria em operações separadas. Uma falha posterior pode deixar saldo alterado sem o registro correspondente. A futura carteira deve usar ledger idempotente e gravação consistente.
+6. **Social e retenção:** amizades e presença têm implementação; mensagens de chat e convites de partida não foram localizados no backend. A presença usa memória do processo e pode não refletir corretamente uma implantação com múltiplas instâncias.
+7. **Administração/dados:** painel consulta `users`, `players`, `transactions`, `audit_logs` e `matches`; é necessário documentar fonte de verdade, papéis e criação dos registros antes de ampliar indicadores.
+
+**Prioridade preliminar para execução**
+- P0: corrigir cadastro e autenticação Socket.IO; verificar configuração Firebase; corrigir a lógica interna da mão de ferro.
+- P1: criar testes automatizados para motor de jogo e fluxos de autenticação; registrar partidas concluídas; tornar o ledger consistente.
+- P2: completar convites/chat, ranking e loja; planejar persistência de salas e presença para reinícios/múltiplas instâncias.
+- Não alterar nem marcar itens como concluídos apenas com base nesta inspeção estática. A próxima revisão deve executar a aplicação e reproduzir os defeitos antes de implementar as correções.
 
 ## Fase 1 — Recuperação e correções críticas
 
