@@ -81,3 +81,42 @@ test('somente jogadores da equipe que responde podem aceitar ou aumentar a apost
   assert.equal(game.handValue, 3);
   clearTimers(game);
 });
+
+
+test('bot parceiro responde com a própria mão quando o humano da equipe está desconectado', async () => {
+  const { game, events } = createGame();
+  game.players[1] = {
+    id: 'bot-1',
+    name: 'Bot',
+    isBot: true,
+    online: true,
+    team: 1,
+    style: { aggression: 1, bluff: 0, courage: 1, patience: 1 }
+  };
+  game.players[3].online = false;
+  game.vira = { suit: 'ouros', rank: '3' };
+  game.hands[1] = [
+    { suit: 'ouros', rank: '5' },
+    { suit: 'copas', rank: '6' },
+    { suit: 'espadas', rank: '7' }
+  ];
+  // A mão do parceiro desconectado é muito forte. O bot não pode usá-la.
+  game.hands[3] = [
+    { suit: 'paus', rank: '4' },
+    { suit: 'copas', rank: '4' },
+    { suit: 'espadas', rank: '4' }
+  ];
+  game.handValue = 9;
+  game.turnStage = 'respond';
+  game.betState = { challenger: 0, level: 'valedoze', responderTeam: 1 };
+  game.checkBotResponse = () => {};
+
+  game.scheduleOfflineResponse();
+  await new Promise(resolve => setTimeout(resolve, 750));
+
+  const handEnd = events.find(item => item.event === 'handEnd');
+  assert.equal(handEnd?.data.winnerTeam, 0);
+  assert.equal(handEnd?.data.points, 6);
+  assert.deepEqual(game.scores, [6, 0]);
+  clearTimers(game);
+});
