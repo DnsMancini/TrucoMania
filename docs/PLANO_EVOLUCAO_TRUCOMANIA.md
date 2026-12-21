@@ -148,6 +148,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 **Objetivo:** garantir que as regras do truco sejam consistentes e que o servidor seja a fonte de verdade.
 
 - [ ] Documentar regras implementadas: distribuição, ordem de jogo, rodadas, pontuação, empate, mão de 11 e mão de ferro.
+- [~] Corrigir e testar o desempate da terceira rodada: se cada dupla venceu uma das duas primeiras e a terceira empata, vence quem ganhou a primeira. (21/12/2026 — regra corrigida em `server/game-engine.js`; testes para primeira vitória, três empates e vencedor da terceira rodada criados; aguardando CI e deploy.)
 - [ ] Criar testes automatizados para regras e situações-limite.
 - [ ] Validar apostas de truco, retruco, seis, nove e doze.
 - [ ] Validar encerramento, abandono, desconexão, reconexão e substituição por bot.
