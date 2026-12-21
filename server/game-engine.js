@@ -94,7 +94,6 @@ class Game4P {
   playCard(playerIndex, card) {
     if (!isValidPlayerIndex(playerIndex) || this.turnStage !== 'play' || playerIndex !== this.currentPlayer) return false;
     const hand = this.hands[playerIndex]; let cardIndex = -1;
-    const hidden = card?.hidden === true;
     if (isValidCard(card)) cardIndex = hand.findIndex(c => c.suit === card.suit && c.rank === card.rank);
     else if (this.maoDeFerro && isValidBlindIndex(card)) cardIndex = card.blindIndex;
     else return false;
@@ -102,7 +101,8 @@ class Game4P {
     if (!this.roundCards[this.currentRound]) this.roundCards[this.currentRound] = new Array(NUM_PLAYERS).fill(null);
     if (this.roundCards[this.currentRound][playerIndex]) return false;
     const played = hand.splice(cardIndex, 1)[0];
-    const hideCard = hidden || this.maoDeFerro;
+    // A visibilidade é determinada exclusivamente pelo estado da partida; nunca pelo payload do cliente.
+    const hideCard = this.maoDeFerro;
     const publicCard = hideCard ? { hidden: true } : played;
     if (this.offlineActionTimer) { clearTimeout(this.offlineActionTimer); this.offlineActionTimer = null; }
     if (this.playersInRound === 0) this.roundStarter = playerIndex;
