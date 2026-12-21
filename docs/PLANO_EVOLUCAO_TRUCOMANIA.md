@@ -154,6 +154,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [ ] Validar apostas de truco, retruco, seis, nove e doze.
 - [ ] Validar encerramento, abandono, desconexão, reconexão e substituição por bot.
 - [ ] Garantir que cartas, pontuação e resultado sejam calculados exclusivamente no servidor.
+- [~] Garantir que o cliente não controle a ocultação das cartas fora da mão de ferro. (21/12/2026 — identificado que `playCard()` aceitava `hidden: true` junto de uma carta válida, permitindo esconder carta fora da regra; servidor agora decide a visibilidade exclusivamente por `maoDeFerro`; teste de regressão adicionado. CI e deploy desta correção pendentes.)
 - [ ] Impedir ações duplicadas, fora de turno ou incompatíveis com o estado da partida.
 - [ ] Revisar sincronização dos quatro jogadores e tratamento de latência.
 - [ ] Definir o comportamento de salas após reinício do processo no Render.
@@ -168,7 +169,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 - [ ] Revisar as personalidades de bots já existentes.
 - [ ] Criar níveis de dificuldade coerentes (fácil, normal, difícil e especialista).
-- [~] Ajustar decisões de cartas e apostas conforme contexto da partida. (21/12/2026 — corrigida decisão do bot quando parceiro e adversário empatam na maior carta: agora tenta desempatar se houver carta superior disponível, em vez de presumir que o parceiro está ganhando. Dois testes de regressão adicionados; CI e deploy pendentes.)
+- [x] Ajustar decisões de cartas e apostas conforme contexto da partida. (21/12/2026 — corrigida decisão do bot quando parceiro e adversário empatam na maior carta: agora tenta desempatar se houver carta superior disponível, em vez de presumir que o parceiro está ganhando. Dois testes de regressão adicionados; GitHub Actions aprovou 30/30 testes; Render publicou o commit `24e283a` como `Live`.)
 - [ ] Evitar comportamento previsível, injusto ou que revele informação indevida.
 - [ ] Testar bots em partidas completas e registrar taxa de decisões inválidas.
 - [ ] Melhorar feedback visual de turno, placar, pedido de truco e fim de rodada.
