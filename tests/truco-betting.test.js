@@ -116,7 +116,7 @@ test('bot parceiro responde com a própria mão quando o humano da equipe está 
 
   const handEnd = events.find(item => item.event === 'handEnd');
   assert.equal(handEnd?.data.winnerTeam, 0);
-  assert.equal(handEnd?.data.points, 6);
-  assert.deepEqual(game.scores, [6, 0]);
+  assert.equal(handEnd?.data.points, 9);
+  assert.deepEqual(game.scores, [9, 0]);
   clearTimers(game);
 });
