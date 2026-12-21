@@ -105,7 +105,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 - [x] Corrigir cadastro: campos, validação de e-mail, nickname, senha e confirmação. (21/12/2026 — campo de nickname restaurado e validação HTML do e-mail corrigida em `client/index.html`; revisão do HTML e publicação no Render confirmadas; usuário realizou cadastro com o nickname `dnsmancini`, confirmando o fluxo funcional de cadastro.)
 - [~] Unificar a autenticação do Socket.IO e o tratamento de renovação de token. (21/12/2026 — removido o fluxo duplicado injetado por `server/app.js`; `client/socket-auth.js` passou a desconectar/reconectar para renovar o token e desconectar no logout. Revisão estática concluída; deploy e teste funcional de salas/reconexão ainda pendentes.)
-- [~] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos. (21/12/2026 — criada fonte única `shared/firebase-config.json`; cliente passou a consumir `/config.js`; servidor e Firebase Admin usam o mesmo projeto, com variáveis de ambiente como sobrescrita. Revisão estática aprovada; deploy e teste funcional ainda pendentes.)
+- [~] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos. (21/12/2026 — fonte única `shared/firebase-config.json`; cliente consome `/config.js`; servidor e Firebase Admin usam o mesmo projeto. O SDK Admin foi migrado para API modular v14.7.0 para remover a dependência da API legada. Inicialização do servidor aparece nos logs; validação de endpoint `/config.js`, autenticação no navegador e chamadas Firestore ainda pendentes.)
 - [x] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores. (21/12/2026 — `server/game-engine.js` mantém a carta real apenas no estado interno; eventos públicos continuam ocultos. Teste automatizado confirmou comparação correta, vencedor da rodada e ausência de naipe/valor no payload público. GitHub Actions `Testes automatizados` concluiu com sucesso; commit de código `f1958b0` publicado no Render como `Live`.)
 - [ ] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração.
 - [ ] Revisar login, logout, recuperação de senha e persistência de sessão.
@@ -235,7 +235,8 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [ ] Revisar logs, auditoria e alertas sem registrar senhas, tokens ou dados sensíveis.
 - [ ] Revisar validação de entradas, rate limiting, CORS, sessões e proteção contra abuso.
 - [ ] Revisar regras e permissões do Firebase/Firestore/Storage.
-- [ ] Criar testes automatizados para fluxos críticos e configurar CI.
+- [~] Corrigir vulnerabilidades conhecidas nas dependências sem atualizações forçadas. (21/12/2026 — auditoria identificou 22 vulnerabilidades; `firebase-admin` atualizado para 14.7.0 com migração da API legada para modular; CI passou a aplicar somente correções compatíveis e registrar o relatório residual. Aguardando CI, lockfile atualizado, testes e nova contagem.)
+- [~] Criar testes automatizados para fluxos críticos e configurar CI. (21/12/2026 — criado workflow GitHub Actions e testes iniciais para mão de ferro e exports modulares do Firebase Admin; ampliar cobertura para autenticação, regras de aposta e integração de salas.)
 - [ ] Definir monitoramento de disponibilidade, erros, latência e uso de recursos.
 - [ ] Definir política de backup e recuperação.
 - [ ] Executar testes de carga com metas realistas.
@@ -261,6 +262,16 @@ O modelo de negócio a ser considerado no planejamento inclui:
 **Critério de conclusão:** versão publicada, fluxo principal validado em dispositivos reais e operação acompanhada.
 
 ---
+
+
+### Atualização de dependências e migração Firebase Admin — 21/12/2026
+
+- A auditoria `npm audit` no CI identificou inicialmente 22 vulnerabilidades (12 moderadas, 8 altas e 2 críticas), em dependências diretas e transitivas.
+- O `firebase-admin` 12.7.0 exigia atualização de versão principal para receber correções de dependências; a versão 14.7.0 exige Node.js 22+ e removeu a API legada por namespace.
+- Render está usando Node.js 24.14.1 e o workflow usa Node.js 22, ambos compatíveis com o requisito da versão 14.
+- `server/firebaseAdmin.js`, `server/adminRoutes.js` e `server/socketHandler-core.js` foram migrados para `initializeApp`, `cert`, `applicationDefault`, `getAuth`, `getFirestore` e `FieldValue` modulares.
+- O workflow foi ajustado para aplicar apenas `npm audit fix` (sem `--force`), executar testes, auditar novamente e salvar o `package-lock.json` atualizado quando houver mudanças.
+- Pendente: confirmar CI verde após a migração, conferir a nova auditoria, validar o deploy e exercitar autenticação/Firestore. Não declarar segurança concluída apenas por ausência de erros de build.
 
 ## Registro de execução e revisões
 
