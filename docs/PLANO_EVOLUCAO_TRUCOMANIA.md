@@ -93,7 +93,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 **Objetivo:** fazer o fluxo principal funcionar de forma confiável antes de adicionar novas funcionalidades.
 
-- [ ] Corrigir cadastro: campos, validação de e-mail, nickname, senha e confirmação.
+- [~] Corrigir cadastro: campos, validação de e-mail, nickname, senha e confirmação. (21/12/2026 — campo de nickname restaurado e validação HTML do e-mail corrigida em `client/index.html`; revisão do HTML no GitHub confirmou os campos e atributos. Pendente teste funcional no navegador/Firebase antes de marcar como concluído.)
 - [ ] Unificar a autenticação do Socket.IO e o tratamento de renovação de token.
 - [ ] Uniformizar a configuração Firebase do cliente e do servidor, eliminando divergência entre projetos.
 - [ ] Corrigir a mão de ferro mantendo o estado real das cartas no servidor e ocultando apenas a representação enviada aos jogadores.
