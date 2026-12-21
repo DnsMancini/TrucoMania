@@ -71,7 +71,10 @@ class Game4P extends BaseGame4P {
     }
 
     const humanPlayers = teamPlayers.filter(index => this.players[index] && !this.players[index].isBot);
-    const decisionPlayer = humanPlayers[0];
+    // A decisão pertence aos humanos enquanto algum integrante da equipe estiver online.
+    // O fallback automático só deve agir quando todos os humanos da equipe estiverem offline.
+    if (humanPlayers.some(index => this.players[index].online !== false)) return;
+    const decisionPlayer = humanPlayers.find(index => this.players[index].online === false);
     if (decisionPlayer === undefined) return;
     const decisionPlayerId = this.players[decisionPlayer]?.id;
 
@@ -80,7 +83,7 @@ class Game4P extends BaseGame4P {
       this.offlineActionTimer = null;
       if (this.turnStage !== 'mao11Decision' || !this.maoDe11 || this.maoDe11DecisionMade) return;
       const player = this.players[decisionPlayer];
-      if (!player || player.isBot || player.id !== decisionPlayerId) return;
+      if (!player || player.isBot || player.id !== decisionPlayerId || player.online !== false) return;
       this.respondMaoDe11(decisionPlayer, 'play');
     }, DECISION_TIMEOUT);
   }
