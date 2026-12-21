@@ -168,7 +168,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 
 - [ ] Revisar as personalidades de bots já existentes.
 - [ ] Criar níveis de dificuldade coerentes (fácil, normal, difícil e especialista).
-- [ ] Ajustar decisões de cartas e apostas conforme contexto da partida.
+- [~] Ajustar decisões de cartas e apostas conforme contexto da partida. (21/12/2026 — corrigida decisão do bot quando parceiro e adversário empatam na maior carta: agora tenta desempatar se houver carta superior disponível, em vez de presumir que o parceiro está ganhando. Dois testes de regressão adicionados; CI e deploy pendentes.)
 - [ ] Evitar comportamento previsível, injusto ou que revele informação indevida.
 - [ ] Testar bots em partidas completas e registrar taxa de decisões inválidas.
 - [ ] Melhorar feedback visual de turno, placar, pedido de truco e fim de rodada.
