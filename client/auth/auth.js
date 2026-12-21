@@ -41,6 +41,16 @@ function validarEmail(email) {
   return re.test(email);
 }
 
+function normalizarNicknamePerfil(value) {
+  const candidate = String(value || '')
+    .normalize('NFC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .replace(/[^A-Za-zÀ-ÿ0-9_ ]/g, '')
+    .slice(0, 15);
+  return candidate.length >= 3 ? candidate : 'Jogador';
+}
+
 function validarNickname(nick) {
   if (!nick || nick.length < 3 || nick.length > 15) return false;
   return /^[A-Za-zÀ-ÿ0-9_ ]+$/.test(nick);
@@ -235,10 +245,11 @@ async function loadUserProfile(user) {
     } else {
       AuthLog.info('Criando novo perfil no Firestore');
       const emailNome = user.email ? user.email.split('@')[0] : 'Jogador';
+      const nickname = normalizarNicknamePerfil(user.displayName || emailNome || 'Jogador');
       currentUserData = {
         uid: user.uid,
         email: user.email || '',
-        nickname: user.displayName || emailNome || 'Jogador',
+        nickname,
         coins: 0,
         gems: 0,
         rank: 'Iniciante',
