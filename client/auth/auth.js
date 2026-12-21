@@ -149,10 +149,25 @@ async function initAuthFlow() {
     if (user) {
       AuthLog.info('Sessão existente encontrada:', user.email);
       try {
-        await loadUserProfile(user);
+        // Uma sessão restaurada não deve deixar a abertura presa caso o Firestore
+        // esteja lento ou sem conexão. Limita a espera do perfil e libera o login.
+        let profileTimeoutId;
+        try {
+          await Promise.race([
+            loadUserProfile(user),
+            new Promise((_, reject) => {
+              profileTimeoutId = setTimeout(
+                () => reject(new Error('Tempo limite ao carregar perfil. Verifique sua conexão.')),
+                7000
+              );
+            })
+          ]);
+        } finally {
+          if (profileTimeoutId) clearTimeout(profileTimeoutId);
+        }
         enterLobby();
       } catch (profileErr) {
-        AuthLog.error('Erro ao carregar perfil:', profileErr.message);
+        AuthLog.error('Erro ao carregar perfil da sessão existente:', profileErr.message);
         forceShowLoginScreen();
       }
     } else {
