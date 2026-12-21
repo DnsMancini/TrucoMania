@@ -21,3 +21,11 @@ test('cliente não pode alterar moedas, gems, rank ou estatísticas após cadast
   assert.doesNotMatch(updateBlock, /'coins'|'gems'|'rank'|'wins'|'losses'/);
   assert.match(rules, /allow delete: if false/);
 });
+
+
+test('upload de foto permite avatar nulo somente quando avatarUrl é uma string válida', () => {
+  const updateBlock = rules.split('allow update: if')[1]?.split('allow delete:')[0] || '';
+  assert.match(updateBlock, /request\.resource\.data\.avatar == null/);
+  assert.match(updateBlock, /request\.resource\.data\.avatarUrl is string/);
+  assert.match(updateBlock, /request\.resource\.data\.avatarUrl\.size\(\) <= 2048/);
+});
