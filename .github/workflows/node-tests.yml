@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: write
+
 jobs:
   node-tests:
     runs-on: ubuntu-latest
@@ -18,8 +21,19 @@ jobs:
           node-version: 22
       - name: Instalar dependências
         run: npm install
+      - name: Aplicar correções compatíveis de dependências
+        run: npm audit fix || true
       - name: Executar testes
         run: npm test
+      - name: Salvar lockfile atualizado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(deps): atualiza lockfile com correcoes seguras"
+            git push
+          fi
       - name: Auditar dependências
         run: |
           npm audit --json > npm-audit.json || true
