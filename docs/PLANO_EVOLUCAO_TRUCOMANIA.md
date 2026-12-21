@@ -134,6 +134,15 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - Painel administrativo agora mostra coluna de avatar e prioriza `nickname` em vez de depender de `displayName`/`name`.
 - Testes aprovados: 12 testes no GitHub Actions, incluindo origem segura de imagens, resumo público sem UID/e-mail, avatar de bots, limites de nickname, atualização da mesa e exibição no painel admin. `node --check` passou nos scripts alterados; Render `Live` no commit `4b8de15`. Inspeção visual final permanece para a fase de validação.
 
+
+### Segurança do Firebase Storage — 21/12/2026
+
+- O repositório não tinha `storage.rules`, `firebase.json` nem `.firebaserc`; portanto, as regras efetivamente ativas no console não podiam ser verificadas nem reproduzidas pelo código.
+- Criado `storage.rules` alinhado ao upload atual: somente `avatars/{uid}.jpg`; leitura individual para usuários autenticados; listagem bloqueada; criação/substituição exige dono, JPEG, até 2 MB e metadata `uploadedBy` igual ao UID; remoção apenas pelo dono; todo o restante negado.
+- Criados `firebase.json` apontando para `firestore.rules` e `storage.rules`, e `.firebaserc` com projeto padrão `trucomania-fe149`.
+- Testes estáticos adicionados para confirmar caminho, limites, metadata, bloqueio de listagem e projeto configurado.
+- Importante: isso versiona a configuração desejada, mas ainda não altera as regras ativas no Firebase. A publicação depende de autenticação Firebase CLI/plugin; não afirmar que o Storage em produção já está protegido por essas regras.
+
 ## Fase 2 — Motor de jogo e multiplayer confiáveis
 
 **Objetivo:** garantir que as regras do truco sejam consistentes e que o servidor seja a fonte de verdade.
@@ -244,7 +253,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [ ] Corrigir indicadores e fontes de dados inconsistentes entre usuários, jogadores e partidas.
 - [ ] Revisar logs, auditoria e alertas sem registrar senhas, tokens ou dados sensíveis.
 - [ ] Revisar validação de entradas, rate limiting, CORS, sessões e proteção contra abuso.
-- [ ] Revisar regras e permissões do Firebase/Firestore/Storage.
+- [~] Revisar regras e permissões do Firebase/Firestore/Storage. (21/12/2026 — Firestore rules revisadas; criada `storage.rules` restritiva para avatar, `firebase.json` e `.firebaserc` para versionar o deploy. Testes estáticos aprovados; regras ainda não foram aplicadas ao projeto Firebase, pois não há sessão/credencial de deploy disponível neste ambiente.)
 - [x] Corrigir vulnerabilidades conhecidas nas dependências sem atualizações forçadas. (21/12/2026 — `firebase-admin` atualizado para 14.7.0 com migração para API modular; dependência `firebase` do Node removida por não ser usada pelo backend; `qs` atualizado por override compatível; `npm audit fix` sem `--force` atualizou transitivas e lockfile. GitHub Actions e build Render confirmaram **0 vulnerabilidades**; testes automatizados passaram; commit `4e41909` publicado como `Live`.)
 - [~] Criar testes automatizados para fluxos críticos e configurar CI. (21/12/2026 — criado workflow GitHub Actions e testes iniciais para mão de ferro e exports modulares do Firebase Admin; ampliar cobertura para autenticação, regras de aposta e integração de salas.)
 - [ ] Definir monitoramento de disponibilidade, erros, latência e uso de recursos.
@@ -297,6 +306,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 1 — fila de autenticação Socket.IO | `client/socket-auth.js`, `tests/socket-auth-queue.test.js` | 2 testes adicionais passaram: evento pré-conexão é enviado após autenticar; falha libera callback com erro; Render `Live` no commit `2c1dd1e` | Correção publicada; integração de salas/reconexão pendente |
 | 21/12/2026 | Fase 1 — smoke test Firebase | `tests/live-config-smoke.test.js`, CI | Site publicado respondeu `/config.js`; projeto Firebase e ordem de scripts confirmados; total de 5 testes passou e auditoria ficou em 0 vulnerabilidades | Configuração publicada confirmada; login/Firestore real pendente |
 | 21/12/2026 | Fase 1 — perfil/avatar na mesa e admin | `server/playerProfile.js`, `server/socketHandler-core.js`, `server/game-engine.js`, `client/game.js`, `client/admin.js`, CSS, testes | 12 testes passaram; `node --check` validou scripts; URLs restritas ao Firebase Storage; Render `Live` no commit `4b8de15` | Implementado e publicado; inspeção visual na validação final |
+| 21/12/2026 | Fase 8 — regras Firebase Storage | `storage.rules`, `firebase.json`, `.firebaserc`, `tests/storage-rules.test.js` | Regras alinhadas ao upload de avatar e 3 testes estáticos adicionados; aplicação no projeto Firebase ainda não confirmada | Versionado; aguarda deploy de regras |
 
 ## Decisões atuais do projeto
 
