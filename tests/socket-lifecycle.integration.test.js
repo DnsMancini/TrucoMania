@@ -1,0 +1,182 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { EventEmitter } = require('node:events');
+const path = require('node:path');
+
+const firebasePath = require.resolve('../server/firebaseAdmin');
+const corePath = require.resolve('../server/socketHandler-core');
+const profilePath = require.resolve('../server/playerProfile');
+
+const fakePlayers = new Map();
+const fakeAuth = {
+  async verifyIdToken(token) {
+    const uid = String(token).replace('token-', '');
+    return { uid, email: uid + '@test.local', name: uid };
+  }
+};
+const fakeDb = {
+  collection(name) {
+    assert.equal(name, 'players');
+    return {
+      doc(uid) {
+        return {
+          async get() {
+            const data = fakePlayers.get(uid) || { nickname: uid, avatar: '🎮' };
+            return { exists: true, data: () => data };
+          },
+          onSnapshot(callback) {
+            callback({ exists: true, data: () => ({ banned: false }) });
+            return () => {};
+          }
+        };
+      }
+    };
+  },
+  batch() {
+    return { set() {}, async commit() {} };
+  }
+};
+require.cache[firebasePath] = {
+  id: firebasePath, filename: firebasePath, loaded: true,
+  exports: { auth: fakeAuth, db: fakeDb, FieldValue: { increment: n => n } }
+};
+delete require.cache[corePath];
+delete require.cache[profilePath];
+const { handleSocket, rooms } = require('../server/socketHandler-core');
+
+class FakeSocket {
+  constructor(id) {
+    this.id = id;
+    this.connected = true;
+    this.handlers = new Map();
+    this.outgoing = [];
+    this.rooms = new Set();
+    this.rateLimits = new Map();
+  }
+  on(event, callback) { this.handlers.set(event, callback); return this; }
+  emit(event, data) { this.outgoing.push({ event, data }); return this; }
+  join(room) { this.rooms.add(room); return this; }
+  leave(room) { this.rooms.delete(room); return this; }
+  disconnect() {
+    this.connected = false;
+    this.handlers.get('disconnect')?.();
+  }
+  async clientEmit(event, ...args) {
+    const handler = this.handlers.get(event);
+    assert.ok(handler, 'Handler registrado: ' + event);
+    return handler(...args);
+  }
+  last(event) { return [...this.outgoing].reverse().find(item => item.event === event); }
+}
+
+class FakeIO extends EventEmitter {
+  constructor() { super(); this.sockets = new Map(); }
+  to(target) {
+    return { emit: (event, data) => {
+      for (const socket of this.sockets.values()) {
+        if (socket.rooms.has(target) || socket.id === target) socket.emit(event, data);
+      }
+    } };
+  }
+  connect(socket) {
+    this.sockets.set(socket.id, socket);
+    this.emit('connection', socket);
+  }
+}
+
+function callbackEvent(socket, event, ...args) {
+  return new Promise(resolve => socket.clientEmit(event, ...args, resolve));
+}
+
+test('quatro sockets autenticados iniciam mesa e jogador reconectado recupera estado sem duplicar assento', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const sockets = [];
+  for (let i = 0; i < 4; i++) {
+    const socket = new FakeSocket('socket-' + i);
+    io.connect(socket);
+    const auth = await callbackEvent(socket, 'authenticate', 'token-user-' + i);
+    assert.equal(auth.ok, true);
+    sockets.push(socket);
+  }
+
+  const created = await callbackEvent(sockets[0], 'createRoom', {
+    playerName: 'Jogador 0', options: { fillWithBots: false, visibility: 'private' }
+  });
+  assert.equal(created.ok, true);
+  const roomCode = created.roomCode;
+  for (let i = 1; i < 4; i++) {
+    const joined = await callbackEvent(sockets[i], 'joinRoom', {
+      roomCode, playerName: 'Jogador ' + i
+    });
+    assert.equal(joined.ok, true);
+  }
+
+  const room = rooms.get(roomCode);
+  assert.ok(room?.game, 'Partida iniciada com quatro jogadores');
+  assert.equal(room.players.length, 4);
+  assert.equal(room.players.every(player => !player.isBot && player.online), true);
+  assert.equal(room.game.turnStage, 'play');
+  for (const socket of sockets) assert.ok(socket.last('gameStateRestore') || socket.last('handStart'));
+
+  const playerIndex = room.game.currentPlayer;
+  const oldSocket = sockets[playerIndex];
+  const uid = room.players[playerIndex].uid;
+  oldSocket.disconnect();
+  assert.equal(room.players[playerIndex].online, false);
+
+  const replacementSocket = new FakeSocket('socket-reconnect-' + playerIndex);
+  io.connect(replacementSocket);
+  const auth = await callbackEvent(replacementSocket, 'authenticate', 'token-' + uid);
+  assert.equal(auth.ok, true);
+  assert.equal(auth.reconnectAvailable, true);
+  assert.equal(room.players[playerIndex].id, replacementSocket.id);
+  assert.equal(room.players[playerIndex].online, true);
+  assert.equal(room.players.filter(player => player.uid === uid).length, 1);
+  assert.ok(replacementSocket.last('gameStateRestore'));
+  assert.equal(room.game.turnStage, 'play');
+  if (room.game.offlineActionTimer) clearTimeout(room.game.offlineActionTimer);
+  for (const timer of room.offlineTimers.values()) clearTimeout(timer);
+  room.offlineTimers.clear();
+  room.game.cancelTimers?.();
+  rooms.delete(roomCode);
+});
+
+test('socket desconectado durante aposta agenda fallback e reconexão cancela o fallback correto', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const sockets = [];
+  for (let i = 0; i < 4; i++) {
+    const socket = new FakeSocket('bet-socket-' + i);
+    io.connect(socket);
+    await callbackEvent(socket, 'authenticate', 'token-bet-user-' + i);
+    sockets.push(socket);
+  }
+  const created = await callbackEvent(sockets[0], 'createRoom', {
+    playerName: 'Jogador 0', options: { fillWithBots: false, visibility: 'private' }
+  });
+  const roomCode = created.roomCode;
+  for (let i = 1; i < 4; i++) await callbackEvent(sockets[i], 'joinRoom', { roomCode, playerName: 'Jogador ' + i });
+  const room = rooms.get(roomCode);
+  const challenger = room.game.currentPlayer;
+  assert.equal(await callbackEvent(sockets[challenger], 'callBet', 'truco'), undefined);
+  // O evento callBet é callback-based; usa uma chamada direta com callback explícito para verificar.
+  const result = await callbackEvent(sockets[challenger], 'callBet', 'truco');
+  if (!room.game.betState) assert.equal(result?.error, undefined);
+  const responder = room.game.betState.responderTeam;
+  const responderIndex = room.players.findIndex((player, index) => index % 2 === responder);
+  const oldSocket = sockets[responderIndex];
+  oldSocket.disconnect();
+  assert.ok(room.game.offlineActionTimer, 'Timer de resposta offline iniciado');
+  const pendingTimer = room.game.offlineActionTimer;
+  const reconnect = new FakeSocket('bet-reconnect-' + responderIndex);
+  io.connect(reconnect);
+  await callbackEvent(reconnect, 'authenticate', 'token-' + room.players[responderIndex].uid);
+  assert.equal(room.players[responderIndex].online, true);
+  assert.notEqual(room.game.offlineActionTimer, pendingTimer);
+  if (room.game.offlineActionTimer) clearTimeout(room.game.offlineActionTimer);
+  for (const timer of room.offlineTimers.values()) clearTimeout(timer);
+  room.offlineTimers.clear();
+  room.game.cancelTimers?.();
+  rooms.delete(roomCode);
+});
