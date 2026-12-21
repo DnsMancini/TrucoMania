@@ -39,15 +39,19 @@ const server = http.createServer(app);
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:3000';
 const io = new Server(server, { cors: { origin: CLIENT_URL === '*' ? true : CLIENT_URL, methods: ['GET', 'POST'] } });
 
+const baseFirebaseConfig = require('../shared/firebase-config.json');
+
 app.get('/config.js', (_req, res) => {
   const sanitize = (value) => (typeof value === 'string' ? value.trim() : value);
   const firebaseConfig = {
-    apiKey: sanitize(process.env.FIREBASE_API_KEY) || '',
-    authDomain: sanitize(process.env.FIREBASE_AUTH_DOMAIN) || '',
-    projectId: sanitize(process.env.FIREBASE_PROJECT_ID) || '',
-    storageBucket: sanitize(process.env.FIREBASE_STORAGE_BUCKET) || '',
-    messagingSenderId: sanitize(process.env.FIREBASE_MESSAGING_SENDER_ID) || '',
-    appId: sanitize(process.env.FIREBASE_APP_ID) || ''
+    ...baseFirebaseConfig,
+    apiKey: sanitize(process.env.FIREBASE_API_KEY) || baseFirebaseConfig.apiKey,
+    authDomain: sanitize(process.env.FIREBASE_AUTH_DOMAIN) || baseFirebaseConfig.authDomain,
+    projectId: sanitize(process.env.FIREBASE_PROJECT_ID) || baseFirebaseConfig.projectId,
+    storageBucket: sanitize(process.env.FIREBASE_STORAGE_BUCKET) || baseFirebaseConfig.storageBucket,
+    messagingSenderId: sanitize(process.env.FIREBASE_MESSAGING_SENDER_ID) || baseFirebaseConfig.messagingSenderId,
+    appId: sanitize(process.env.FIREBASE_APP_ID) || baseFirebaseConfig.appId,
+    measurementId: sanitize(process.env.FIREBASE_MEASUREMENT_ID) || baseFirebaseConfig.measurementId
   };
   res.set('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.set('Pragma', 'no-cache');
