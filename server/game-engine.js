@@ -1,3 +1,4 @@
+const { toPlayerSummary } = require('./playerProfile');
 const crypto = require('crypto');
 const SUITS = ['paus', 'copas', 'espadas', 'ouros'];
 const RANKS = ['4', '5', '6', '7', 'Q', 'J', 'K', 'A', '2', '3'];
@@ -84,7 +85,7 @@ class Game4P {
     this.playersInRound = 0; this.roundStarter = (this.dealerIndex + 3) % NUM_PLAYERS;
     for (let i = 0; i < NUM_PLAYERS; i++) {
       if (this.players[i]?.isBot) continue;
-      this.emit('handStart', { player: i, hand: this.hands[i], vira: this.vira, currentPlayer: this.currentPlayer, dealer: this.dealerIndex, handValue: this.handValue, scores: this.scores, setWins: this.setWins, maoDe11: this.maoDe11, maoDe11Team: this.maoDe11Team, maoDe11DecisionMade: this.maoDe11DecisionMade, maoDeFerro: this.maoDeFerro, turnStage: this.turnStage, players: this.players.map(p => ({ name: p.name, isBot: p.isBot, online: p.online })) }, this.players[i].id);
+      this.emit('handStart', { player: i, hand: this.hands[i], vira: this.vira, currentPlayer: this.currentPlayer, dealer: this.dealerIndex, handValue: this.handValue, scores: this.scores, setWins: this.setWins, maoDe11: this.maoDe11, maoDe11Team: this.maoDe11Team, maoDe11DecisionMade: this.maoDe11DecisionMade, maoDeFerro: this.maoDeFerro, turnStage: this.turnStage, players: this.players.map(toPlayerSummary) }, this.players[i].id);
       if (this.turnStage === 'mao11Decision' && i % 2 === this.maoDe11Team) this.emit('maoDe11Decision', { team: this.maoDe11Team }, this.players[i].id);
     }
     if (this.turnStage === 'mao11Decision') this.scheduleMaoDe11Decision(); else this.scheduleOfflineTurn();
