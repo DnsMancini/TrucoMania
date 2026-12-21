@@ -253,12 +253,13 @@ function updateGameAvatar(emojiOrUrl) {
 
 async function saveAvatarToDb(emoji, avatarUrl) {
   const user = window.auth?.currentUser;
-  if (!user) return;
+  if (!user) return false;
 
   const db = window.db;
   const data = {};
   if (emoji !== undefined) data.avatar = emoji;
   if (avatarUrl !== undefined) data.avatarUrl = avatarUrl;
+  let saved = false;
 
   try {
     if (avatarUrl === null) {
@@ -269,16 +270,19 @@ async function saveAvatarToDb(emoji, avatarUrl) {
     } else {
       await db.collection('players').doc(user.uid).update(data);
     }
-  } catch (e) {
+    saved = true;
+  } catch (error) {
     try {
       const playerRef = db.collection('players').doc(user.uid);
       const playerDoc = await playerRef.get();
+      const fallbackData = { ...data };
+      if (avatarUrl === null) fallbackData.avatarUrl = firebase.firestore.FieldValue.delete();
 
       if (playerDoc.exists) {
-        await playerRef.set(data, { merge: true });
+        await playerRef.set(fallbackData, { merge: true });
       } else {
         await playerRef.set({
-          ...data,
+          ...fallbackData,
           coins: 0,
           gems: 0,
           rank: 'Iniciante',
@@ -287,10 +291,18 @@ async function saveAvatarToDb(emoji, avatarUrl) {
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       }
-    } catch (e2) {
-      console.warn('[PROFILE] Falha ao salvar avatar:', e2.message);
+      saved = true;
+    } catch (fallbackError) {
+      console.warn('[PROFILE] Falha ao salvar avatar:', fallbackError.message);
     }
   }
+
+  if (saved && window.trucoSocket) {
+    window.trucoSocket.emit('refreshPlayerProfile', (response) => {
+      if (response?.error) console.warn('[PROFILE] Não foi possível atualizar avatar na mesa:', response.error);
+    });
+  }
+  return saved;
 }
 
 // ========== UPLOAD DE FOTO ==========
