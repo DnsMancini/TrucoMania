@@ -287,6 +287,7 @@ async function saveProfileNickname(uid, nickname) {
         // O perfil realmente não existe: somente aqui é seguro inicializar os padrões.
         await playerRef.set({
           uid,
+          email: auth.currentUser?.email || '',
           nickname,
           avatar: nickname.charAt(0).toUpperCase(),
           coins: 0,
