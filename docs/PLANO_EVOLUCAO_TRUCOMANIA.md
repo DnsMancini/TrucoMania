@@ -110,7 +110,7 @@ O modelo de negócio a ser considerado no planejamento inclui:
 - [x] Corrigir exibição consistente de nickname, avatar e perfil nas telas de jogo e administração. (21/12/2026 — servidor carrega perfil Firestore e distribui resumo público seguro; mesa exibe avatar dos quatro jogadores, sincroniza alteração durante a partida e aceita imagens apenas do Firebase Storage; painel admin mostra avatar e prioriza nickname. 12 testes passaram, sintaxe JS validada e commit `4b8de15` publicado no Render como `Live`; inspeção visual final fica para a etapa de validação.)
 - [ ] Revisar login, logout, recuperação de senha e persistência de sessão.
 - [ ] Revisar permissões de jogador e administrador no servidor, sem confiar apenas no cliente.
-- [~] Revisar mensagens de erro e estados de carregamento para evitar telas travadas. (21/12/2026 — correção inicial aguarda o estado de autenticação Firebase e a transição da splash; após relato de falha apenas no navegador com sessão salva, identificado que o carregamento do perfil Firestore não tinha timeout efetivo. Adicionado limite de 7 s para liberar login se a leitura do perfil travar. CI e deploy desta segunda correção pendentes.)
+- [~] Revisar mensagens de erro e estados de carregamento para evitar telas travadas. (21/12/2026 — além do limite de 7 s no perfil, identificada duplicidade: um segundo `auth.onAuthStateChanged` era registrado no escopo global e podia interromper o carregamento antes de `initAuthFlow`; removido esse observador concorrente, mantido um único controlador de restauração da sessão e atualizado `auth.js?v=3` para invalidar o arquivo antigo em cache. Testes de regressão adicionados; CI, deploy e validação no navegador pendentes.)
 - [ ] Executar testes de regressão dos fluxos corrigidos.
 
 **Critério de conclusão:** cadastro, login, autenticação em tempo real e partidas básicas funcionam sem erros críticos; revisão de segurança e regressão aprovada.
@@ -314,6 +314,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 8 — atomicidade de saldo e auditoria | `server/adminRoutes.js`, `tests/admin-atomicity.test.js` | 2 testes de atomicidade aprovados; suíte total 20 testes; Render `Live` no commit `f293ef0` | Correção publicada e validada |
 | 21/12/2026 | Fase 2 — desempate da terceira rodada | `server/game-engine.js`, `tests/truco-tie-break.test.js` | 3 testes confirmam primeira vitória em empate da terceira, três empates sem ponto e vencedor da terceira quando há decisão; suíte total 23 testes; Render `Live` no commit `161c7ed` | Regra corrigida e publicada |
 | 21/12/2026 | Fase 2 — ordem de início após empate entre parceiros | `server/game-engine.js`, `tests/truco-round-starter.test.js` | Teste confirmou que quem jogou primeiro entre os parceiros com maior carta inicia a próxima; suíte 24 testes; Render `Live` no commit `55a6852` | Regra corrigida e publicada |
+| 21/12/2026 | Fase 1 — login preso na splash | `client/auth/auth.js`, `client/index.html`, `tests/auth-startup.test.js` | Removido observador Firebase duplicado; URL do script atualizada para `v=3` para evitar código antigo em cache; testes de regressão adicionados. CI e Render pendentes. | Correção em validação; não considerar resolvido até teste na guia normal |
 
 ## Decisões atuais do projeto
 
