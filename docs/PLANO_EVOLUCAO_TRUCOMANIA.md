@@ -148,8 +148,8 @@ O modelo de negócio a ser considerado no planejamento inclui:
 **Objetivo:** garantir que as regras do truco sejam consistentes e que o servidor seja a fonte de verdade.
 
 - [ ] Documentar regras implementadas: distribuição, ordem de jogo, rodadas, pontuação, empate, mão de 11 e mão de ferro.
-- [~] Corrigir e testar o desempate da terceira rodada: se cada dupla venceu uma das duas primeiras e a terceira empata, vence quem ganhou a primeira. (21/12/2026 — regra corrigida em `server/game-engine.js`; testes para primeira vitória, três empates e vencedor da terceira rodada criados; aguardando CI e deploy.)
-- [ ] Criar testes automatizados para regras e situações-limite.
+- [x] Corrigir e testar o desempate da terceira rodada: se cada dupla venceu uma das duas primeiras e a terceira empata, vence quem ganhou a primeira. (21/12/2026 — regra corrigida em `server/game-engine.js`; 3 testes cobrem primeira vitória, três empates e vencedor da terceira rodada; CI passou com 23 testes; commit `161c7ed` publicado no Render como `Live`.)
+- [~] Criar testes automatizados para regras e situações-limite. (21/12/2026 — 23 testes no CI cobrem mão de ferro, desempate, perfil, Storage/Firestore, fila Socket.IO e atomicidade administrativa; ainda ampliar para fluxo completo de apostas, quatro jogadores e reconexão.)
 - [ ] Validar apostas de truco, retruco, seis, nove e doze.
 - [ ] Validar encerramento, abandono, desconexão, reconexão e substituição por bot.
 - [ ] Garantir que cartas, pontuação e resultado sejam calculados exclusivamente no servidor.
@@ -311,6 +311,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 | 21/12/2026 | Fase 8 — regras Firebase Storage | `storage.rules`, `firebase.json`, `.firebaserc`, `tests/storage-rules.test.js` | Regras alinhadas ao upload de avatar e 3 testes estáticos adicionados; aplicação no projeto Firebase ainda não confirmada | Versionado; aguarda deploy de regras |
 | 21/12/2026 | Fase 8 — regras Firestore | `firestore.rules`, `tests/firestore-rules.test.js` | Testes confirmaram leitura privada e bloqueio de alterações de moedas/gems/rank/estatísticas; suíte total 18 testes, CI verde | Revisado e coberto; deploy Firebase permanece pendente |
 | 21/12/2026 | Fase 8 — atomicidade de saldo e auditoria | `server/adminRoutes.js`, `tests/admin-atomicity.test.js` | 2 testes de atomicidade aprovados; suíte total 20 testes; Render `Live` no commit `f293ef0` | Correção publicada e validada |
+| 21/12/2026 | Fase 2 — desempate da terceira rodada | `server/game-engine.js`, `tests/truco-tie-break.test.js` | 3 testes confirmam primeira vitória em empate da terceira, três empates sem ponto e vencedor da terceira quando há decisão; suíte total 23 testes; Render `Live` no commit `161c7ed` | Regra corrigida e publicada |
 
 ## Decisões atuais do projeto
 
