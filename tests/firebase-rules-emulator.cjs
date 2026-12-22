@@ -16,7 +16,9 @@ const {
 const {
   ref,
   uploadBytes,
-  deleteObject
+  deleteObject,
+  getBytes,
+  listAll
 } = require('firebase/storage');
 
 const projectId = process.env.FIREBASE_PROJECT_ID || 'demo-trucomania';
