@@ -140,3 +140,63 @@ test('Storage rejeita arquivo maior que 2 MiB', async () => {
     customMetadata: { uploadedBy: 'storage-too-large' }
   }));
 });
+
+
+test('Firestore rejeita nickname fora do padrão permitido', async () => {
+  const db = env.authenticatedContext('player-invalid-name', { email: 'badname@example.com' }).firestore();
+  await assertFails(setDoc(doc(db, 'players/player-invalid-name'), initialProfile('player-invalid-name', 'badname@example.com', '!!')));
+});
+
+test('Firestore rejeita campos extras no cadastro do perfil', async () => {
+  const db = env.authenticatedContext('player-extra', { email: 'extra@example.com' }).firestore();
+  await assertFails(setDoc(doc(db, 'players/player-extra'), {
+    ...initialProfile('player-extra', 'extra@example.com'),
+    admin: true
+  }));
+});
+
+test('Firestore bloqueia alteração de moedas pelo próprio cliente', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    await setDoc(doc(context.firestore(), 'players/player-coins'), {
+      ...initialProfile('player-coins', 'coins@example.com'),
+      createdAt: new Date()
+    });
+  });
+  const db = env.authenticatedContext('player-coins', { email: 'coins@example.com' }).firestore();
+  await assertFails(updateDoc(doc(db, 'players/player-coins'), { coins: 99999 }));
+});
+
+test('Storage permite leitura autenticada do avatar público individual', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    await uploadBytes(ref(context.storage(), 'avatars/public-avatar.jpg'), new Uint8Array([0xff, 0xd8, 0xff]), {
+      contentType: 'image/jpeg',
+      customMetadata: { uploadedBy: 'public-avatar' }
+    });
+  });
+  const storage = env.authenticatedContext('viewer').storage();
+  await assertSucceeds(getBytes(ref(storage, 'avatars/public-avatar.jpg'), 32));
+});
+
+test('Storage bloqueia listagem do diretório de avatares', async () => {
+  const storage = env.authenticatedContext('avatar-list-user').storage();
+  await assertFails(listAll(ref(storage, 'avatars')));
+});
+
+test('Storage bloqueia remoção do avatar de outro usuário', async () => {
+  await env.withSecurityRulesDisabled(async context => {
+    await uploadBytes(ref(context.storage(), 'avatars/delete-victim.jpg'), new Uint8Array([0xff, 0xd8, 0xff]), {
+      contentType: 'image/jpeg',
+      customMetadata: { uploadedBy: 'delete-victim' }
+    });
+  });
+  const storage = env.authenticatedContext('delete-attacker').storage();
+  await assertFails(deleteObject(ref(storage, 'avatars/delete-victim.jpg')));
+});
+
+test('Storage bloqueia gravação fora do diretório de avatares', async () => {
+  const storage = env.authenticatedContext('other-path-user').storage();
+  await assertFails(uploadBytes(ref(storage, 'uploads/other-path-user.jpg'), new Uint8Array([1]), {
+    contentType: 'image/jpeg',
+    customMetadata: { uploadedBy: 'other-path-user' }
+  }));
+});
