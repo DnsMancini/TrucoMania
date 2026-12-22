@@ -2,7 +2,7 @@
 
 > **Documento oficial de acompanhamento do projeto.** Atualizar este arquivo após cada etapa implementada e revisada. Não criar planos paralelos.
 >
-> Última atualização: 21/12/2026  
+> Última atualização: 22/12/2026  
 > Repositório: `DnsMancini/TrucoMania`  
 > Branch principal: `main`
 
@@ -345,3 +345,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 21/12/2026 | Fase 8 — validação real das regras Firestore e Storage no emulador | `tests/firebase-rules-emulator.cjs`, `.github/workflows/firebase-rules-emulator.yml`, `firebase.json` | Workflow isolado configurado com Node 22 e Java 25 após identificar requisito da versão atual do Firebase CLI; execução no projeto demo sem acesso à produção. CI run 50899189584 passou com 10/10 testes: perfil próprio válido, saldo adulterado/email incorreto bloqueados, avatar null condicionado a URL, perfil de outro usuário bloqueado, upload JPEG próprio permitido e caminho alheio/tipo errado/arquivo >2 MiB bloqueados. CI padrão run 50899184541 também passou; sintaxe, testes e auditoria do projeto concluídos. | Regras Firestore e Storage exercitadas de verdade no emulador; publicar regras no Firebase real e login/fluxos de perfil em navegador continuam pendentes. |
+
+
+| 22/12/2026 | Fase 8 — ampliação dos testes de regras Firebase no emulador | `tests/firebase-rules.emulator.cjs`, workflow `.github/workflows/firebase-rules-emulator.yml` | Ampliados de 10 para 17 cenários reais no Emulator: validação de nickname, campos extras, proteção de saldo, leitura individual de avatar, bloqueio de listagem, exclusão de avatar alheio e escrita fora do diretório. CI run 51201202965 passou: **17/17 testes**, 0 falhas. As regras permanecem apenas versionadas e testadas no emulador; não foram aplicadas ao Firebase de produção. | Cobertura de segurança do emulador ampliada e aprovada; aguarda conclusão da CI padrão e validação de login/perfil no navegador. |
