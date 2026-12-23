@@ -98,8 +98,8 @@
  #gameWrapper:not(.game-hidden) #vira{left:76%!important;width:60px!important;height:90px!important}
 }
 
-/* Mãos laterais: cartas DEITADAS, em fileira reta, sem rotação.
-   Preserva as coordenadas originais dos grupos em match-scene.css. */
+/* Mãos laterais: gira a carta Copag inteira, preservando a arte original.
+   A caixa permanece em proporção retrato; a rotação produz o formato paisagem. */
 #gameWrapper:not(.game-hidden) #hand1{left:14%!important;right:auto!important;top:42%!important}
 #gameWrapper:not(.game-hidden) #hand3{right:14%!important;left:auto!important;top:42%!important}
 #gameWrapper:not(.game-hidden) #hand1,
@@ -108,26 +108,29 @@
  flex-direction:row!important;
  align-items:center!important;
  justify-content:center!important;
- gap:0!important;
+ gap:8px!important;
 }
 #gameWrapper:not(.game-hidden) #hand1 .carta,
 #gameWrapper:not(.game-hidden) #hand3 .carta{
  position:relative!important;
  display:block!important;
+ box-sizing:border-box!important;
  flex:0 0 auto!important;
- width:clamp(86px,8.1vw,128px)!important;
- height:clamp(58px,5.6vw,88px)!important;
- margin-left:clamp(-24px,-1.3vw,-12px)!important;
- transform:none!important;
+ width:clamp(58px,5.6vw,88px)!important;
+ height:clamp(86px,8.1vw,128px)!important;
+ margin:0!important;
+ transform:rotate(90deg)!important;
  rotate:none!important;
+ background-position:center!important;
+ background-size:100% 100%!important;
 }
-#gameWrapper:not(.game-hidden) #hand1 .carta:first-child,
-#gameWrapper:not(.game-hidden) #hand3 .carta:first-child{margin-left:0!important}
 @media(max-width:700px){
  #gameWrapper:not(.game-hidden) #hand1{left:7%!important;right:auto!important;top:43%!important}
  #gameWrapper:not(.game-hidden) #hand3{right:7%!important;left:auto!important;top:43%!important}
+ #gameWrapper:not(.game-hidden) #hand1,
+ #gameWrapper:not(.game-hidden) #hand3{gap:6px!important}
  #gameWrapper:not(.game-hidden) #hand1 .carta,
  #gameWrapper:not(.game-hidden) #hand3 .carta{
-  width:52px!important;height:34px!important;margin-left:-11px!important;
+  width:34px!important;height:52px!important;
  }
 }
