@@ -50,3 +50,19 @@ test('mesa usa a arte texturizada original e calibra os elementos para o layout 
   assert.match(css, /#mao\s*\{[^}]*bottom:\s*2\.2vh/s);
   assert.match(css, /#gameWrapper > \.mesa::before,[\s\S]*?#gameWrapper > \.mesa::after \{ content: none; \}/);
 });
+
+
+test('status de turno não acumula texto repetido após atualizações sucessivas', () => {
+  const source = read('client/game.js');
+  assert.match(source, /function atualizarInfoLive\(\)[^{]*\{[^}]*textContent\.replace\([\s\S]*Sua vez![\s\S]*Aguardando oponente/s);
+  assert.match(source, /class="turn-status turn-status--mine"/);
+  assert.match(source, /class="turn-status turn-status--waiting"/);
+});
+
+test('ajuste fino da mesa separa mão, controles e assento do jogador', () => {
+  const css = read('client/match-visual-redesign.css');
+  assert.match(css, /#p0\s*\{[^}]*bottom:\s*29%/s);
+  assert.match(css, /#mao\s*\{[^}]*bottom:\s*max\(12px/s);
+  assert.match(css, /\.game-button-truco\s*\{[^}]*left:\s*calc\(50%\s*-\s*clamp\(410px/s);
+  assert.match(css, /#infoRodada \.turn-status--mine/);
+});
