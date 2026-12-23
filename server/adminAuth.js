@@ -23,7 +23,14 @@ function createRequireAdmin({ auth, db, logger = console, collectionName = 'user
         return res.status(401).json({ error: 'Autenticação inválida.' });
       }
 
-      const userDoc = await db.collection(collectionName).doc(decoded.uid).get();
+      const [userDoc, playerDoc] = await Promise.all([
+        db.collection(collectionName).doc(decoded.uid).get(),
+        db.collection('players').doc(decoded.uid).get()
+      ]);
+      if (playerDoc.exists && playerDoc.data()?.banned === true) {
+        return res.status(403).json({ error: 'Conta banida.' });
+      }
+
       const hasRoleRecord = userDoc.exists;
       const role = hasRoleRecord ? userDoc.data()?.role : null;
 
