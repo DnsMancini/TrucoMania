@@ -107,3 +107,17 @@ test('ausência de token não consulta Firebase nem executa a rota', async () =>
   assert.equal(h.calls.collection.length, 0);
   assert.equal(h.calls.next, 0);
 });
+
+test('HTML do painel carrega antes da autenticação, mas APIs ficam atrás do middleware', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const source = fs.readFileSync(path.join(__dirname, '..', 'server', 'adminRoutes.js'), 'utf8');
+  const pageRoute = source.indexOf("router.get('/', (_req, res) =>");
+  const authMiddleware = source.indexOf('router.use(requireAdmin);');
+  const dashboardRoute = source.indexOf("router.get('/dashboard'");
+  assert.notEqual(pageRoute, -1);
+  assert.notEqual(authMiddleware, -1);
+  assert.notEqual(dashboardRoute, -1);
+  assert.ok(pageRoute < authMiddleware, 'HTML precisa carregar para inicializar Firebase Auth');
+  assert.ok(authMiddleware < dashboardRoute, 'middleware precisa proteger a API administrativa');
+});
