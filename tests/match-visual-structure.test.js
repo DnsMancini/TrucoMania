@@ -61,8 +61,8 @@ test('status de turno não acumula texto repetido após atualizações sucessiva
 
 test('ajuste fino da mesa separa mão, controles e assento do jogador', () => {
   const css = read('client/match-visual-redesign.css');
-  assert.match(css, /#p0\s*\{[^}]*bottom:\s*29%/s);
-  assert.match(css, /#mao\s*\{[^}]*bottom:\s*max\(12px/s);
-  assert.match(css, /\.game-button-truco\s*\{[^}]*left:\s*calc\(50%\s*-\s*clamp\(410px/s);
+  assert.ok(css.includes('#p0 { bottom: 29%; }'));
+  assert.ok(css.includes('#mao { bottom: max(12px, calc(var(--safe-bottom) + 8px)); max-width: 82vw; }'));
+  assert.ok(css.includes('.game-button-truco { left: calc(50% - clamp(410px, 27vw, 445px)); }'));
   assert.match(css, /#infoRodada \.turn-status--mine/);
 });
