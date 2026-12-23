@@ -98,79 +98,31 @@
  #gameWrapper:not(.game-hidden) #vira{left:76%!important;width:60px!important;height:90px!important}
 }
 
-/* Mãos laterais: cartas distribuídas em diagonal HORIZONTAL, uma a uma.
-   Cada carta recebe coordenadas próprias; não usar o fluxo flex/empilhamento.
-   Geometria calibrada pela referência 1536x1024 e espelhada no lado oposto. */
+/* Mãos laterais: preservar posição e fluxo flex definidos em match-scene.css.
+   Cartas em pé, lado a lado, sem rotação e com sobreposição discreta. */
 #gameWrapper:not(.game-hidden) #hand1,
 #gameWrapper:not(.game-hidden) #hand3{
- width:170px!important;height:220px!important;
- display:block!important;overflow:visible!important;
- transform:none!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:0!important;
 }
-#gameWrapper:not(.game-hidden) #hand1{left:12.1%!important;right:auto!important;top:33.8%!important}
-#gameWrapper:not(.game-hidden) #hand3{right:12.1%!important;left:auto!important;top:33.8%!important}
 #gameWrapper:not(.game-hidden) #hand1 .carta,
 #gameWrapper:not(.game-hidden) #hand3 .carta{
- position:absolute!important;display:block!important;
- width:78px!important;height:112px!important;
- margin:0!important;flex:none!important;
- transform-origin:center center!important;
+ position:relative!important;
+ display:block!important;
+ flex:0 0 auto!important;
+ width:clamp(58px,5.6vw,88px)!important;
+ height:clamp(86px,8.1vw,128px)!important;
+ margin-left:clamp(-24px,-1.3vw,-12px)!important;
+ transform:none!important;
+ rotate:none!important;
 }
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){left:0!important;top:0!important;transform:rotate(18deg)!important}
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:7px!important;top:48px!important;transform:rotate(-7deg)!important}
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){left:20px!important;top:94px!important;transform:rotate(-15deg)!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){right:0!important;top:0!important;transform:rotate(-18deg)!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:7px!important;top:48px!important;transform:rotate(7deg)!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){right:20px!important;top:94px!important;transform:rotate(15deg)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta:first-child,
+#gameWrapper:not(.game-hidden) #hand3 .carta:first-child{margin-left:0!important}
 @media(max-width:700px){
- #gameWrapper:not(.game-hidden) #hand1,
- #gameWrapper:not(.game-hidden) #hand3{width:118px!important;height:166px!important;top:35%!important}
- #gameWrapper:not(.game-hidden) #hand1{left:3%!important}
- #gameWrapper:not(.game-hidden) #hand3{right:3%!important}
  #gameWrapper:not(.game-hidden) #hand1 .carta,
- #gameWrapper:not(.game-hidden) #hand3 .carta{width:48px!important;height:72px!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){left:0!important;top:0!important;transform:rotate(18deg)!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:4px!important;top:34px!important;transform:rotate(-7deg)!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){left:12px!important;top:68px!important;transform:rotate(-15deg)!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){right:0!important;top:0!important;transform:rotate(-18deg)!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:4px!important;top:34px!important;transform:rotate(7deg)!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){right:12px!important;top:68px!important;transform:rotate(15deg)!important}
-}
-
-
-/* TESTE CONTROLADO: mãos laterais em linha horizontal, sem rotação. */
-#gameWrapper:not(.game-hidden) #hand1,
-#gameWrapper:not(.game-hidden) #hand3{
- width:250px!important;height:120px!important;
- display:block!important;overflow:visible!important;
- transform:none!important;
-}
-#gameWrapper:not(.game-hidden) #hand1{left:calc(50% - 430px)!important;right:auto!important;top:43%!important}
-#gameWrapper:not(.game-hidden) #hand3{right:calc(50% - 430px)!important;left:auto!important;top:43%!important}
-#gameWrapper:not(.game-hidden) #hand1 .carta,
-#gameWrapper:not(.game-hidden) #hand3 .carta{
- position:absolute!important;top:0!important;
- width:78px!important;height:112px!important;
- margin:0!important;flex:none!important;
- transform:none!important;rotate:none!important;
-}
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){left:0!important;right:auto!important}
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:82px!important;right:auto!important}
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){left:164px!important;right:auto!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){right:0!important;left:auto!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:82px!important;left:auto!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){right:164px!important;left:auto!important}
-@media(max-width:900px){
- #gameWrapper:not(.game-hidden) #hand1{left:2%!important}
- #gameWrapper:not(.game-hidden) #hand3{right:2%!important}
- #gameWrapper:not(.game-hidden) #hand1,
- #gameWrapper:not(.game-hidden) #hand3{width:156px!important;height:76px!important;top:39%!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta,
- #gameWrapper:not(.game-hidden) #hand3 .carta{width:48px!important;height:72px!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){left:0!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:52px!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){left:104px!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){right:0!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:52px!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){right:104px!important}
+ #gameWrapper:not(.game-hidden) #hand3 .carta{
+  width:34px!important;height:52px!important;margin-left:-11px!important;
+ }
 }
