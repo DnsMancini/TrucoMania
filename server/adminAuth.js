@@ -33,11 +33,20 @@ function createRequireAdmin({ auth, db, logger = console, collectionName = 'user
 
       const hasRoleRecord = userDoc.exists;
       const role = hasRoleRecord ? userDoc.data()?.role : null;
+      // Lista explícita de UIDs administradores, configurada somente no ambiente
+      // do servidor. Nunca usar nickname, e-mail ou parâmetro enviado pelo cliente.
+      const allowlistedAdminUids = new Set(
+        (process.env.TRUCOMANIA_ADMIN_UIDS || '')
+          .split(',')
+          .map((value) => value.trim())
+          .filter(Boolean)
+      );
+      const isAllowlistedAdmin = allowlistedAdminUids.has(decoded.uid);
 
-      // Um registro explícito no Firestore é a fonte atual de autorização.
-      // O custom claim é mantido como fallback para administradores legados
-      // que ainda não possuem documento em users/{uid}.
-      const isAdmin = hasRoleRecord ? role === 'admin' : decoded.admin === true;
+      // O allowlist de servidor é uma concessão explícita de emergência.
+      // Fora dele, o papel Firestore prevalece e o custom claim serve apenas
+      // como compatibilidade para contas legadas sem documento de papel.
+      const isAdmin = isAllowlistedAdmin || (hasRoleRecord ? role === 'admin' : decoded.admin === true);
       if (!isAdmin) {
         return res.status(403).json({ error: 'Acesso negado.' });
       }
@@ -45,7 +54,7 @@ function createRequireAdmin({ auth, db, logger = console, collectionName = 'user
       req.adminUser = {
         uid: decoded.uid,
         email: decoded.email || null,
-        role: hasRoleRecord ? role : 'admin'
+        role: 'admin'
       };
 
       return next();
