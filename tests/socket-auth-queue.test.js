@@ -117,3 +117,18 @@ test('token atrasado da conta anterior não autentica socket após troca durante
   assert.equal(bridge.authTokens.includes('old-token'), false);
   assert.equal(bridge.authTokens.includes('new-token'), true);
 });
+
+test('logout durante espera de conexão libera callback da fila com erro', async () => {
+  const bridge = createBridge();
+  const socket = bridge.wrappedIo();
+
+  let callbackResult = null;
+  socket.emit('joinRoom', { roomId: 'sala-teste' }, result => { callbackResult = result; });
+  assert.equal(socket.__trucoAuthQueue.length, 1);
+
+  bridge.notifyTokenChanged(null);
+
+  assert.equal(socket.__trucoAuthQueue.length, 0);
+  assert.match(callbackResult?.error || '', /Sessão não autenticada/);
+  assert.equal(bridge.emitted.includes('joinRoom'), false);
+});
