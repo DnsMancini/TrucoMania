@@ -358,3 +358,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 23/12/2026 | Fase 1 — persistência de sessão (LOCAL/SESSION) | `tests/auth-profile.integration.test.js`, `client/auth/auth.js` | Cobertura adicionada para checkbox marcado selecionando LOCAL, desmarcado selecionando SESSION e falha de `setPersistence` mantendo login com configuração ativa, sem travar botão ou impedir entrada no lobby. A falha é registrada no console. | Testes adicionados; CI deste commit pendente. Persistência após fechar/abrir navegador e fluxo real no site ainda precisam de validação manual. |
+
+
+| 23/12/2026 | Fase 1 — prevenção de login duplicado | `tests/auth-profile.integration.test.js` | Adicionado teste disparando dois submits simultâneos no formulário e verificando que só uma chamada `signInWithEmailAndPassword` ocorre, botão é reabilitado e lobby é liberado uma vez. | CI do commit `2e27dcd` pendente. Teste real de persistência entre sessões do navegador continua pendente. |
