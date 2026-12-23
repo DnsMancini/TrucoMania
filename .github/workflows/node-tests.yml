@@ -27,6 +27,8 @@ jobs:
         run: |
           node --check server/app.js
           node --check server/firebaseAdmin.js
+          node --check server/adminAuth.js
+          node --check server/social.js
           node --check server/playerProfile.js
           node --check server/adminRoutes.js
           node --check server/socketHandler-core.js
