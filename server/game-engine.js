@@ -54,7 +54,7 @@ function isValidMaoDe11Action(action) {
 class Game4P {
   constructor(roomId, players, emit, onMatchOver = null, onBeforeNewHand = null) {
     this.roomId = roomId; this.players = players; this.emit = emit; this.onMatchOver = onMatchOver; this.onBeforeNewHand = onBeforeNewHand;
-    this.setWins = [0, 0]; this.scores = [0, 0]; this.dealerIndex = 0; this.handValue = 1;
+    this.setWins = [0, 0]; this.scores = [0, 0]; this.matchFinished = false; this.dealerIndex = 0; this.handValue = 1;
     this.maoDe11 = false; this.maoDe11Team = null; this.maoDe11DecisionMade = false; this.maoDeFerro = false;
     this.deck = []; this.hands = [[], [], [], []]; this.vira = null; this.currentPlayer = 0; this.turnStage = 'play';
     this.betState = null; this.lastBetTeam = null; this.roundCards = []; this.roundWins = [0, 0]; this.roundWinners = [];
@@ -157,9 +157,17 @@ class Game4P {
   }
 
   checkSetOver(winningTeam) {
+    if (this.matchFinished) return true;
     if (winningTeam === -1 || this.scores[winningTeam] < WIN_SCORE) return false;
     this.setWins[winningTeam]++; this.emit('setWin', { winnerTeam: winningTeam, setWins: this.setWins, scores: this.scores }, 'all');
-    if (this.setWins[winningTeam] >= 2) { this.emit('matchOver', { winnerTeam: winningTeam, setWins: this.setWins, scores: this.scores }, 'all'); if (this.onMatchOver) this.onMatchOver(winningTeam); return true; }
+    if (this.setWins[winningTeam] >= 2) {
+      this.matchFinished = true;
+      this.turnStage = 'matchOver';
+      this.cancelTimers();
+      this.emit('matchOver', { winnerTeam: winningTeam, setWins: this.setWins, scores: this.scores }, 'all');
+      if (this.onMatchOver) this.onMatchOver(winningTeam);
+      return true;
+    }
     this.scores = [0, 0]; this.emit('setStart', { setWins: this.setWins, scores: this.scores }, 'all'); this.advanceToNextHand(); return true;
   }
 
@@ -184,6 +192,7 @@ class Game4P {
   }
 
   endHand(winningTeam) {
+    if (this.matchFinished) return false;
     const points = winningTeam === -1 ? 0 : this.handValue; if (winningTeam !== -1) this.scores[winningTeam] += points;
     this.emit('handEnd', { winnerTeam: winningTeam, points, scores: this.scores, setWins: this.setWins, draw: winningTeam === -1 }, 'all');
     if (this.checkSetOver(winningTeam)) return; this.advanceToNextHand();
