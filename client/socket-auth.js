@@ -101,6 +101,19 @@
     queue.forEach(({ args }) => socket.__trucoOriginalEmit(...args));
   }
 
+  function completeAuthentication(socket, reason) {
+    return authenticateSocket(socket, reason).then((ok) => {
+      if (!socket.connected) return false;
+      socket.__trucoManiaAuthenticated = ok;
+      flushQueue(socket, ok);
+      if (ok && socket.__trucoRoomsLoadedUid !== socket.__trucoAuthUid) {
+        socket.__trucoRoomsLoadedUid = socket.__trucoAuthUid;
+        socket.__trucoOriginalEmit('getRooms');
+      }
+      return ok;
+    });
+  }
+
   function installAuthListener() {
     if (authListenerRegistered || typeof firebase === 'undefined' || !firebase.auth) return;
     authListenerRegistered = true;
@@ -123,8 +136,13 @@
       // pelo listener "connect" com o token atualizado.
       if (socket.connected && socket.__trucoManiaAuthenticated) {
         socket.__trucoManiaAuthenticated = false;
+        socket.__trucoRoomsLoadedUid = null;
         socket.disconnect();
         socket.connect();
+      } else if (socket.connected) {
+        // O socket pode ter conectado antes do login. Autentique assim que
+        // Firebase entregar a primeira identidade, sem esperar um clique/jogada.
+        completeAuthentication(socket, 'login concluído');
       }
     });
   }
@@ -148,21 +166,14 @@
         // autenticação e liberará a fila. Não descarte o evento prematuramente.
         if (!socket.connected) return socket;
 
-        authenticateSocket(socket, 'evento protegido').then((ok) => {
-          socket.__trucoManiaAuthenticated = ok;
-          flushQueue(socket, ok);
-        });
+        completeAuthentication(socket, 'evento protegido');
         return socket;
       }
       return socket.__trucoOriginalEmit(eventName, ...eventArgs);
     };
 
-    socket.on('connect', async () => {
-      socket.__trucoManiaAuthenticated = await authenticateSocket(socket, 'conexão');
-      if (socket.__trucoManiaAuthenticated) {
-        flushQueue(socket, true);
-        socket.__trucoOriginalEmit('getRooms');
-      }
+    socket.on('connect', () => {
+      completeAuthentication(socket, 'conexão');
     });
 
     socket.on('authenticated', () => {
