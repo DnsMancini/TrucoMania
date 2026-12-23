@@ -367,3 +367,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 23/12/2026 | Fase 1 — correção de expectativa na regressão de renovação de token | `tests/auth-session-regression.test.js` | CI detectou que um teste estático ainda exigia reconexão somente quando UID era igual, contradizendo a correção preventiva para troca de conta. Atualizada a asserção para validar reconexão de qualquer socket autenticado e renomeado o caso para cobrir renovação de token/identidade. | Teste corrigido; CI do novo commit pendente. |
+
+
+| 23/12/2026 | Fase 1 — corrida de troca de conta durante obtenção do token | `client/socket-auth.js`, `tests/socket-auth-queue.test.js` | Revisão adicional encontrou uma janela de corrida: a conta podia mudar enquanto `getIdToken()` aguardava e o token da identidade antiga ainda seria enviado. Agora o cliente compara o UID ativo após a resolução do token e reinicia a conexão se a identidade mudou; teste simula token atrasado, troca de usuário e confirma que token antigo não é emitido e novo UID autentica. | Correção e regressão versionadas; CI pendente. |
