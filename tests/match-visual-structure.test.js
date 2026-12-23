@@ -46,20 +46,14 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) #mao\s*\{/);
 });
 
-test('mãos dos bots laterais ficam em linha horizontal sem inclinação', () => {
+test('mãos laterais preservam posição original e cartas retas lado a lado', () => {
   const css = read('client/card-stage.css');
-  for (const selector of [
-    '#hand1 .carta:nth-child(1)', '#hand1 .carta:nth-child(2)', '#hand1 .carta:nth-child(3)',
-    '#hand3 .carta:nth-child(1)', '#hand3 .carta:nth-child(2)', '#hand3 .carta:nth-child(3)'
-  ]) assert.ok(css.includes(selector), 'posição individual ausente: ' + selector);
-  assert.match(css, /#hand1 \.carta:nth-child\(1\)\s*\{[^}]*left:0[^}]*top:0/s);
-  assert.match(css, /#hand1 \.carta:nth-child\(2\)\s*\{[^}]*left:82px[^}]*top:0/s);
-  assert.match(css, /#hand1 \.carta:nth-child\(3\)\s*\{[^}]*left:164px[^}]*top:0/s);
-  assert.match(css, /#hand3 \.carta:nth-child\(1\)\s*\{[^}]*right:0[^}]*top:0/s);
-  assert.match(css, /#hand3 \.carta:nth-child\(2\)\s*\{[^}]*right:82px[^}]*top:0/s);
-  assert.match(css, /#hand3 \.carta:nth-child\(3\)\s*\{[^}]*right:164px[^}]*top:0/s);
-  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*transform:none!important/s);
-  assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\s*\{[^}]*display:block/s);
+  const scene = read('client/match-scene.css');
+  assert.match(scene, /#hand1\{left:14%;top:42%;transform:translateY\(-50%\)\}/);
+  assert.match(scene, /#hand3\{right:14%;top:42%;transform:translateY\(-50%\)\}/);
+  assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\s*\{[^}]*display:flex!important/s);
+  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*position:relative!important[^}]*transform:none!important[^}]*rotate:none!important/s);
+  assert.match(css, /#hand1 \.carta:first-child,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta:first-child\{margin-left:0!important\}/);
 });
 
 test('status de turno não acumula texto repetido após atualizações sucessivas', () => {
