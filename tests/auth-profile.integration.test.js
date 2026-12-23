@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../client/auth/auth.js'), 'utf8');
 
-function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null } = {}) {
+function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null, resetEmailError = null } = {}) {
   const elements = new Map();
   const documentHandlers = new Map();
   const toastMessages = [];
@@ -22,6 +22,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
   };
 
   let savedProfile = null;
+  let resetEmailCalls = 0;
   const user = { uid: 'user-123', email: 'test@example.com', displayName: '  Nick   Test!!! ' };
   const db = {
     collection(name) {
@@ -49,7 +50,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
     async setPersistence() {},
     async createUserWithEmailAndPassword(email) { user.email = email; auth.currentUser = user; return { user }; },
     async signInWithEmailAndPassword() { if (signInError) throw signInError; auth.currentUser = user; return { user }; },
-    async sendPasswordResetEmail() {},
+    async sendPasswordResetEmail() { resetEmailCalls += 1; if (resetEmailError) throw resetEmailError; },
     async signOut() { auth.currentUser = null; },
   };
   const context = {
@@ -71,7 +72,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'client/auth/auth.js' });
-  return { context, user, element, getSavedProfile: () => savedProfile, documentHandlers, toastMessages };
+  return { context, user, element, getSavedProfile: () => savedProfile, documentHandlers, toastMessages, getResetEmailCalls: () => resetEmailCalls };
 }
 
 test('perfil de fallback criado pelo cliente respeita os campos iniciais permitidos pelas regras Firestore', async () => {
@@ -203,4 +204,36 @@ test('login não entra no lobby quando o perfil não pode ser carregado', async 
   assert.equal(harness.element('lobby').style.display, undefined);
   assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Sem permissão para acessar seu perfil')), true);
   assert.equal(harness.element('btnLogin').disabled, false);
+});
+
+test('recuperação de senha não revela se o email está cadastrado', async () => {
+  const harness = createAuthContext({
+    resetEmailError: Object.assign(new Error('User not found'), { code: 'auth/user-not-found' })
+  });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+
+  harness.element('forgotEmail').value = 'nao-cadastrado@example.com';
+  await harness.element('forgotForm').handlers.submit({ preventDefault() {} });
+
+  assert.equal(harness.getResetEmailCalls(), 1);
+  assert.equal(harness.element('forgotForm').style.display, 'none');
+  assert.equal(harness.element('forgotSuccess').style.display, 'block');
+  assert.equal(harness.toastMessages.some(({ message, type }) => type === 'success' && message.includes('Se o email estiver cadastrado')), true);
+  assert.equal(harness.toastMessages.some(({ message }) => message.includes('Email não encontrado')), false);
+  assert.equal(harness.element('btnForgot').disabled, false);
+});
+
+test('recuperação de senha reabilita o botão após falha de rede', async () => {
+  const harness = createAuthContext({
+    resetEmailError: Object.assign(new Error('Network error'), { code: 'auth/network-request-failed' })
+  });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+
+  harness.element('forgotEmail').value = 'test@example.com';
+  await harness.element('forgotForm').handlers.submit({ preventDefault() {} });
+
+  assert.equal(harness.element('forgotForm').style.display, undefined);
+  assert.equal(harness.element('forgotSuccess').style.display, undefined);
+  assert.equal(harness.element('btnForgot').disabled, false);
+  assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Falha de conexão')), true);
 });
