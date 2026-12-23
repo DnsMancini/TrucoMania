@@ -382,7 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
             ? firebase.auth.Auth.Persistence.LOCAL
             : firebase.auth.Auth.Persistence.SESSION;
           await auth.setPersistence(persistence);
-        } catch (pe) { AuthLog.warn('Persistência:', pe.message); }
+        } catch (pe) { AuthLog.warn('Não foi possível aplicar a preferência de persistência; o login continuará com a configuração atual:', pe.message); }
 
         const result = await auth.signInWithEmailAndPassword(email, password);
         AuthLog.info('Login OK! UID:', result.user.uid);
