@@ -1,0 +1,98 @@
+/* Cartas TrucoMania — identidade baseada na referência visual 1536x1024. */
+#gameWrapper:not(.game-hidden)>#game,
+#gameWrapper:not(.game-hidden)>#mao{
+ display:block!important;visibility:visible!important;
+}
+#gameWrapper:not(.game-hidden)>#game{position:absolute!important;inset:0!important;z-index:8!important;pointer-events:none!important;overflow:visible!important}
+#gameWrapper:not(.game-hidden)>#mao{z-index:24!important}
+#gameWrapper:not(.game-hidden) #mesaCartas{position:absolute!important;left:50%!important;top:45%!important;transform:translate(-50%,-50%)!important;width:min(44vw,660px)!important;height:min(42vh,390px)!important;z-index:15!important;overflow:visible!important}
+#gameWrapper:not(.game-hidden) #hand2{position:absolute!important;left:50%!important;top:10.4%!important;right:auto!important;transform:translateX(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand1{position:absolute!important;left:11.2%!important;top:43%!important;right:auto!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand3{position:absolute!important;right:11.2%!important;left:auto!important;top:43%!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta,
+#gameWrapper:not(.game-hidden) #hand2 .carta,
+#gameWrapper:not(.game-hidden) #hand3 .carta{
+ width:clamp(54px,5.2vw,82px)!important;height:clamp(80px,7.7vw,120px)!important;
+ flex:0 0 auto!important;margin-left:clamp(-22px,-1.35vw,-12px)!important;
+ border:2px solid #f8f5ed!important;border-radius:8px!important;
+ background:#a91d25 url("/img/carta-copag-vermelha.png") center/cover no-repeat!important;
+ box-shadow:0 7px 15px rgba(0,0,0,.46),0 1px 2px rgba(0,0,0,.3)!important;
+}
+#gameWrapper:not(.game-hidden) #hand1 .carta:first-child,
+#gameWrapper:not(.game-hidden) #hand2 .carta:first-child,
+#gameWrapper:not(.game-hidden) #hand3 .carta:first-child{margin-left:0!important}
+#gameWrapper:not(.game-hidden) #mao{
+ position:absolute!important;left:50%!important;bottom:2.6%!important;top:auto!important;
+ transform:translateX(-50%)!important;display:flex!important;align-items:flex-end!important;
+ justify-content:center!important;gap:0!important;width:max-content!important;max-width:90vw!important;
+ pointer-events:none!important;z-index:24!important
+}
+#gameWrapper:not(.game-hidden) #mao .playerCard{
+ position:relative!important;display:block!important;flex:0 1 auto!important;
+ width:clamp(112px,9.4vw,146px)!important;height:clamp(166px,14vw,222px)!important;
+ box-sizing:border-box!important;margin-left:clamp(-34px,-2vw,-20px)!important;
+ overflow:hidden!important;border:1px solid rgba(55,43,29,.25)!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#fffdf7 0%,#f7f3e9 74%,#e5dfd1 100%)!important;
+ box-shadow:0 13px 23px rgba(0,0,0,.42),inset 0 1px 2px rgba(255,255,255,.9)!important;
+ pointer-events:auto!important;cursor:pointer!important
+}
+#gameWrapper:not(.game-hidden) #mao .playerCard:first-child{margin-left:0!important;transform:rotate(-7deg) translateY(8px)!important}
+#gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(2){transform:rotate(0) translateY(-2px)!important}
+#gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(3){transform:rotate(7deg) translateY(8px)!important}
+#gameWrapper:not(.game-hidden) #mao .playerCard:hover,
+#gameWrapper:not(.game-hidden) #mao .playerCard.carta-selecionada{z-index:5!important;transform:translateY(-20px) rotate(0) scale(1.035)!important}
+#gameWrapper:not(.game-hidden) .carta.virada{
+ background:#a91d25 url("/img/carta-copag-vermelha.png") center/cover no-repeat!important;
+ border:2px solid #f8f5ed!important;border-radius:inherit!important;
+ box-shadow:0 7px 15px rgba(0,0,0,.46)!important
+}
+#gameWrapper:not(.game-hidden) .cartaMesa{
+ position:absolute!important;width:clamp(68px,6.4vw,100px)!important;height:clamp(100px,9.4vw,146px)!important;
+ border:1px solid rgba(75,58,36,.24)!important;border-radius:8px!important;overflow:hidden!important;
+ background:linear-gradient(145deg,#fffdf7 0%,#f7f3e9 75%,#e7e0d2 100%)!important;
+ box-shadow:0 9px 18px rgba(0,0,0,.38),inset 0 1px 2px rgba(255,255,255,.9)!important
+}
+#gameWrapper:not(.game-hidden) .carta-face{
+ position:absolute;inset:0;overflow:hidden;
+ background:linear-gradient(145deg,#fffdf7 0%,#f8f5ed 72%,#e9e3d7 100%);
+ color:#171717
+}
+#gameWrapper:not(.game-hidden) .carta-corner{
+ position:absolute;top:7px;left:8px;display:flex;flex-direction:column;align-items:center;
+ gap:0;font-family:Georgia,"Times New Roman",serif;font-weight:900;line-height:.88
+}
+#gameWrapper:not(.game-hidden) .carta-rank{font-size:clamp(18px,1.55vw,25px);letter-spacing:-1px}
+#gameWrapper:not(.game-hidden) .carta-corner-suit{font-size:clamp(15px,1.25vw,20px);line-height:.9}
+#gameWrapper:not(.game-hidden) .carta-center-suit{
+ position:absolute;left:50%;top:55%;transform:translate(-50%,-50%);
+ font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,4.7vw,72px);
+ line-height:1;font-weight:400;text-shadow:0 1px 0 rgba(0,0,0,.08)
+}
+#gameWrapper:not(.game-hidden) .naipe-vermelho{color:#c51d27}
+#gameWrapper:not(.game-hidden) .naipe-preto{color:#111}
+#gameWrapper:not(.game-hidden) .carta-court-art{
+ position:absolute;left:17%;right:8%;top:20%;bottom:4%;display:flex;align-items:center;justify-content:center
+}
+#gameWrapper:not(.game-hidden) .carta-court-art svg{width:100%;height:100%;display:block}
+#gameWrapper:not(.game-hidden) .cartaMesa .carta-rank{font-size:clamp(15px,1.35vw,21px)}
+#gameWrapper:not(.game-hidden) .cartaMesa .carta-corner-suit{font-size:clamp(13px,1.1vw,17px)}
+#gameWrapper:not(.game-hidden) .cartaMesa .carta-center-suit{font-size:clamp(40px,3.8vw,58px)}
+#gameWrapper:not(.game-hidden) #vira{
+ position:absolute!important;left:67%!important;top:43%!important;
+ width:clamp(78px,7vw,108px)!important;height:clamp(116px,10vw,156px)!important;
+ transform:translate(-50%,-50%) rotate(-7deg)!important;
+ border:3px solid #e6b63d!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#fffdf7,#f3eddf)!important;
+ box-shadow:0 0 0 1px rgba(255,237,170,.8),0 10px 20px rgba(0,0,0,.44)!important
+}
+#gameWrapper:not(.game-hidden) #vira .carta-rank{font-size:21px}
+#gameWrapper:not(.game-hidden) #vira .carta-corner-suit{font-size:18px}
+#gameWrapper:not(.game-hidden) #vira .carta-center-suit{font-size:56px}
+@media(max-width:700px){
+ #gameWrapper:not(.game-hidden) #mao .playerCard{width:clamp(88px,27vw,120px)!important;height:clamp(132px,40vw,180px)!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:4%!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:4%!important}
+ #gameWrapper:not(.game-hidden) #hand1 .carta,#gameWrapper:not(.game-hidden) #hand2 .carta,#gameWrapper:not(.game-hidden) #hand3 .carta{width:clamp(43px,12vw,62px)!important;height:clamp(64px,18vw,92px)!important;margin-left:-14px!important}
+ #gameWrapper:not(.game-hidden) .cartaMesa{width:clamp(52px,15vw,70px)!important;height:clamp(77px,22vw,104px)!important}
+ #gameWrapper:not(.game-hidden) #vira{left:76%!important;width:60px!important;height:90px!important}
+}
