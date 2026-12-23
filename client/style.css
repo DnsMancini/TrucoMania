@@ -1,6 +1,5 @@
-@import url("/style-base.css?v=9");
-@import url("/style-mobile-current.css?v=9");
-@import url("/btn-sair-sala.css?v=2");
-@import url("/game-events.css?v=3");
-@import url("/match-layer-audit.css?v=1");
-@import url("/match-visual-redesign.css?v=4");
+@import url("/style-base.css?v=10");
+@import url("/style-mobile-current.css?v=10");
+@import url("/btn-sair-sala.css?v=3");
+@import url("/game-events.css?v=4");
+@import url("/match-scene.css?v=1");
