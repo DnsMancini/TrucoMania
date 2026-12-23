@@ -37,3 +37,16 @@ test('restauração de partida usa o mesmo identificador do placar para o status
   const source = read('client/leave-room.js');
   assert.match(source, /getElementById\('trucoStatusPlacar'\) \|\| document\.getElementById\('trucoStatus'\)/);
 });
+
+
+test('mesa usa a arte texturizada original e calibra os elementos para o layout de referência', () => {
+  const css = read('client/match-visual-redesign.css');
+  assert.match(css, /background:\s*#120904 url\("\/img\/mesa\.png\?v=2"\) center center \/ 100% 100% no-repeat/);
+  assert.match(css, /#mesaCartas\s*\{[^}]*top:\s*41\.5%/s);
+  assert.match(css, /#vira\s*\{[^}]*left:\s*69%/s);
+  assert.match(css, /#painelHistorico\s*\{[^}]*top:\s*15%/s);
+  assert.match(css, /#placar\s*\{[^}]*top:\s*2%/s);
+  assert.match(css, /#hand2\s*\{[^}]*top:\s*10\.2%/s);
+  assert.match(css, /#mao\s*\{[^}]*bottom:\s*2\.2vh/s);
+  assert.match(css, /#gameWrapper > \.mesa::before,[\s\S]*?#gameWrapper > \.mesa::after \{ content: none; \}/);
+});
