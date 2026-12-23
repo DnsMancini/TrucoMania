@@ -21,14 +21,15 @@ test('HTML do painel carrega para iniciar Firebase Auth e todas as APIs ficam at
     assert.notEqual(position, -1, 'Rota ausente: ' + route);
     assert.ok(guard < position, 'Middleware deve ser registrado antes de ' + route);
   }
-  assert.match(appSource, /app\\.use\\('\/admin',\\s*adminRoutes\\)/);
+  assert.ok(appSource.includes("app.use('/admin', adminRoutes)"));
 });
 
 test('middleware administrativo exige Bearer token, valida revogação e consulta papel atual', () => {
   assert.match(adminAuthSource, /startsWith\('Bearer '\)/);
   assert.match(adminAuthSource, /auth\.verifyIdToken\(token, true\)/);
   assert.match(adminAuthSource, /db\.collection\(collectionName\)/);
-  assert.match(adminAuthSource, /TRUCOMANIA_ADMIN_UIDS/);\n  assert.match(adminAuthSource, /hasRoleRecord \? role === 'admin' : decoded\.admin === true/);
+  assert.match(adminAuthSource, /TRUCOMANIA_ADMIN_UIDS/);
+  assert.match(adminAuthSource, /hasRoleRecord \? role === 'admin' : decoded\.admin === true/);
 });
 
 test('eventos que alteram partida ou perfil exigem autenticação no servidor', () => {
