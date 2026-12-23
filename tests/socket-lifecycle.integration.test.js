@@ -333,7 +333,7 @@ test('partida aleatória atribui equipe conforme o assento ao entrar em sala agu
 });
 
 
-test('mesma conta não pode manter entradas pendentes em duas salas', async () => {
+test('mesma conta não pode entrar em duas salas diferentes', async () => {
   const io = new FakeIO();
   handleSocket(io);
   const publicHost = new FakeSocket('pending-public-host');
@@ -356,7 +356,7 @@ test('mesma conta não pode manter entradas pendentes em duas salas', async () =
   const firstRequest = await callbackEvent(entrant, 'randomMatch', { playerName: 'Entrante' });
   assert.equal(firstRequest.roomCode, publicRoom.roomCode);
   assert.equal(firstRequest.waiting, true);
-  assert.equal(rooms.get(publicRoom.roomCode).pendingJoins.has('pending-entrant'), true);
+  assert.equal(rooms.get(publicRoom.roomCode).players.some(player => player.uid === 'pending-entrant'), true);
 
   const secondRequest = await callbackEvent(entrant, 'joinRoom', {
     roomCode: privateRoom.roomCode, playerName: 'Entrante'
