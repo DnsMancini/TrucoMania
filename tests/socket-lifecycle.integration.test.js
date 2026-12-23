@@ -331,3 +331,39 @@ test('partida aleatória atribui equipe conforme o assento ao entrar em sala agu
 
   rooms.delete(created.roomCode);
 });
+
+
+test('mesma conta não pode manter entradas pendentes em duas salas', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const publicHost = new FakeSocket('pending-public-host');
+  const privateHost = new FakeSocket('pending-private-host');
+  const entrant = new FakeSocket('pending-entrant');
+  for (const socket of [publicHost, privateHost, entrant]) {
+    io.connect(socket);
+    await callbackEvent(socket, 'authenticate', 'token-' + socket.id);
+  }
+
+  const publicRoom = await callbackEvent(publicHost, 'createRoom', {
+    playerName: 'Público', options: { fillWithBots: false, visibility: 'public' }
+  });
+  const privateRoom = await callbackEvent(privateHost, 'createRoom', {
+    playerName: 'Privado', options: { fillWithBots: false, visibility: 'private' }
+  });
+  assert.equal(publicRoom.ok, true);
+  assert.equal(privateRoom.ok, true);
+
+  const firstRequest = await callbackEvent(entrant, 'randomMatch', { playerName: 'Entrante' });
+  assert.equal(firstRequest.roomCode, publicRoom.roomCode);
+  assert.equal(firstRequest.waiting, true);
+  assert.equal(rooms.get(publicRoom.roomCode).pendingJoins.has('pending-entrant'), true);
+
+  const secondRequest = await callbackEvent(entrant, 'joinRoom', {
+    roomCode: privateRoom.roomCode, playerName: 'Entrante'
+  });
+  assert.match(secondRequest.error, /já está em uma partida/i);
+  assert.equal(rooms.get(privateRoom.roomCode).pendingJoins.has('pending-entrant'), false);
+
+  rooms.delete(publicRoom.roomCode);
+  rooms.delete(privateRoom.roomCode);
+});
