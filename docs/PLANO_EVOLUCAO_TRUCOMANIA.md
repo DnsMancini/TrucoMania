@@ -398,3 +398,14 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
   - Correção inicial: normalização do status de turno, hierarquia visual própria para o status, redução e reposicionamento da mão, separação dos controles e reposicionamento dos assentos laterais/inferior. Mantidos IDs, classes funcionais, eventos Socket.IO e lógica do motor.
   - Arquivos: client/game.js, client/match-visual-redesign.css, client/style.css, client/index.html, tests/match-visual-structure.test.js.
   - Pendente: CI, deploy Live e comparação com nova captura real em 1600×900; ajustar diferenças restantes antes de marcar como concluído.
+
+
+### Reconstrução integral da cena visual da partida — 23/12/2026
+
+- [~] Substituir a composição visual fragmentada por uma cena única, responsiva e coordenada.
+  - Criado `client/match-scene.css` como camada visual principal nova, com mesa texturizada, moldura, jogadores, avatares, leques de cartas, mão do usuário, cartas jogadas, vira, placar, histórico, cronômetro, indicador de turno, controles de truco e painel de resposta.
+  - `client/style.css` deixa de importar as camadas antigas `match-visual-redesign.css` e `match-layer-audit.css`; mantém base, lobby, saída de sala e eventos. A nova cena é carregada por último.
+  - Mantidos os IDs e classes funcionais consumidos por `game.js`, `game/table.js`, `game/turn.js` e `game-events.js`. Não houve alteração nas regras, Socket.IO, distribuição de cartas ou lógica do motor.
+  - A nova folha inclui composição desktop e adaptação mobile; os quatro naipes e cores vermelha/preta das cartas são preservados.
+  - Cache bust atualizado no HTML.
+  - Pendente: CI, deploy Live e inspeção visual real. A fidelidade final só será aceita após comparar a captura do navegador com a imagem de referência e ajustar diferenças de escala, textura, iluminação e coordenadas.
