@@ -25,6 +25,7 @@ let particlesSystem = null;
 let hazeEffect = null;
 let currentUserData = null;
 let isSubmitting = false;
+let isLoggingOut = false;
 let authFlowStarted = false;
 let authCheckResolved = false;
 
@@ -638,8 +639,26 @@ document.addEventListener('DOMContentLoaded', () => {
 // Não registrar um segundo observador global aqui: ele podia competir com a tela de login.
 
 async function logout() {
+  if (isLoggingOut) return;
+  isLoggingOut = true;
+  const logoutButton = document.getElementById('btnLogout');
+  if (logoutButton) logoutButton.disabled = true;
   AuthLog.info('Logout');
-  try { await auth.signOut(); } catch (e) { AuthLog.warn('Erro signOut:', e.message); }
+
+  try {
+    // Só limpar o estado visual depois que o Firebase confirmar o encerramento.
+    // Se signOut falhar, manter a sessão e o lobby coerentes para nova tentativa.
+    await auth.signOut();
+  } catch (error) {
+    AuthLog.warn('Não foi possível encerrar a sessão Firebase:', error?.message || error);
+    isLoggingOut = false;
+    if (logoutButton) logoutButton.disabled = false;
+    if (typeof UIEffects !== 'undefined') {
+      UIEffects.showToast('Não foi possível sair da conta. Verifique sua conexão e tente novamente.', 'error');
+    }
+    return;
+  }
+
   currentUserData = null;
   currentState = AUTH_STATE.CHECKING;
   authFlowStarted = false;
@@ -651,9 +670,13 @@ async function logout() {
       if (lobby) lobby.style.display = 'none';
       if (authOverlay) authOverlay.style.display = 'flex';
       showScreen(AUTH_STATE.LOGIN);
+      isLoggingOut = false;
+      if (logoutButton) logoutButton.disabled = false;
     }, 300);
     if (typeof UIEffects !== 'undefined') UIEffects.showToast('Desconectado', 'success');
-  } catch (err) {
+  } catch (error) {
+    isLoggingOut = false;
+    if (logoutButton) logoutButton.disabled = false;
     location.reload();
   }
 }
