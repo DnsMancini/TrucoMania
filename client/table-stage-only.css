@@ -5,7 +5,7 @@
  display:block!important;overflow:hidden!important;isolation:isolate!important;
  background:radial-gradient(ellipse at 50% 48%,#28180e 0%,#170d07 58%,#080503 100%)!important;
 }
-#gameWrapper:not(.game-hidden)>:not(.mesa){display:none!important;visibility:hidden!important}
+#gameWrapper:not(.game-hidden)>:not(.mesa):not(#game):not(#mao){display:none!important;visibility:hidden!important}
 #gameWrapper:not(.game-hidden)>.mesa{
  position:absolute!important;z-index:2!important;display:block!important;
  left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;
