@@ -896,3 +896,51 @@ body:has(#gameWrapper:not(.game-hidden)) {
   #mao { bottom: 1.5%; }
   .game-button, .game-button-truco, .game-button-correr { bottom: 20%; }
 }
+
+
+/* Ajuste fino pós-captura real (viewport desktop 1600x900).
+   Corrige colisões observadas sem alterar IDs, eventos ou regras do jogo. */
+#painelHistorico { top: 15%; left: 1.2%; width: clamp(225px, 17vw, 260px); padding: 12px 16px 13px; gap: 9px; }
+#infoRodada { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; white-space: normal; font-size: clamp(17px, 1.55vw, 24px); }
+#infoRodada .turn-status { display: inline-flex; align-items: center; max-width: 100%; padding: 4px 9px; border-radius: 999px; font-size: clamp(12px, 1.05vw, 15px); line-height: 1.15; font-weight: 850; white-space: normal; text-shadow: none; }
+#infoRodada .turn-status--mine { color: #a8f0b3; background: rgba(31,119,59,.28); border: 1px solid rgba(105,220,132,.42); }
+#infoRodada .turn-status--waiting, #infoRodada .turn-status--decision { color: #ffe19a; background: rgba(150,103,18,.22); border: 1px solid rgba(230,184,77,.38); }
+#historicoRodadas { gap: 17px; }
+.bolinha-rodada { width: 31px; height: 31px; }
+#p1 { left: 4.3%; top: 42%; }
+#p3 { right: 4.3%; top: 42%; }
+#hand1 { left: 14%; top: 42%; }
+#hand3 { right: 14%; top: 42%; }
+#p0 { bottom: 29%; }
+#p0 .avatar { width: clamp(58px, 5.2vw, 78px); height: clamp(58px, 5.2vw, 78px); }
+#p0 .name { max-width: 180px; }
+#mao { bottom: max(12px, calc(var(--safe-bottom) + 8px)); max-width: 82vw; }
+#mao .playerCard { width: clamp(94px, 7.4vw, 120px); margin-left: clamp(-24px, -1.55vw, -12px); border-radius: 10px; }
+#mao .playerCard:first-child { margin-left: 0; }
+.game-button, .game-button-truco, .game-button-correr { bottom: 30%; width: clamp(178px, 14vw, 220px); max-width: 22vw; height: clamp(58px, 5.5vw, 76px); border-radius: 18px; font-size: clamp(19px, 1.8vw, 27px); }
+.game-button-truco { left: calc(50% - clamp(410px, 27vw, 445px)); }
+.game-button-correr { left: calc(50% + clamp(190px, 13vw, 215px)); }
+#mesaCartas { top: 43%; width: min(44vw, 680px); height: min(36vh, 360px); }
+#vira { left: 65%; top: 43%; }
+.cronometro { left: 30%; top: 46%; }
+@media (max-width: 1100px) and (min-width: 701px) {
+  #p1 { left: 2.2%; } #p3 { right: 2.2%; }
+  #hand1 { left: 11%; } #hand3 { right: 11%; }
+  #mao .playerCard { width: clamp(82px, 8vw, 104px); }
+  .game-button, .game-button-truco, .game-button-correr { bottom: 29%; width: 160px; max-width: 20vw; height: 56px; font-size: 18px; }
+  .game-button-truco { left: calc(50% - 330px); }
+  .game-button-correr { left: calc(50% + 170px); }
+}
+@media (max-width: 700px) {
+  #painelHistorico { top: 16%; width: min(30vw, 160px); padding: 6px 8px; }
+  #infoRodada { font-size: clamp(10px, 2.4vw, 14px); gap: 4px; }
+  #infoRodada .turn-status { font-size: clamp(8px, 1.8vw, 10px); padding: 3px 5px; }
+  #p1 { left: 1%; top: 41%; } #p3 { right: 1%; top: 41%; }
+  #hand1 { left: 7%; top: 44%; } #hand3 { right: 7%; top: 44%; }
+  #p0 { bottom: 25%; }
+  #mao { bottom: 1.5%; max-width: 82vw; }
+  #mao .playerCard { width: clamp(48px, 10vw, 68px); }
+  .game-button, .game-button-truco, .game-button-correr { bottom: 23%; width: clamp(92px, 22vw, 132px); max-width: 24vw; height: clamp(32px, 6vw, 42px); font-size: clamp(10px, 2.3vw, 14px); }
+  .game-button-truco { left: calc(50% - 145px); }
+  .game-button-correr { left: calc(50% + 13px); }
+}
