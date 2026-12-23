@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../client/auth/auth.js'), 'utf8');
 
-function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null, resetEmailError = null, signOutError = null } = {}) {
+function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null, resetEmailError = null, signOutError = null, persistenceError = null } = {}) {
   const elements = new Map();
   const documentHandlers = new Map();
   const toastMessages = [];
@@ -23,6 +23,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
 
   let savedProfile = null;
   let resetEmailCalls = 0;
+  const persistenceCalls = [];
   const user = { uid: 'user-123', email: 'test@example.com', displayName: '  Nick   Test!!! ' };
   const db = {
     collection(name) {
@@ -47,7 +48,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
   const auth = {
     currentUser: restoredUser || null,
     onAuthStateChanged(callback) { callback(restoredUser || null); return () => {}; },
-    async setPersistence() {},
+    async setPersistence(value) { persistenceCalls.push(value); if (persistenceError) throw persistenceError; },
     async createUserWithEmailAndPassword(email) { user.email = email; auth.currentUser = user; return { user }; },
     async signInWithEmailAndPassword() { if (signInError) throw signInError; auth.currentUser = user; return { user }; },
     async sendPasswordResetEmail() { resetEmailCalls += 1; if (resetEmailError) throw resetEmailError; },
@@ -72,7 +73,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'client/auth/auth.js' });
-  return { context, user, element, getSavedProfile: () => savedProfile, documentHandlers, toastMessages, getResetEmailCalls: () => resetEmailCalls };
+  return { context, user, element, getSavedProfile: () => savedProfile, documentHandlers, toastMessages, getResetEmailCalls: () => resetEmailCalls, persistenceCalls };
 }
 
 test('perfil de fallback criado pelo cliente respeita os campos iniciais permitidos pelas regras Firestore', async () => {
@@ -270,4 +271,42 @@ test('falha no signOut mantém sessão e perfil ativos e permite tentar novament
   assert.equal(harness.element('lobby').style.display, undefined);
   assert.equal(harness.element('btnLogout').disabled, false);
   assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Verifique sua conexão')), true);
+});
+
+
+test('login escolhe persistência LOCAL quando manter login está marcado', async () => {
+  const harness = createAuthContext({ existingProfile: { uid: 'user-123', nickname: 'Persistente', coins: 0 } });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  harness.element('rememberMe').checked = true;
+  await harness.element('loginForm').handlers.submit({ preventDefault() {} });
+  assert.deepEqual(harness.persistenceCalls, ['LOCAL']);
+  assert.equal(harness.element('lobby').style.display, 'block');
+});
+
+test('login escolhe persistência SESSION quando manter login está desmarcado', async () => {
+  const harness = createAuthContext({ existingProfile: { uid: 'user-123', nickname: 'Sessao', coins: 0 } });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  harness.element('rememberMe').checked = false;
+  await harness.element('loginForm').handlers.submit({ preventDefault() {} });
+  assert.deepEqual(harness.persistenceCalls, ['SESSION']);
+  assert.equal(harness.element('lobby').style.display, 'block');
+});
+
+test('falha ao aplicar persistência é registrada e login segue com configuração atual', async () => {
+  const harness = createAuthContext({
+    existingProfile: { uid: 'user-123', nickname: 'FallbackPersistencia', coins: 0 },
+    persistenceError: new Error('persistence unavailable')
+  });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  harness.element('rememberMe').checked = true;
+  await harness.element('loginForm').handlers.submit({ preventDefault() {} });
+  assert.deepEqual(harness.persistenceCalls, ['LOCAL']);
+  assert.equal(harness.element('lobby').style.display, 'block');
+  assert.equal(harness.element('btnLogin').disabled, false);
 });
