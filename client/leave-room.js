@@ -223,7 +223,7 @@
     const teamAScoreEl = document.getElementById('teamAScore');
     const teamBScoreEl = document.getElementById('teamBScore');
     const infoRodadaEl = document.getElementById('infoRodada');
-    const trucoStatusEl = document.getElementById('trucoStatus');
+    const trucoStatusEl = document.getElementById('trucoStatusPlacar') || document.getElementById('trucoStatus');
     const painelHistorico = document.getElementById('historicoRodadas');
     const btnTruco = document.getElementById('btnTruco');
     const btnCorrer = document.getElementById('btnCorrer');
