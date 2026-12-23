@@ -361,3 +361,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 23/12/2026 | Fase 1 — prevenção de login duplicado | `tests/auth-profile.integration.test.js` | Adicionado teste disparando dois submits simultâneos no formulário e verificando que só uma chamada `signInWithEmailAndPassword` ocorre, botão é reabilitado e lobby é liberado uma vez. | CI do commit `2e27dcd` pendente. Teste real de persistência entre sessões do navegador continua pendente. |
+
+
+| 23/12/2026 | Fase 1 — troca de conta e sessão Socket.IO | `client/socket-auth.js`, `tests/socket-auth-queue.test.js` | Revisão preventiva identificou que, ao mudar diretamente de usuário Firebase enquanto o socket permanecia autenticado, o listener só reconectava quando o UID era igual; isso podia manter a sessão Socket.IO anterior. Corrigido para reconectar qualquer socket já autenticado ao receber nova identidade/token e adicionada regressão simulando troca de UID e autenticação com o novo usuário. CI do commit ainda pendente. | Correção e teste versionados; aguarda CI. Validação real no navegador continua pendente. |
