@@ -1,5 +1,6 @@
 const express = require('express');
 const { auth, db, FieldValue } = require('./firebaseAdmin');
+const { createRequireAdmin } = require('./adminAuth');
 
 const router = express.Router();
 
@@ -61,35 +62,7 @@ function buildSuspiciousAlerts(transactions, matches) {
   return alerts;
 }
 
-async function requireAdmin(req, res, next) {
-  try {
-    const header = req.headers.authorization || '';
-    const token = header.startsWith('Bearer ') ? header.slice(7) : null;
-
-    if (!token) {
-      return res.status(401).json({ error: 'Token ausente.' });
-    }
-
-    const decoded = await auth.verifyIdToken(token);
-    const userDoc = await db.collection(COLLECTIONS.authUsers).doc(decoded.uid).get();
-    const role = userDoc.exists ? userDoc.data()?.role : null;
-
-    if (decoded.admin !== true && role !== 'admin') {
-      return res.status(403).json({ error: 'Acesso negado.' });
-    }
-
-    req.adminUser = {
-      uid: decoded.uid,
-      email: decoded.email || null,
-      role: role || (decoded.admin ? 'admin' : 'user')
-    };
-
-    next();
-  } catch (error) {
-    console.error('[admin] Falha na autenticação:', error.message);
-    res.status(401).json({ error: 'Autenticação inválida.' });
-  }
-}
+const requireAdmin = createRequireAdmin({ auth, db });
 
 router.use(requireAdmin);
 
