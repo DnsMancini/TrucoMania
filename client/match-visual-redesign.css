@@ -538,7 +538,7 @@ body:has(#gameWrapper:not(.game-hidden)) {
 .bet-response-title { color: #f1c40f; font-size: 18px; font-weight: 900; }
 .bet-response-value { margin-top: 3px; color: rgba(255,255,255,.75); font-size: 12px; }
 .bet-response-actions { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
-.bet-response-actions button { min-width: 96px; height: 36px; padding: 0 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font: 800 10px inherit; cursor: pointer; }
+.bet-response-actions button { min-width: 96px; height: 36px; padding: 0 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font-family: inherit; font-size: 10px; font-weight: 800; cursor: pointer; }
 #betAcceptBtn { border-color: rgba(92,184,92,.55); }
 #betRaiseBtn { border-color: rgba(241,196,15,.55); }
 #betFleeBtn { border-color: rgba(217,83,79,.55); }
