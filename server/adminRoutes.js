@@ -64,11 +64,14 @@ function buildSuspiciousAlerts(transactions, matches) {
 
 const requireAdmin = createRequireAdmin({ auth, db });
 
-router.use(requireAdmin);
-
+// A página HTML precisa carregar sem token para inicializar o Firebase Auth no navegador.
+// Isso não expõe dados: todas as rotas de API abaixo continuam protegidas pelo middleware.
 router.get('/', (_req, res) => {
+  res.set('Cache-Control', 'no-store');
   res.sendFile('admin.html', { root: 'client' });
 });
+
+router.use(requireAdmin);
 
 router.get('/dashboard', async (_req, res) => {
   try {
