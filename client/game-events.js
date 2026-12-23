@@ -177,7 +177,7 @@
     if (!gameWrapper) return;
     const container = document.createElement('div');
     container.id = 'compartilharSala';
-    container.innerHTML = '<button id="btnCompartilharSala" type="button" aria-label="Compartilhar sala" title="Compartilhar sala">↗</button><div id="codigoSalaHint" role="status"></div>';
+    container.innerHTML = '<button id="btnCompartilharSala" type="button" aria-label="Compartilhar sala" title="Compartilhar sala">⛓</button><div id="codigoSalaHint" role="status">Código da sala</div>';
     gameWrapper.appendChild(container);
     shareButton = container.querySelector('#btnCompartilharSala');
     codeHint = container.querySelector('#codigoSalaHint');
