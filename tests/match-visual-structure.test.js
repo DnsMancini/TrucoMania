@@ -54,6 +54,8 @@ test('mãos dos bots laterais usam posicionamento individual em leque horizontal
     '#hand3 .carta:nth-child(1)', '#hand3 .carta:nth-child(2)', '#hand3 .carta:nth-child(3)'
   ]) assert.ok(css.includes(selector), 'posição individual ausente: ' + selector);
   assert.match(css, /#hand1 \.carta:nth-child\(2\)\s*\{[^}]*left:7px[^}]*top:48px/s);
+  assert.match(css, /#hand1 \.carta:nth-child\(2\)\s*\{[^}]*rotate\(-7deg\)/s);
+  assert.match(css, /#hand3 \.carta:nth-child\(2\)\s*\{[^}]*rotate\(7deg\)/s);
   assert.match(css, /#hand1 \.carta:nth-child\(3\)\s*\{[^}]*left:20px[^}]*top:94px/s);
   assert.match(css, /#hand3 \.carta:nth-child\(2\)\s*\{[^}]*right:7px[^}]*top:48px/s);
   assert.match(css, /#hand3 \.carta:nth-child\(3\)\s*\{[^}]*right:20px[^}]*top:94px/s);
