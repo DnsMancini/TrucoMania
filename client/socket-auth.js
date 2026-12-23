@@ -178,7 +178,7 @@
     };
 
     socket.on('connect', () => {
-      completeAuthentication(socket, 'conexão');
+      return completeAuthentication(socket, 'conexão');
     });
 
     socket.on('authenticated', () => {
