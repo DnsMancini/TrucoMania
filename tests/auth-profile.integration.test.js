@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../client/auth/auth.js'), 'utf8');
 
-function createAuthContext({ existingProfile = null } = {}) {
+function createAuthContext({ existingProfile = null, restoredUser = null } = {}) {
   const elements = new Map();
   const element = (id) => {
     if (!elements.has(id)) {
@@ -53,7 +53,7 @@ function createAuthContext({ existingProfile = null } = {}) {
     auth: { currentUser: user },
     db,
     UIEffects: { showToast() {}, showLoading() {}, hideLoading() {} },
-    CustomEvent: function CustomEvent(name, options) { this.type = name; this.detail = options?.detail; },
+    AuthTransitions: { animateLoading: async () => {} },\n    CustomEvent: function CustomEvent(name, options) { this.type = name; this.detail = options?.detail; },
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'client/auth/auth.js' });
@@ -92,4 +92,31 @@ test('perfil existente é carregado sem sobrescrever dados do jogador', async ()
   assert.equal(profile.coins, existing.coins);
   assert.equal(profile.gems, existing.gems);
   assert.equal(harness.getSavedProfile(), null);
+});
+
+
+test('inicialização sem sessão encerra splash e mostra formulário de login', async () => {
+  const harness = createAuthContext();
+  await harness.context.initAuthFlow();
+  await new Promise((resolve) => setTimeout(resolve, 550));
+
+  assert.equal(harness.context.splashScreen.style.display, 'none');
+  assert.equal(harness.context.authOverlay.style.display, 'flex');
+  assert.equal(harness.context.loginScreen.style.display, 'flex');
+});
+
+test('sessão restaurada carrega perfil e libera lobby sem deixar splash por cima', async () => {
+  const restored = {
+    uid: 'user-123', email: 'test@example.com', nickname: 'PerfilRestaurado',
+    coins: 21, gems: 4, rank: 'Bronze', wins: 2, losses: 0,
+  };
+  const harness = createAuthContext({ existingProfile: restored, restoredUser: { uid: 'user-123', email: 'test@example.com' } });
+  await harness.context.initAuthFlow();
+
+  assert.equal(harness.context.splashScreen.style.display, 'none');
+  assert.equal(harness.context.authOverlay.style.display, 'none');
+  assert.equal(harness.context.document.getElementById('lobby').style.display, 'block');
+  assert.equal(harness.context.document.getElementById('playerDisplayName').textContent, 'PerfilRestaurado');
+  assert.equal(harness.context.document.getElementById('playerCoins').textContent, '21');
+  assert.equal(harness.context.document.getElementById('playerGems').textContent, '4');
 });
