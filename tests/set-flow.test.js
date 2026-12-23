@@ -41,6 +41,17 @@ test('duas vitórias de set encerram a partida e uma vitória reinicia a pontua�
   assert.equal(events.filter(event => event.event === 'setWin').length, 2);
   assert.equal(events.filter(event => event.event === 'setStart').length, 1);
   assert.equal(events.filter(event => event.event === 'matchOver').length, 1);
+  assert.equal(game.matchFinished, true);
+  assert.equal(game.turnStage, 'matchOver');
+
+  const eventCount = events.length;
+  const scoreAfterMatch = [...game.scores];
+  game.endHand(0);
+  assert.deepEqual(game.scores, scoreAfterMatch, 'encerramento repetido não altera a pontuação');
+  assert.deepEqual(game.setWins, [2, 0], 'vitória de set não é contabilizada duas vezes');
+  assert.equal(events.length, eventCount, 'nenhum evento duplicado após matchOver');
+  assert.equal(matchWinner, 0, 'callback de resultado é executado uma única vez');
+  assert.equal(game.playCard(0, { suit: 'copas', rank: 'A' }), false, 'motor rejeita ações após o fim da partida');
 });
 
 test('mão empatada não concede pontos a nenhuma equipe', () => {
