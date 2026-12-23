@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../client/auth/auth.js'), 'utf8');
 
-function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null } = {}) {
+function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null } = {}) {
   const elements = new Map();
   const documentHandlers = new Map();
   const toastMessages = [];
@@ -31,6 +31,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
           assert.equal(uid, user.uid);
           return {
             async get() {
+              if (profileReadError) throw profileReadError;
               return existingProfile
                 ? { exists: true, data: () => existingProfile }
                 : { exists: false };
@@ -47,7 +48,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
     onAuthStateChanged(callback) { callback(restoredUser || null); return () => {}; },
     async setPersistence() {},
     async createUserWithEmailAndPassword(email) { user.email = email; auth.currentUser = user; return { user }; },
-    async signInWithEmailAndPassword() { return { user }; },
+    async signInWithEmailAndPassword() { if (signInError) throw signInError; auth.currentUser = user; return { user }; },
     async sendPasswordResetEmail() {},
     async signOut() { auth.currentUser = null; },
   };
@@ -151,4 +152,55 @@ test('cadastro não informa sucesso nem entra no lobby quando o perfil não pode
   assert.equal(harness.toastMessages.some(({ message, type }) => type === 'success' && message.includes('Conta criada')), false);
   assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('não foi possível salvar seu perfil')), true);
   assert.equal(harness.getSavedProfile(), null);
+});
+
+
+test('login com credencial inválida apresenta mensagem amigável', async () => {
+  const harness = createAuthContext({
+    signInError: Object.assign(new Error('Invalid login credentials'), { code: 'auth/invalid-credential' })
+  });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  await harness.element('loginForm').handlers.submit({ preventDefault() {} });
+
+  assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message === 'Email ou senha inválidos'), true);
+  assert.equal(harness.element('lobby').style.display, undefined);
+  assert.equal(harness.element('btnLogin').disabled, false);
+});
+
+test('login bem-sucedido carrega perfil e entra no lobby', async () => {
+  const profile = {
+    uid: 'user-123', email: 'test@example.com', nickname: 'JogadorLogin',
+    coins: 12, gems: 3, rank: 'Iniciante', wins: 1, losses: 0
+  };
+  const harness = createAuthContext({ existingProfile: profile });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  await harness.element('loginForm').handlers.submit({ preventDefault() {} });
+
+  assert.equal(harness.element('lobby').style.display, 'block');
+  assert.equal(harness.element('playerDisplayName').textContent, 'JogadorLogin');
+  assert.equal(harness.context.getCurrentUser().nickname, 'JogadorLogin');
+  assert.equal(harness.element('btnLogin').disabled, false);
+});
+
+test('login não entra no lobby quando o perfil não pode ser carregado', async () => {
+  const harness = createAuthContext({
+    profileReadError: Object.assign(new Error('permission-denied'), { code: 'permission-denied' })
+  });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  await harness.element('loginForm').handlers.submit({ preventDefault() {} });
+
+  assert.equal(harness.context.auth.currentUser.uid, harness.user.uid);
+  assert.equal(harness.context.getCurrentUser(), null);
+  assert.equal(harness.element('lobby').style.display, undefined);
+  assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Sem permissão para acessar seu perfil')), true);
+  assert.equal(harness.element('btnLogin').disabled, false);
 });
