@@ -121,3 +121,38 @@ test('HTML do painel carrega antes da autenticação, mas APIs ficam atrás do m
   assert.ok(pageRoute < authMiddleware, 'HTML precisa carregar para inicializar Firebase Auth');
   assert.ok(authMiddleware < dashboardRoute, 'middleware precisa proteger a API administrativa');
 });
+
+test('UID explicitamente configurado no servidor recebe papel admin mesmo sem role Firestore', async () => {
+  const previous = process.env.TRUCOMANIA_ADMIN_UIDS;
+  process.env.TRUCOMANIA_ADMIN_UIDS = 'other-user, user-1 ';
+  try {
+    const h = createHarness({
+      decoded: { uid: 'user-1' },
+      userDoc: { exists: true, data: () => ({ role: 'user' }) }
+    });
+    await h.middleware(h.req, h.res, h.next);
+    assert.equal(h.calls.next, 1);
+    assert.equal(h.req.adminUser.role, 'admin');
+  } finally {
+    if (previous === undefined) delete process.env.TRUCOMANIA_ADMIN_UIDS;
+    else process.env.TRUCOMANIA_ADMIN_UIDS = previous;
+  }
+});
+
+test('UID no allowlist do servidor continua bloqueado se a conta estiver banida', async () => {
+  const previous = process.env.TRUCOMANIA_ADMIN_UIDS;
+  process.env.TRUCOMANIA_ADMIN_UIDS = 'user-1';
+  try {
+    const h = createHarness({
+      userDoc: { exists: true, data: () => ({ role: 'user' }) },
+      playerDoc: { exists: true, data: () => ({ banned: true }) }
+    });
+    await h.middleware(h.req, h.res, h.next);
+    assert.equal(h.res.statusCode, 403);
+    assert.equal(h.res.body.error, 'Conta banida.');
+    assert.equal(h.calls.next, 0);
+  } finally {
+    if (previous === undefined) delete process.env.TRUCOMANIA_ADMIN_UIDS;
+    else process.env.TRUCOMANIA_ADMIN_UIDS = previous;
+  }
+});
