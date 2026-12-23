@@ -117,10 +117,10 @@
  transform-origin:center center!important;
 }
 #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){left:0!important;top:0!important;transform:rotate(18deg)!important}
-#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:7px!important;top:48px!important;transform:rotate(2deg)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:7px!important;top:48px!important;transform:rotate(-7deg)!important}
 #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){left:20px!important;top:94px!important;transform:rotate(-15deg)!important}
 #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){right:0!important;top:0!important;transform:rotate(-18deg)!important}
-#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:7px!important;top:48px!important;transform:rotate(-2deg)!important}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:7px!important;top:48px!important;transform:rotate(7deg)!important}
 #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){right:20px!important;top:94px!important;transform:rotate(15deg)!important}
 @media(max-width:700px){
  #gameWrapper:not(.game-hidden) #hand1,
@@ -130,9 +130,9 @@
  #gameWrapper:not(.game-hidden) #hand1 .carta,
  #gameWrapper:not(.game-hidden) #hand3 .carta{width:48px!important;height:72px!important}
  #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){left:0!important;top:0!important;transform:rotate(18deg)!important}
- #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:4px!important;top:34px!important;transform:rotate(2deg)!important}
+ #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){left:4px!important;top:34px!important;transform:rotate(-7deg)!important}
  #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){left:12px!important;top:68px!important;transform:rotate(-15deg)!important}
  #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){right:0!important;top:0!important;transform:rotate(-18deg)!important}
- #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:4px!important;top:34px!important;transform:rotate(-2deg)!important}
+ #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){right:4px!important;top:34px!important;transform:rotate(7deg)!important}
  #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){right:12px!important;top:68px!important;transform:rotate(15deg)!important}
 }
