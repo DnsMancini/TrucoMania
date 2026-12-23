@@ -49,6 +49,26 @@ function createBridge(authResponse = { ok: true }) {
   return { socket, handlers, emitted, authTokens, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user) };
 }
 
+test('login após conexão inicial sem usuário autentica socket e atualiza salas', async () => {
+  const bridge = createBridge();
+  bridge.auth.currentUser = null;
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  await bridge.handlers.connect();
+
+  assert.equal(socket.__trucoManiaAuthenticated, false);
+  assert.equal(bridge.emitted.includes('authenticate'), false);
+
+  bridge.auth.currentUser = { uid: 'logged-user', getIdToken: async () => 'logged-token' };
+  bridge.notifyTokenChanged(bridge.auth.currentUser);
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.equal(socket.__trucoAuthUid, 'logged-user');
+  assert.deepEqual(bridge.authTokens, ['logged-token']);
+  assert.equal(bridge.emitted.filter(event => event === 'getRooms').length, 1);
+});
+
 test('evento protegido emitido antes da conexão aguarda autenticação e é enviado depois', async () => {
   const bridge = createBridge();
   const socket = bridge.wrappedIo();
