@@ -9,23 +9,26 @@ const socketWrapperSource = fs.readFileSync(require.resolve('../server/socketHan
 const socialSource = fs.readFileSync(require.resolve('../server/social.js'), 'utf8');
 const appSource = fs.readFileSync(require.resolve('../server/app.js'), 'utf8');
 
-test('painel e todas as rotas administrativas ficam atrás do middleware de admin', () => {
+test('HTML do painel carrega para iniciar Firebase Auth e todas as APIs ficam atrás do middleware', () => {
+  const page = adminSource.indexOf("router.get('/',");
   const guard = adminSource.indexOf('router.use(requireAdmin)');
+  assert.notEqual(page, -1, 'Rota HTML do painel deve existir');
   assert.notEqual(guard, -1, 'router.use(requireAdmin) deve existir');
+  assert.ok(page < guard, 'HTML deve carregar antes do middleware para inicializar Firebase Auth');
   assert.match(adminSource, /createRequireAdmin\(\{ auth, db \}\)/);
-  for (const route of ["router.get('/',", "router.get('/dashboard'", "router.get('/users'", "router.get('/user/:uid'", "router.post('/add-coins'", "router.post('/remove-coins'", "router.post('/ban-user'", "router.get('/transactions'", "router.get('/audit-logs'"]) {
+  for (const route of ["router.get('/dashboard'", "router.get('/users'", "router.get('/user/:uid'", "router.post('/add-coins'", "router.post('/remove-coins'", "router.post('/ban-user'", "router.get('/transactions'", "router.get('/audit-logs'"]) {
     const position = adminSource.indexOf(route);
     assert.notEqual(position, -1, 'Rota ausente: ' + route);
     assert.ok(guard < position, 'Middleware deve ser registrado antes de ' + route);
   }
-  assert.match(appSource, /app\.use\('\/admin',\s*adminRoutes\)/);
+  assert.match(appSource, /app\\.use\\('\/admin',\\s*adminRoutes\\)/);
 });
 
 test('middleware administrativo exige Bearer token, valida revogação e consulta papel atual', () => {
   assert.match(adminAuthSource, /startsWith\('Bearer '\)/);
   assert.match(adminAuthSource, /auth\.verifyIdToken\(token, true\)/);
   assert.match(adminAuthSource, /db\.collection\(collectionName\)/);
-  assert.match(adminAuthSource, /hasRoleRecord \? role === 'admin' : decoded\.admin === true/);
+  assert.match(adminAuthSource, /TRUCOMANIA_ADMIN_UIDS/);\n  assert.match(adminAuthSource, /hasRoleRecord \? role === 'admin' : decoded\.admin === true/);
 });
 
 test('eventos que alteram partida ou perfil exigem autenticação no servidor', () => {
