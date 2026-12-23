@@ -388,3 +388,13 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 23/12/2026 | Fase 1 — reconstrução visual da mesa de partida | `client/match-visual-redesign.css`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js`, `client/img/mesa.png` | Segunda calibração visual: substituídos o tampo oval genérico e os gradientes por `client/img/mesa.png`, arte texturizada original com feltro, aro de madeira e fundo; recalibrados centro das cartas, vira, leques, mão do usuário, assentos, placar, histórico, cronômetro e botões para a referência 1536×1024; cache da folha visual invalidado; teste estrutural ampliado. | Em validação: CI e deploy deste commit ainda pendentes. A arte existente é quadrada e está sendo ajustada por escala elíptica; correspondência visual final depende de captura real no navegador e refinamento após comparação. Não marcar como concluída antes da inspeção visual e teste responsivo. |
+
+
+### Auditoria visual da partida — 23/12/2026
+
+- [~] Refatorar e validar a composição visual da mesa com base na captura real do navegador e na referência aprovada.
+  - Inspeção estática confirmou que a tela carrega style-base.css, style-mobile-current.css, game-events.css, match-layer-audit.css e uma camada de redesign com regras repetidas e sobrescritas.
+  - Defeitos visíveis na captura: o status "Sua vez!" acumulava em chamadas repetidas porque a função lia textContent e tentava remover marcação HTML; os controles avançavam sobre a mão de cartas; o assento inferior podia ficar encoberto pela mão; o painel de rodada disputava espaço com o jogador lateral.
+  - Correção inicial: normalização do status de turno, hierarquia visual própria para o status, redução e reposicionamento da mão, separação dos controles e reposicionamento dos assentos laterais/inferior. Mantidos IDs, classes funcionais, eventos Socket.IO e lógica do motor.
+  - Arquivos: client/game.js, client/match-visual-redesign.css, client/style.css, client/index.html, tests/match-visual-structure.test.js.
+  - Pendente: CI, deploy Live e comparação com nova captura real em 1600×900; ajustar diferenças restantes antes de marcar como concluído.
