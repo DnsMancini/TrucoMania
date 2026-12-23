@@ -107,8 +107,8 @@
  display:block!important;overflow:visible!important;
  transform:none!important;
 }
-#gameWrapper:not(.game-hidden) #hand1{left:10.7%!important;right:auto!important;top:32.8%!important}
-#gameWrapper:not(.game-hidden) #hand3{right:10.7%!important;left:auto!important;top:32.8%!important}
+#gameWrapper:not(.game-hidden) #hand1{left:12.1%!important;right:auto!important;top:33.8%!important}
+#gameWrapper:not(.game-hidden) #hand3{right:12.1%!important;left:auto!important;top:33.8%!important}
 #gameWrapper:not(.game-hidden) #hand1 .carta,
 #gameWrapper:not(.game-hidden) #hand3 .carta{
  position:absolute!important;display:block!important;
