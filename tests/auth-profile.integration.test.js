@@ -184,7 +184,7 @@ test('login bem-sucedido carrega perfil e entra no lobby', async () => {
 
   assert.equal(harness.element('lobby').style.display, 'block');
   assert.equal(harness.element('playerDisplayName').textContent, 'JogadorLogin');
-  assert.equal(harness.context.getCurrentUser().nickname, 'JogadorLogin');
+  assert.equal(harness.context.window.getCurrentUser().nickname, 'JogadorLogin');
   assert.equal(harness.element('btnLogin').disabled, false);
 });
 
@@ -199,7 +199,7 @@ test('login não entra no lobby quando o perfil não pode ser carregado', async 
   await harness.element('loginForm').handlers.submit({ preventDefault() {} });
 
   assert.equal(harness.context.auth.currentUser.uid, harness.user.uid);
-  assert.equal(harness.context.getCurrentUser(), null);
+  assert.equal(harness.context.window.getCurrentUser(), null);
   assert.equal(harness.element('lobby').style.display, undefined);
   assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Sem permissão para acessar seu perfil')), true);
   assert.equal(harness.element('btnLogin').disabled, false);
