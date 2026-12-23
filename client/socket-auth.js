@@ -32,6 +32,15 @@
         const token = await user.getIdToken();
         if (!socket.connected) return false;
 
+        // A troca de conta pode ocorrer enquanto getIdToken() está pendente.
+        // Não autentique o socket com o token de uma identidade que já saiu.
+        const activeUser = firebase.auth().currentUser;
+        if (!activeUser || activeUser.uid !== user.uid) {
+          socket.disconnect();
+          socket.connect();
+          return false;
+        }
+
         return await new Promise((resolve) => {
           let settled = false;
           const finish = (ok) => {
