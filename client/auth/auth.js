@@ -563,6 +563,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnBackToLoginFromForgot = document.getElementById('btnBackToLoginFromForgot');
 
   if (forgotForm) {
+    const showRecoveryConfirmation = () => {
+      forgotForm.style.display = 'none';
+      if (forgotSuccess) forgotSuccess.style.display = 'block';
+      UIEffects.showToast('Se o email estiver cadastrado, enviaremos um link de recuperação.', 'success');
+    };
+
     forgotForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (isSubmitting) return;
@@ -577,20 +583,23 @@ document.addEventListener('DOMContentLoaded', () => {
 
       try {
         await auth.sendPasswordResetEmail(email);
-        AuthLog.info('Email de recuperação enviado');
-        forgotForm.style.display = 'none';
-        if (forgotSuccess) forgotSuccess.style.display = 'block';
-        UIEffects.showToast('Email de recuperação enviado!', 'success');
+        AuthLog.info('Solicitação de recuperação processada');
+        showRecoveryConfirmation();
       } catch (error) {
         AuthLog.error('Erro recuperação:', error.code, error.message);
-        let msg = 'Erro ao enviar email';
-        switch (error.code) {
-          case 'auth/user-not-found': msg = 'Email não encontrado'; break;
-          case 'auth/invalid-email': msg = 'Email inválido'; break;
-          case 'auth/too-many-requests': msg = 'Muitas tentativas. Tente mais tarde'; break;
-          default: msg = `Erro: ${error.message}`;
+        if (error.code === 'auth/user-not-found') {
+          // Não revelar se um endereço possui conta cadastrada.
+          showRecoveryConfirmation();
+        } else {
+          let msg = 'Não foi possível processar a solicitação. Tente novamente.';
+          switch (error.code) {
+            case 'auth/invalid-email': msg = 'Email inválido'; break;
+            case 'auth/too-many-requests': msg = 'Muitas tentativas. Tente mais tarde'; break;
+            case 'auth/network-request-failed': msg = 'Falha de conexão. Verifique sua internet e tente novamente'; break;
+            default: msg = 'Erro ao enviar email. Tente novamente mais tarde';
+          }
+          UIEffects.showToast(msg, 'error');
         }
-        UIEffects.showToast(msg, 'error');
       } finally {
         isSubmitting = false;
         btnForgot.disabled = false;
