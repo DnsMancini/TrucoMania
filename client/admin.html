@@ -3,29 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TrucoMania Admin</title>
+  <meta name="theme-color" content="#0b1220" />
+  <title>Administração | TrucoMania</title>
   <link rel="stylesheet" href="admin.css" />
 </head>
 <body>
-  <main class="container">
-    <h1>Painel Administrativo</h1>
-    <p id="adminAccessMessage" role="alert" hidden></p>
-    <div id="stats" class="stats"></div>
-    <section>
-      <h2>Jogadores</h2>
-      <input id="search" placeholder="Buscar nome/email/uid" />
-      <button id="refreshUsers">Atualizar</button>
-      <table id="usersTable"><thead><tr><th>UID</th><th>Avatar</th><th>Nickname</th><th>Email</th><th>Coins</th><th>Gems</th><th>Rank</th><th>Ações</th></tr></thead><tbody></tbody></table>
-    </section>
-    <section>
-      <h2>Transações recentes</h2>
-      <pre id="transactions"></pre>
-    </section>
-    <section>
-      <h2>Audit Logs</h2>
-      <pre id="auditLogs"></pre>
-    </section>
-  </main>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/"><span class="brand-mark">T</span><span>Truco<span class="brand-accent">Mania</span><small>ADMINISTRAÇÃO</small></span></a>
+      <nav aria-label="Navegação administrativa">
+        <a class="nav-link active" href="#overview">Visão geral</a>
+        <a class="nav-link" href="#players">Jogadores</a>
+        <a class="nav-link" href="#alerts">Alertas</a>
+        <a class="nav-link" href="#transactions">Transações</a>
+        <a class="nav-link" href="#audit">Auditoria</a>
+        <a class="nav-link" href="#matches">Partidas</a>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span> Painel protegido</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">CENTRAL DE CONTROLE</p><h1>Painel administrativo</h1><p class="subheading">Acompanhe jogadores, economia e atividade do TrucoMania.</p></div>
+        <button id="refreshAll" class="button button-primary">↻ Atualizar dados</button>
+      </header>
+
+      <p id="adminAccessMessage" class="access-message" role="alert" hidden></p>
+      <p id="toast" class="toast" role="status" hidden></p>
+
+      <section id="overview" class="stats-grid" aria-label="Indicadores">
+        <article class="stat-card"><span class="stat-label">Jogadores cadastrados</span><strong id="statUsers">—</strong><small>Perfis registrados</small></article>
+        <article class="stat-card"><span class="stat-label">Online agora</span><strong id="statOnline">—</strong><small>Conectados no momento</small></article>
+        <article class="stat-card"><span class="stat-label">Moedas em circulação</span><strong id="statCoins">—</strong><small>Saldo somado dos jogadores</small></article>
+        <article class="stat-card"><span class="stat-label">Alertas identificados</span><strong id="statAlerts">—</strong><small>Requerem análise</small></article>
+      </section>
+
+      <section id="players" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">COMUNIDADE</p><h2>Jogadores</h2><p>Consulte perfis e execute ações de moderação.</p></div><span id="playerCount" class="count-pill">0 jogadores</span></div>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Buscar por nickname, e-mail ou UID..." autocomplete="off" />
+          <select id="playerFilter" aria-label="Filtrar jogadores"><option value="all">Todos os jogadores</option><option value="online">Somente online</option><option value="banned">Banidos</option><option value="active">Não banidos</option></select>
+          <button id="refreshUsers" class="button button-secondary">Atualizar lista</button>
+        </div>
+        <div class="table-wrap"><table id="usersTable"><thead><tr><th>Jogador</th><th>UID</th><th>E-mail</th><th>Moedas</th><th>Gems</th><th>Rank</th><th>Status</th><th>Ações</th></tr></thead><tbody></tbody></table></div>
+        <p id="usersEmpty" class="empty-state" hidden>Nenhum jogador encontrado com esse filtro.</p>
+      </section>
+
+      <section id="alerts" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">MONITORAMENTO</p><h2>Alertas de atividade</h2><p>Indícios automáticos que precisam de conferência humana.</p></div></div>
+        <div id="alertsList" class="activity-list"><p class="empty-state">Carregando alertas...</p></div>
+      </section>
+
+      <section id="transactions" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">ECONOMIA</p><h2>Transações recentes</h2><p>Movimentações registradas no ledger do jogo.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Jogador (UID)</th><th>Quantidade</th><th>Data</th></tr></thead><tbody id="transactionsBody"></tbody></table></div>
+        <p id="transactionsEmpty" class="empty-state" hidden>Nenhuma transação registrada.</p>
+      </section>
+
+      <section id="audit" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">SEGURANÇA</p><h2>Registro de auditoria</h2><p>Histórico de ações administrativas e seus motivos.</p></div></div>
+        <div class="table-wrap"><table><thead><tr><th>Ação</th><th>Administrador</th><th>Jogador afetado</th><th>Motivo</th><th>Data</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+        <p id="auditEmpty" class="empty-state" hidden>Nenhuma ação administrativa registrada.</p>
+      </section>
+
+      <section id="matches" class="panel">
+        <div class="section-heading"><div><p class="eyebrow">JOGO</p><h2>Partidas recentes</h2><p>Últimos registros disponíveis na coleção de partidas.</p></div></div>
+        <div id="matchesList" class="activity-list"><p class="empty-state">Nenhum registro de partida disponível.</p></div>
+      </section>
+      <footer class="footer-note">TrucoMania Admin · Ações sensíveis são registradas para auditoria.</footer>
+    </main>
+  </div>
+
+  <dialog id="userDialog" class="user-dialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+    <div id="userDetails"></div>
+  </dialog>
 
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
