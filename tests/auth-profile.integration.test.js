@@ -55,7 +55,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
     console, setTimeout, clearTimeout,
     document: {
       getElementById: element,
-      addEventListener(event, callback) { documentHandlers.set(event, callback); },
+      addEventListener(event, callback) { const handlers = documentHandlers.get(event) || []; handlers.push(callback); documentHandlers.set(event, handlers); },
       dispatchEvent() {},
       createElement: () => element('created-node'),
     },
@@ -137,7 +137,7 @@ test('sessão restaurada carrega perfil e libera lobby sem deixar splash por cim
 
 test('cadastro não informa sucesso nem entra no lobby quando o perfil não pode ser salvo', async () => {
   const harness = createAuthContext({ profileWriteError: Object.assign(new Error('permission-denied'), { code: 'permission-denied' }) });
-  harness.documentHandlers.get('DOMContentLoaded')();
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
 
   harness.element('regEmail').value = 'novo@example.com';
   harness.element('regNickname').value = 'NovoJogador';
