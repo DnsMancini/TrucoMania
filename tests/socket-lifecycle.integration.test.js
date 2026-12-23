@@ -253,3 +253,51 @@ test('jogador desconectado vira bot após timeout de 90s sem duplicar assento', 
   if (room.game.offlineActionTimer) clearTimeout(room.game.offlineActionTimer);
   rooms.delete(roomCode);
 });
+
+test('último humano pode retornar após takeover dos bots durante a janela de recuperação', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const sockets = [];
+  for (let i = 0; i < 4; i++) {
+    const socket = new FakeSocket('all-offline-' + i);
+    io.connect(socket);
+    await callbackEvent(socket, 'authenticate', 'token-all-offline-' + i);
+    sockets.push(socket);
+  }
+  const created = await callbackEvent(sockets[0], 'createRoom', {
+    playerName: 'Offline 0', options: { fillWithBots: false, visibility: 'private' }
+  });
+  const roomCode = created.roomCode;
+  for (let i = 1; i < 4; i++) {
+    await callbackEvent(sockets[i], 'joinRoom', { roomCode, playerName: 'Offline ' + i });
+  }
+  const room = rooms.get(roomCode);
+  const callbacks = [];
+  for (const socket of sockets) {
+    const before = capturedOfflineTimeouts.length;
+    socket.disconnect();
+    callbacks.push(capturedOfflineTimeouts[before]);
+    callbacks.push(capturedOfflineTimeouts[before + 1]);
+  }
+  for (let i = 0; i < callbacks.length; i += 2) {
+    assert.equal(typeof callbacks[i], 'function');
+    callbacks[i]();
+  }
+  assert.equal(room.players.every(player => player.isBot), true, 'os quatro assentos foram assumidos por bots');
+  for (let i = 1; i < callbacks.length; i += 2) callbacks[i]();
+  assert.ok(room.allHumansGoneTimer, 'a sala aguarda uma janela adicional para retorno');
+  assert.ok(rooms.has(roomCode), 'partida não é encerrada no mesmo instante do takeover');
+  const reconnect = new FakeSocket('all-offline-reconnect');
+  io.connect(reconnect);
+  const auth = await callbackEvent(reconnect, 'authenticate', 'token-all-offline-0');
+  assert.equal(auth.ok, true);
+  assert.equal(room.players[0].isBot, false);
+  assert.equal(room.players[0].uid, 'all-offline-0');
+  assert.equal(room.players[0].online, true);
+  assert.equal(room.allHumansGoneTimer, null, 'retorno cancela encerramento por ausência de humanos');
+  assert.ok(reconnect.last('gameStateRestore'));
+  for (const timer of room.offlineTimers.values()) clearTimeout(timer);
+  room.offlineTimers.clear();
+  room.game.cancelTimers?.();
+  rooms.delete(roomCode);
+});
