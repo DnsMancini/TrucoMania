@@ -97,3 +97,15 @@
  #gameWrapper:not(.game-hidden) .cartaMesa{width:clamp(52px,15vw,70px)!important;height:clamp(77px,22vw,104px)!important}
  #gameWrapper:not(.game-hidden) #vira{left:76%!important;width:60px!important;height:90px!important}
 }
+
+/* Etapa visual: leques laterais espelhados conforme a referência 1536x1024. */
+#gameWrapper:not(.game-hidden) #hand1 .carta,
+#gameWrapper:not(.game-hidden) #hand3 .carta{
+ transform-origin:center center!important;
+}
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){transform:rotate(22deg)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){transform:rotate(2deg)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){transform:rotate(-14deg)!important}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){transform:rotate(-22deg)!important}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){transform:rotate(-2deg)!important}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){transform:rotate(14deg)!important}
