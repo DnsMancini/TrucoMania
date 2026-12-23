@@ -9,9 +9,9 @@ const socketCore = fs.readFileSync(require.resolve('../server/socketHandler-core
 const profileJs = fs.readFileSync(require.resolve('../client/auth/profile.js'), 'utf8');
 
 test('painel administrativo prioriza nickname e exibe avatar', () => {
-  assert.match(adminJs, /u\.nickname\s*\|\|\s*u\.displayName/);
+  assert.match(adminJs, /user\.nickname\s*\|\|\s*user\.displayName/);
   assert.match(adminJs, /function avatarMarkup/);
-  assert.match(adminHtml, /<th>Jogador<\\/th>/);
+  assert.match(adminHtml, /<th>Jogador<\/th>/);
 });
 
 test('mesa atualiza avatar de todos os jogadores e restringe origem da imagem', () => {
