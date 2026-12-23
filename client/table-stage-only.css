@@ -1,48 +1,67 @@
-/* TrucoMania — Mesa isolada, reconstruída do zero.
-   Sem imagens ou fundos de cartas existentes. Nesta etapa somente o tampo aparece.
-*/
+/* TrucoMania — etapa visual 1: somente o tampo da mesa.
+   Geometria e materiais aproximados da referência enviada pelo usuário.
+   Sem imagens de cartas, jogadores ou elementos de interface nesta etapa. */
 #gameWrapper:not(.game-hidden){
   position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
-  overflow:hidden!important;background:
-    radial-gradient(ellipse at 50% 42%,#34261b 0%,#211810 43%,#100c08 72%,#070605 100%)!important;
+  overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 43%,rgba(91,57,31,.34) 0%,rgba(40,25,15,.34) 43%,transparent 72%),
+    radial-gradient(ellipse at 50% 110%,#000 0%,transparent 62%),
+    linear-gradient(145deg,#090705 0%,#1b100a 48%,#060504 100%)!important;
   isolation:isolate!important;
 }
 #gameWrapper:not(.game-hidden)>:not(.mesa){display:none!important;visibility:hidden!important}
 #gameWrapper>.mesa{
   position:absolute!important;z-index:2!important;
-  left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
-  width:min(88vw,1420px)!important;height:min(72vh,740px)!important;height:min(72dvh,740px)!important;
+  left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;
+  width:min(91.5vw,1460px)!important;
+  height:min(66vh,690px)!important;height:min(66dvh,690px)!important;
   border-radius:50% / 50%!important;
+  border:1px solid rgba(255,214,139,.42)!important;
   background:
-    radial-gradient(ellipse at 48% 42%,rgba(44,122,72,.2),transparent 64%),
-    radial-gradient(ellipse at 50% 50%,#15552f 0%,#104626 56%,#0b351d 100%)!important;
+    radial-gradient(ellipse at 49% 34%,rgba(48,132,76,.22) 0%,rgba(22,91,49,.1) 38%,transparent 68%),
+    radial-gradient(ellipse at 50% 52%,#07502a 0%,#064323 49%,#04351e 78%,#032b18 100%)!important;
   box-shadow:
-    0 38px 70px rgba(0,0,0,.72),
-    0 0 0 3px #d0a05b,
-    0 0 0 8px #5a321c,
-    0 0 0 13px #27150c,
-    0 0 0 16px #a9773c,
-    0 0 0 19px #3b2112,
-    inset 0 3px 3px rgba(255,225,170,.24),
-    inset 0 -22px 32px rgba(0,0,0,.42),
-    inset 0 0 0 2px rgba(4,24,12,.65)!important;
+    0 38px 68px rgba(0,0,0,.78),
+    0 13px 22px rgba(0,0,0,.55),
+    0 0 0 2px #d6a653,
+    0 0 0 5px #4a2815,
+    0 0 0 8px #a36a31,
+    0 0 0 12px #321a0d,
+    0 0 0 15px #69401f,
+    0 0 0 17px rgba(28,14,7,.98),
+    inset 0 3px 5px rgba(255,229,175,.24),
+    inset 0 -24px 34px rgba(0,0,0,.43),
+    inset 0 0 0 2px rgba(2,28,14,.55)!important;
   filter:none!important;
 }
 #gameWrapper>.mesa::before{
-  content:"";position:absolute;inset:1.6%;border-radius:50%;pointer-events:none;
+  content:"";position:absolute;inset:1.1%;border-radius:50%;pointer-events:none;
   background:
-    repeating-linear-gradient(2deg,rgba(255,255,255,.012) 0 1px,rgba(0,0,0,.012) 1px 3px),
-    radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.045),transparent 65%);
-  box-shadow:inset 0 0 0 1px rgba(222,194,142,.16),inset 0 0 28px rgba(0,0,0,.22);
+    repeating-linear-gradient(2deg,rgba(255,255,255,.018) 0 1px,rgba(0,0,0,.018) 1px 3px),
+    repeating-linear-gradient(91deg,rgba(0,0,0,.012) 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 48% 36%,rgba(120,190,130,.07),transparent 58%),
+    radial-gradient(ellipse at 50% 55%,transparent 48%,rgba(0,0,0,.13) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(230,199,142,.13),
+    inset 0 0 30px rgba(0,0,0,.2);
+  opacity:.9;
 }
 #gameWrapper>.mesa::after{
-  content:"";position:absolute;inset:-1.8%;border-radius:50%;pointer-events:none;
-  border:1px solid rgba(245,202,130,.28);
-  box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px rgba(255,230,180,.12);
+  content:"";position:absolute;inset:-1.55%;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(245,202,130,.38);
+  box-shadow:
+    0 2px 5px rgba(0,0,0,.52),
+    0 0 0 2px rgba(29,14,7,.72),
+    inset 0 1px rgba(255,230,180,.2),
+    inset 0 -2px 5px rgba(0,0,0,.3);
 }
-@media(max-width:900px){
-  #gameWrapper>.mesa{width:94vw!important;height:62vh!important;height:62dvh!important}
+@media(max-width:1100px) and (min-width:701px){
+  #gameWrapper>.mesa{width:92vw!important;height:64vh!important;height:64dvh!important}
 }
-@media(max-width:600px){
-  #gameWrapper>.mesa{width:96vw!important;height:56vh!important;height:56dvh!important}
+@media(max-width:700px){
+  #gameWrapper>.mesa{width:145vw!important;height:58vh!important;height:58dvh!important;top:46%!important}
+}
+@media(max-height:620px) and (min-width:701px){
+  #gameWrapper>.mesa{height:62vh!important;height:62dvh!important}
 }
