@@ -58,7 +58,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null } = {})
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'client/auth/auth.js' });
-  return { context, user, getSavedProfile: () => savedProfile };
+  return { context, user, element, getSavedProfile: () => savedProfile };
 }
 
 test('perfil de fallback criado pelo cliente respeita os campos iniciais permitidos pelas regras Firestore', async () => {
@@ -101,9 +101,9 @@ test('inicialização sem sessão encerra splash e mostra formulário de login',
   await harness.context.initAuthFlow();
   await new Promise((resolve) => setTimeout(resolve, 550));
 
-  assert.equal(harness.context.splashScreen.style.display, 'none');
-  assert.equal(harness.context.authOverlay.style.display, 'flex');
-  assert.equal(harness.context.loginScreen.style.display, 'flex');
+  assert.equal(harness.element('splashScreen').style.display, 'none');
+  assert.equal(harness.element('authOverlay').style.display, 'flex');
+  assert.equal(harness.element('loginScreen').style.display, 'flex');
 });
 
 test('sessão restaurada carrega perfil e libera lobby sem deixar splash por cima', async () => {
