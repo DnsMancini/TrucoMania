@@ -91,3 +91,24 @@ test('troca de conta desconecta sessão antiga e autentica socket com novo UID',
   assert.equal(socket.__trucoAuthUid, 'other-user');
   assert.deepEqual(bridge.emitted.filter(event => event === 'authenticate'), ['authenticate', 'authenticate']);
 });
+
+
+test('token atrasado da conta anterior não autentica socket após troca durante getIdToken', async () => {
+  let resolveOldToken;
+  const bridge = createBridge();
+  bridge.auth.currentUser = { uid: 'old-user', getIdToken: () => new Promise(resolve => { resolveOldToken = resolve; }) };
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  const firstConnect = bridge.handlers.connect();
+  await new Promise(resolve => setImmediate(resolve));
+
+  bridge.auth.currentUser = { uid: 'new-user', getIdToken: async () => 'new-token' };
+  bridge.notifyTokenChanged(bridge.auth.currentUser);
+  resolveOldToken('old-token');
+  await firstConnect;
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.__trucoAuthUid, 'new-user');
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.equal(bridge.emitted.includes('old-token'), false);
+});
