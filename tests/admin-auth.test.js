@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { createRequireAdmin } = require('../server/adminAuth');
 
-function createHarness({ decoded = { uid: 'user-1', email: 'user@example.com' }, userDoc = null, verifyError = null } = {}) {
+function createHarness({ decoded = { uid: 'user-1', email: 'user@example.com' }, userDoc = null, playerDoc = null, verifyError = null } = {}) {
   const calls = { verify: [], collection: [], next: 0, errors: [] };
   const auth = {
     async verifyIdToken(token, checkRevoked) {
@@ -17,7 +17,10 @@ function createHarness({ decoded = { uid: 'user-1', email: 'user@example.com' },
       return {
         doc(uid) {
           assert.equal(uid, decoded.uid);
-          return { async get() { return userDoc || { exists: false }; } };
+          return { async get() {
+            if (name === 'players') return playerDoc || { exists: false };
+            return userDoc || { exists: false };
+          } };
         }
       };
     }
@@ -48,6 +51,17 @@ test('admin aceita papel admin atual no documento users do servidor', async () =
   assert.equal(h.calls.next, 1);
   assert.equal(h.req.adminUser.uid, 'user-1');
   assert.equal(h.req.adminUser.role, 'admin');
+});
+
+test('conta banida não pode acessar o painel mesmo mantendo papel admin', async () => {
+  const h = createHarness({
+    userDoc: { exists: true, data: () => ({ role: 'admin' }) },
+    playerDoc: { exists: true, data: () => ({ banned: true }) }
+  });
+  await h.middleware(h.req, h.res, h.next);
+  assert.equal(h.res.statusCode, 403);
+  assert.equal(h.res.body.error, 'Conta banida.');
+  assert.equal(h.calls.next, 0);
 });
 
 test('papel user explícito bloqueia custom claim admin antigo', async () => {
