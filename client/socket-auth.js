@@ -29,13 +29,25 @@
 
     socket.__trucoAuthPromise = (async () => {
       try {
-        const token = await user.getIdToken();
+        // Se a conta mudar durante a obtenção do token, obtenha o token
+        // da identidade atualmente ativa antes de autenticar o socket.
+        let authUser = user;
+        let token = await authUser.getIdToken();
         if (!socket.connected) return false;
 
-        // A troca de conta pode ocorrer enquanto getIdToken() está pendente.
-        // Não autentique o socket com o token de uma identidade que já saiu.
-        const activeUser = firebase.auth().currentUser;
-        if (!activeUser || activeUser.uid !== user.uid) {
+        for (let attempt = 0; attempt < 3; attempt += 1) {
+          const activeUser = firebase.auth().currentUser;
+          if (!activeUser) return false;
+          if (activeUser.uid === authUser.uid) break;
+          authUser = activeUser;
+          token = await authUser.getIdToken();
+          if (!socket.connected) return false;
+        }
+
+        const latestUser = firebase.auth().currentUser;
+        if (!latestUser || latestUser.uid !== authUser.uid) {
+          // Houve mais trocas que o limite seguro; uma nova conexão
+          // começará com a identidade estável, sem enviar token antigo.
           socket.disconnect();
           socket.connect();
           return false;
@@ -51,7 +63,7 @@
 
           socket.__trucoOriginalEmit('authenticate', token, (response) => {
             if (response && response.ok) {
-              socket.__trucoAuthUid = user.uid;
+              socket.__trucoAuthUid = authUser.uid;
               console.info('[SOCKET-AUTH] Socket autenticado:', reason || 'ok');
               finish(true);
               return;
