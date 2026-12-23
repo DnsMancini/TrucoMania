@@ -50,7 +50,10 @@ function createAuthContext({ existingProfile = null, restoredUser = null } = {})
     window: {},
     location: { reload() {} },
     firebase: { firestore: { FieldValue: { serverTimestamp: () => 'SERVER_TIMESTAMP' } } },
-    auth: { currentUser: user },
+    auth: {
+      currentUser: restoredUser || null,
+      onAuthStateChanged(callback) { callback(restoredUser || null); return () => {}; },
+    },
     db,
     UIEffects: { showToast() {}, showLoading() {}, hideLoading() {} },
     AuthTransitions: { animateLoading: async () => {} },
@@ -114,10 +117,10 @@ test('sessão restaurada carrega perfil e libera lobby sem deixar splash por cim
   const harness = createAuthContext({ existingProfile: restored, restoredUser: { uid: 'user-123', email: 'test@example.com' } });
   await harness.context.initAuthFlow();
 
-  assert.equal(harness.context.splashScreen.style.display, 'none');
-  assert.equal(harness.context.authOverlay.style.display, 'none');
-  assert.equal(harness.context.document.getElementById('lobby').style.display, 'block');
-  assert.equal(harness.context.document.getElementById('playerDisplayName').textContent, 'PerfilRestaurado');
-  assert.equal(harness.context.document.getElementById('playerCoins').textContent, '21');
-  assert.equal(harness.context.document.getElementById('playerGems').textContent, '4');
+  assert.equal(harness.element('splashScreen').style.display, 'none');
+  assert.equal(harness.element('authOverlay').style.display, 'none');
+  assert.equal(harness.element('lobby').style.display, 'block');
+  assert.equal(harness.element('playerDisplayName').textContent, 'PerfilRestaurado');
+  assert.equal(harness.element('playerCoins').textContent, '21');
+  assert.equal(harness.element('playerGems').textContent, '4');
 });
