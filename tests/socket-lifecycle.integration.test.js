@@ -301,3 +301,33 @@ test('último humano pode retornar após takeover dos bots durante a janela de r
   room.game.cancelTimers?.();
   rooms.delete(roomCode);
 });
+
+
+test('partida aleatória atribui equipe conforme o assento ao entrar em sala aguardando', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const host = new FakeSocket('random-host');
+  const joiner = new FakeSocket('random-joiner');
+  io.connect(host);
+  io.connect(joiner);
+  await callbackEvent(host, 'authenticate', 'token-random-host');
+  await callbackEvent(joiner, 'authenticate', 'token-random-joiner');
+
+  const created = await callbackEvent(host, 'createRoom', {
+    playerName: 'Anfitrião', options: { fillWithBots: false, visibility: 'public' }
+  });
+  assert.equal(created.ok, true);
+  const room = rooms.get(created.roomCode);
+  assert.equal(room.players[0].team, 0);
+
+  const joined = await callbackEvent(joiner, 'randomMatch', { playerName: 'Aleatório' });
+  assert.equal(joined.roomCode, created.roomCode);
+  assert.equal(joined.waiting, true);
+  assert.equal(room.players.length, 2);
+  assert.equal(room.players[1].team, 1, 'assento 1 pertence à equipe 1');
+  assert.equal(room.players[0].team, 0);
+  assert.equal(room.players[0].team, 0 % 2);
+  assert.equal(room.players[1].team, 1 % 2);
+
+  rooms.delete(created.roomCode);
+});
