@@ -13,7 +13,13 @@ async function authHeader() {
 async function api(path, options = {}) {
   const headers = await authHeader();
   const response = await fetch(path, { ...options, headers: { ...headers, ...(options.headers || {}) } });
-  if (!response.ok) throw new Error((await response.json()).error || 'Erro na API');
+  if (!response.ok) {
+    let message = 'Erro na API';
+    try { message = (await response.json()).error || message; } catch {}
+    const error = new Error(message);
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 
@@ -106,19 +112,39 @@ async function refreshAll() {
   document.getElementById('auditLogs').textContent = JSON.stringify(logs.logs.slice(0, 40), null, 2);
 }
 
+function showAdminAccessMessage(message) {
+  const element = document.getElementById('adminAccessMessage');
+  if (!element) return;
+  element.hidden = false;
+  element.textContent = message;
+}
+
 firebase.auth().onAuthStateChanged(async (user) => {
   if (!user) {
     alert('Faça login para acessar o admin.');
-    window.location.href = '/';
+    window.location.replace('/');
     return;
   }
 
   try {
     await refreshAll();
-    setInterval(refreshAll, 15000);
+    setInterval(() => refreshAll().catch((error) => {
+      console.error('[admin-ui] atualização automática falhou:', error);
+      if (error.status === 401 || error.status === 403) {
+        showAdminAccessMessage(error.status === 403
+          ? 'Sua conta está autenticada, mas não possui permissão de administrador ou está bloqueada. Entre no jogo com a conta correta e solicite a liberação ao responsável.'
+          : 'Sua sessão administrativa expirou. Saia e entre novamente.');
+      }
+    }), 15000);
   } catch (error) {
     console.error('[admin-ui] erro:', error);
-    alert(error.message);
+    if (error.status === 403) {
+      showAdminAccessMessage('Sua conta está autenticada, mas não possui permissão de administrador ou está bloqueada. O painel não concede privilégios automaticamente.');
+    } else if (error.status === 401) {
+      showAdminAccessMessage('Não foi possível validar sua sessão. Saia do jogo, entre novamente e tente abrir o painel.');
+    } else {
+      showAdminAccessMessage(error.message || 'Não foi possível carregar o painel.');
+    }
   }
 });
 
