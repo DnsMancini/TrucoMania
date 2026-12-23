@@ -53,7 +53,8 @@ function createAuthContext({ existingProfile = null, restoredUser = null } = {})
     auth: { currentUser: user },
     db,
     UIEffects: { showToast() {}, showLoading() {}, hideLoading() {} },
-    AuthTransitions: { animateLoading: async () => {} },\n    CustomEvent: function CustomEvent(name, options) { this.type = name; this.detail = options?.detail; },
+    AuthTransitions: { animateLoading: async () => {} },
+    CustomEvent: function CustomEvent(name, options) { this.type = name; this.detail = options?.detail; },
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'client/auth/auth.js' });
