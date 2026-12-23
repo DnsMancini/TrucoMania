@@ -144,6 +144,9 @@
         // O socket pode ter conectado antes do login. Autentique assim que
         // Firebase entregar a primeira identidade, sem esperar um clique/jogada.
         completeAuthentication(socket, 'login concluído');
+      } else {
+        // O logout encerra a conexão; um login posterior precisa reabri-la.
+        socket.connect();
       }
     });
   }
