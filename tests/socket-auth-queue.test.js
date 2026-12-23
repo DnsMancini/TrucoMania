@@ -19,9 +19,10 @@ function createBridge(authResponse = { ok: true }) {
     disconnect() { this.connected = false; handlers.disconnect?.(); },
     connect() { this.connected = true; handlers.connect?.(); return this; }
   };
+  let tokenListener = null;
   const auth = {
     currentUser: { uid: 'test-user', getIdToken: async () => 'test-token' },
-    onIdTokenChanged() {}
+    onIdTokenChanged(callback) { tokenListener = callback; }
   };
   const document = {
     getElementById() { return null; },
@@ -41,7 +42,7 @@ function createBridge(authResponse = { ok: true }) {
     setTimeout: () => 1,
     clearTimeout() {}
   });
-  return { socket, handlers, emitted, wrappedIo: window.io };
+  return { socket, handlers, emitted, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user) };
 }
 
 test('evento protegido emitido antes da conexão aguarda autenticação e é enviado depois', async () => {
@@ -71,4 +72,22 @@ test('falha de autenticação libera callbacks da fila com erro', async () => {
   assert.equal(socket.__trucoManiaAuthenticated, false);
   assert.match(callbackResult?.error || '', /Sessão não autenticada/);
   assert.equal(socket.__trucoAuthQueue.length, 0);
+});
+
+
+test('troca de conta desconecta sessão antiga e autentica socket com novo UID', async () => {
+  const bridge = createBridge();
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  await bridge.handlers.connect();
+  assert.equal(socket.__trucoAuthUid, 'test-user');
+
+  bridge.auth.currentUser = { uid: 'other-user', getIdToken: async () => 'other-token' };
+  bridge.notifyTokenChanged(bridge.auth.currentUser);
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.connected, true);
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.equal(socket.__trucoAuthUid, 'other-user');
+  assert.deepEqual(bridge.emitted.filter(event => event === 'authenticate'), ['authenticate', 'authenticate']);
 });
