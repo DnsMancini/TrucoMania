@@ -506,7 +506,10 @@ document.addEventListener('DOMContentLoaded', () => {
           await db.collection('players').doc(result.user.uid).set(playerData);
           AuthLog.info('Perfil salvo!');
         } catch (fsErr) {
-          AuthLog.warn('Falha ao salvar perfil:', fsErr.message);
+          AuthLog.error('Falha ao salvar perfil após criar conta:', fsErr.message);
+          const profileError = new Error('A conta foi criada, mas não foi possível salvar seu perfil. Entre novamente para tentarmos concluir a configuração.');
+          profileError.code = 'profile/save-failed';
+          throw profileError;
         }
 
         currentUserData = playerData;
@@ -518,6 +521,7 @@ document.addEventListener('DOMContentLoaded', () => {
         AuthLog.error('ERRO REGISTRO:', error.code, error.message);
         let msg = 'Erro ao criar conta';
         switch (error.code) {
+          case 'profile/save-failed': msg = error.message; break;
           case 'auth/email-already-in-use': msg = 'Este email já está em uso'; break;
           case 'auth/invalid-email': msg = 'Email inválido'; break;
           case 'auth/weak-password': msg = 'Senha muito fraca. Use 6+ caracteres'; break;
