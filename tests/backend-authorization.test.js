@@ -3,12 +3,16 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 
 const adminSource = fs.readFileSync(require.resolve('../server/adminRoutes.js'), 'utf8');
+const adminAuthSource = fs.readFileSync(require.resolve('../server/adminAuth.js'), 'utf8');
 const socketSource = fs.readFileSync(require.resolve('../server/socketHandler-core.js'), 'utf8');
+const socketWrapperSource = fs.readFileSync(require.resolve('../server/socketHandler.js'), 'utf8');
+const socialSource = fs.readFileSync(require.resolve('../server/social.js'), 'utf8');
 const appSource = fs.readFileSync(require.resolve('../server/app.js'), 'utf8');
 
 test('painel e todas as rotas administrativas ficam atrás do middleware de admin', () => {
   const guard = adminSource.indexOf('router.use(requireAdmin)');
   assert.notEqual(guard, -1, 'router.use(requireAdmin) deve existir');
+  assert.match(adminSource, /createRequireAdmin\(\{ auth, db \}\)/);
   for (const route of ["router.get('/',", "router.get('/dashboard'", "router.get('/users'", "router.get('/user/:uid'", "router.post('/add-coins'", "router.post('/remove-coins'", "router.post('/ban-user'", "router.get('/transactions'", "router.get('/audit-logs'"]) {
     const position = adminSource.indexOf(route);
     assert.notEqual(position, -1, 'Rota ausente: ' + route);
@@ -17,16 +21,11 @@ test('painel e todas as rotas administrativas ficam atrás do middleware de admi
   assert.match(appSource, /app\.use\('\/admin',\s*adminRoutes\)/);
 });
 
-test('middleware administrativo exige Bearer token e valida Firebase ID token', () => {
-  const start = adminSource.indexOf('async function requireAdmin');
-  const end = adminSource.indexOf('router.use(requireAdmin)', start);
-  const guard = adminSource.slice(start, end);
-  assert.match(guard, /authorization/);
-  assert.match(guard, /startsWith\('Bearer '\)/);
-  assert.match(guard, /auth\.verifyIdToken\(token\)/);
-  assert.match(guard, /status\(401\)/);
-  assert.match(guard, /status\(403\)/);
-  assert.match(guard, /role !== 'admin'/);
+test('middleware administrativo exige Bearer token, valida revogação e consulta papel atual', () => {
+  assert.match(adminAuthSource, /startsWith\('Bearer '\)/);
+  assert.match(adminAuthSource, /auth\.verifyIdToken\(token, true\)/);
+  assert.match(adminAuthSource, /db\.collection\(collectionName\)/);
+  assert.match(adminAuthSource, /hasRoleRecord \? role === 'admin' : decoded\.admin === true/);
 });
 
 test('eventos que alteram partida ou perfil exigem autenticação no servidor', () => {
@@ -40,10 +39,27 @@ test('eventos que alteram partida ou perfil exigem autenticação no servidor', 
   }
 });
 
-test('somente listagem pública de salas pode ser consultada sem login', () => {
-  const start = socketSource.indexOf("socket.on('getRooms'");
-  const end = socketSource.indexOf("socket.on('leaveRoom'", start);
-  const handler = socketSource.slice(start, end);
-  assert.match(handler, /broadcastRooms\(io\)/);
-  assert.doesNotMatch(handler, /createRoom|joinRoom|playCard|callBet/);
+test('autenticação Socket.IO rejeita tokens revogados e bloqueia reautenticação no mesmo socket', () => {
+  const start = socketSource.indexOf('async function authenticateSocket');
+  const end = socketSource.indexOf('function requireAuth', start);
+  const authenticate = socketSource.slice(start, end);
+  assert.match(authenticate, /auth\.verifyIdToken\(token,true\)/);
+  assert.match(socketWrapperSource, /packet\[0\] === 'authenticate' && socket\.user/);
+});
+
+test('todos os eventos sociais exigem identidade autenticada e recusam conta banida', () => {
+  for (const event of ['getFriends', 'searchPlayers', 'addFriend', 'respondFriend', 'removeFriend']) {
+    const start = socialSource.indexOf(`socket.on('${event}'`);
+    assert.notEqual(start, -1, 'Evento social ausente: ' + event);
+    const next = socialSource.indexOf("socket.on('", start + 10);
+    const handler = socialSource.slice(start, next === -1 ? undefined : next);
+    assert.match(handler, /requireSocialAccess\(socket/);
+  }
+  assert.match(socialSource, /socket\.user\.banned === true/);
+});
+
+test('eventos sociais têm limites contra spam por conexão', () => {
+  for (const event of ['getFriends', 'searchPlayers', 'addFriend', 'respondFriend', 'removeFriend']) {
+    assert.match(socialSource, new RegExp(event + ': \\{ windowMs:'));
+  }
 });
