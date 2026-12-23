@@ -1,0 +1,48 @@
+/* TrucoMania — Mesa isolada, reconstruída do zero.
+   Sem imagens ou fundos de cartas existentes. Nesta etapa somente o tampo aparece.
+*/
+#gameWrapper:not(.game-hidden){
+  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+  overflow:hidden!important;background:
+    radial-gradient(ellipse at 50% 42%,#34261b 0%,#211810 43%,#100c08 72%,#070605 100%)!important;
+  isolation:isolate!important;
+}
+#gameWrapper:not(.game-hidden)>:not(.mesa){display:none!important;visibility:hidden!important}
+#gameWrapper>.mesa{
+  position:absolute!important;z-index:2!important;
+  left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+  width:min(88vw,1420px)!important;height:min(72vh,740px)!important;height:min(72dvh,740px)!important;
+  border-radius:50% / 50%!important;
+  background:
+    radial-gradient(ellipse at 48% 42%,rgba(44,122,72,.2),transparent 64%),
+    radial-gradient(ellipse at 50% 50%,#15552f 0%,#104626 56%,#0b351d 100%)!important;
+  box-shadow:
+    0 38px 70px rgba(0,0,0,.72),
+    0 0 0 3px #d0a05b,
+    0 0 0 8px #5a321c,
+    0 0 0 13px #27150c,
+    0 0 0 16px #a9773c,
+    0 0 0 19px #3b2112,
+    inset 0 3px 3px rgba(255,225,170,.24),
+    inset 0 -22px 32px rgba(0,0,0,.42),
+    inset 0 0 0 2px rgba(4,24,12,.65)!important;
+  filter:none!important;
+}
+#gameWrapper>.mesa::before{
+  content:"";position:absolute;inset:1.6%;border-radius:50%;pointer-events:none;
+  background:
+    repeating-linear-gradient(2deg,rgba(255,255,255,.012) 0 1px,rgba(0,0,0,.012) 1px 3px),
+    radial-gradient(ellipse at 50% 38%,rgba(255,255,255,.045),transparent 65%);
+  box-shadow:inset 0 0 0 1px rgba(222,194,142,.16),inset 0 0 28px rgba(0,0,0,.22);
+}
+#gameWrapper>.mesa::after{
+  content:"";position:absolute;inset:-1.8%;border-radius:50%;pointer-events:none;
+  border:1px solid rgba(245,202,130,.28);
+  box-shadow:0 2px 5px rgba(0,0,0,.45),inset 0 1px rgba(255,230,180,.12);
+}
+@media(max-width:900px){
+  #gameWrapper>.mesa{width:94vw!important;height:62vh!important;height:62dvh!important}
+}
+@media(max-width:600px){
+  #gameWrapper>.mesa{width:96vw!important;height:56vh!important;height:56dvh!important}
+}
