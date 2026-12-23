@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../client/auth/auth.js'), 'utf8');
 
-function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null, resetEmailError = null } = {}) {
+function createAuthContext({ existingProfile = null, restoredUser = null, profileWriteError = null, profileReadError = null, signInError = null, resetEmailError = null, signOutError = null } = {}) {
   const elements = new Map();
   const documentHandlers = new Map();
   const toastMessages = [];
@@ -51,7 +51,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
     async createUserWithEmailAndPassword(email) { user.email = email; auth.currentUser = user; return { user }; },
     async signInWithEmailAndPassword() { if (signInError) throw signInError; auth.currentUser = user; return { user }; },
     async sendPasswordResetEmail() { resetEmailCalls += 1; if (resetEmailError) throw resetEmailError; },
-    async signOut() { auth.currentUser = null; },
+    async signOut() { if (signOutError) throw signOutError; auth.currentUser = null; },
   };
   const context = {
     console, setTimeout, clearTimeout,
@@ -236,4 +236,38 @@ test('recuperação de senha reabilita o botão após falha de rede', async () =
   assert.equal(harness.element('forgotSuccess').style.display, undefined);
   assert.equal(harness.element('btnForgot').disabled, false);
   assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Falha de conexão')), true);
+});
+
+test('logout limpa o perfil e retorna ao login somente após confirmação do Firebase', async () => {
+  const profile = { uid: 'user-123', email: 'test@example.com', nickname: 'JogadorLogout', coins: 5 };
+  const harness = createAuthContext({ existingProfile: profile, restoredUser: { uid: 'user-123', email: 'test@example.com' } });
+  await harness.context.loadUserProfile(harness.user);
+
+  await harness.context.window.logout();
+  await new Promise(resolve => setTimeout(resolve, 320));
+
+  assert.equal(harness.context.auth.currentUser, null);
+  assert.equal(harness.context.window.getCurrentUser(), null);
+  assert.equal(harness.element('lobby').style.display, 'none');
+  assert.equal(harness.element('authOverlay').style.display, 'flex');
+  assert.equal(harness.element('loginScreen').style.display, 'flex');
+  assert.equal(harness.toastMessages.some(({ message, type }) => type === 'success' && message === 'Desconectado'), true);
+});
+
+test('falha no signOut mantém sessão e perfil ativos e permite tentar novamente', async () => {
+  const profile = { uid: 'user-123', email: 'test@example.com', nickname: 'JogadorMantido', coins: 5 };
+  const harness = createAuthContext({
+    existingProfile: profile,
+    restoredUser: { uid: 'user-123', email: 'test@example.com' },
+    signOutError: Object.assign(new Error('network unavailable'), { code: 'auth/network-request-failed' })
+  });
+  await harness.context.loadUserProfile(harness.user);
+
+  await harness.context.window.logout();
+
+  assert.equal(harness.context.auth.currentUser.uid, 'user-123');
+  assert.equal(harness.context.window.getCurrentUser().nickname, 'JogadorMantido');
+  assert.equal(harness.element('lobby').style.display, undefined);
+  assert.equal(harness.element('btnLogout').disabled, false);
+  assert.equal(harness.toastMessages.some(({ message, type }) => type === 'error' && message.includes('Verifique sua conexão')), true);
 });
