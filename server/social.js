@@ -2,6 +2,37 @@ const { db } = require('./firebaseAdmin');
 
 const friendOnline = new Map();
 
+const SOCIAL_RATE_LIMITS = {
+  getFriends: { windowMs: 10000, max: 10 },
+  searchPlayers: { windowMs: 10000, max: 10 },
+  addFriend: { windowMs: 60000, max: 5 },
+  respondFriend: { windowMs: 10000, max: 10 },
+  removeFriend: { windowMs: 10000, max: 10 }
+};
+
+function requireSocialAccess(socket, eventName, callback) {
+  if (!socket.user?.uid || socket.user.banned === true) {
+    callback?.({ error: socket.user?.banned ? 'Conta banida.' : 'Não autenticado.' });
+    return false;
+  }
+
+  const limit = SOCIAL_RATE_LIMITS[eventName];
+  if (!limit) return true;
+  if (!socket.socialRateLimits) socket.socialRateLimits = new Map();
+
+  const now = Date.now();
+  const state = socket.socialRateLimits.get(eventName);
+  if (!state || now - state.startedAt >= limit.windowMs) {
+    socket.socialRateLimits.set(eventName, { startedAt: now, count: 1 });
+    return true;
+  }
+
+  state.count += 1;
+  if (state.count <= limit.max) return true;
+  callback?.({ error: 'Muitas solicitações. Aguarde um momento.' });
+  return false;
+}
+
 function normalizeNickname(value) {
   if (typeof value !== 'string') return '';
   return value.trim().replace(/\s+/g, ' ').slice(0, 15);
@@ -91,8 +122,10 @@ function notifyUser(io, uid, event, payload) {
 
 function attachSocialHandlers(io) {
   io.on('connection', socket => {
+    let presenceMarked = false;
     const refreshPresence = async () => {
-      if (!socket.user?.uid) return;
+      if (!socket.connected || !socket.user?.uid || socket.user.banned === true || presenceMarked) return;
+      presenceMarked = true;
       markOnline(socket.user.uid);
       try { await emitFriendList(socket); } catch (error) { console.error('[social] friends list:', error.message); }
     };
@@ -104,7 +137,7 @@ function attachSocialHandlers(io) {
     });
 
     socket.on('getFriends', async (callback) => {
-      if (!socket.user?.uid) return callback?.({ error: 'Não autenticado' });
+      if (!requireSocialAccess(socket, 'getFriends', callback)) return;
       try {
         await emitFriendList(socket);
         callback?.({ ok: true });
@@ -115,7 +148,7 @@ function attachSocialHandlers(io) {
     });
 
     socket.on('searchPlayers', async (payload, callback) => {
-      if (!socket.user?.uid) return callback?.({ error: 'Não autenticado' });
+      if (!requireSocialAccess(socket, 'searchPlayers', callback)) return;
       const nickname = normalizeNickname(payload?.nickname);
       if (nickname.length < 3) return callback?.({ error: 'Digite pelo menos 3 caracteres.' });
 
@@ -135,8 +168,8 @@ function attachSocialHandlers(io) {
     });
 
     socket.on('addFriend', async (payload, callback) => {
-      const uid = socket.user?.uid;
-      if (!uid) return callback?.({ error: 'Não autenticado' });
+      if (!requireSocialAccess(socket, 'addFriend', callback)) return;
+      const uid = socket.user.uid;
       const targetUid = typeof payload?.uid === 'string' ? payload.uid : '';
       if (!targetUid || targetUid === uid) return callback?.({ error: 'Jogador inválido.' });
 
@@ -171,8 +204,8 @@ function attachSocialHandlers(io) {
     });
 
     socket.on('respondFriend', async (payload, callback) => {
-      const uid = socket.user?.uid;
-      if (!uid) return callback?.({ error: 'Não autenticado' });
+      if (!requireSocialAccess(socket, 'respondFriend', callback)) return;
+      const uid = socket.user.uid;
       const requestId = typeof payload?.requestId === 'string' ? payload.requestId : '';
       const accept = payload?.accept === true;
       if (!requestId) return callback?.({ error: 'Solicitação inválida.' });
@@ -202,9 +235,9 @@ function attachSocialHandlers(io) {
     });
 
     socket.on('removeFriend', async (payload, callback) => {
-      const uid = socket.user?.uid;
+      if (!requireSocialAccess(socket, 'removeFriend', callback)) return;
+      const uid = socket.user.uid;
       const targetUid = typeof payload?.uid === 'string' ? payload.uid : '';
-      if (!uid) return callback?.({ error: 'Não autenticado' });
       if (!targetUid || targetUid === uid) return callback?.({ error: 'Amigo inválido.' });
       try {
         const ref = db.collection('friendships').doc(pairId(uid, targetUid));
@@ -224,7 +257,9 @@ function attachSocialHandlers(io) {
     });
 
     socket.on('disconnect', () => {
-      if (socket.user?.uid) markOffline(socket.user.uid);
+      if (presenceMarked && socket.user?.uid) markOffline(socket.user.uid);
+      presenceMarked = false;
+      socket.socialRateLimits?.clear();
     });
   });
 }
