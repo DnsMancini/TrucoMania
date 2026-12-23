@@ -66,3 +66,24 @@ test('ajuste fino da mesa separa mão, controles e assento do jogador', () => {
   assert.ok(css.includes('.game-button-truco { left: calc(50% - clamp(410px, 27vw, 445px)); }'));
   assert.match(css, /#infoRodada \.turn-status--mine/);
 });
+
+
+test('nova cena da partida substitui as camadas antigas de posicionamento', () => {
+  const style = read('client/style.css');
+  assert.match(style, /match-scene\.css/);
+  assert.doesNotMatch(style, /match-visual-redesign\.css|match-layer-audit\.css/);
+  const scene = read('client/match-scene.css');
+  for (const selector of ['#gameWrapper>.mesa', '#p0', '#p1', '#p2', '#p3', '#mao', '#mesaCartas', '#vira', '#placar', '#painelHistorico', '#btnTruco', '#btnCorrer', '#turnIndicator']) {
+    assert.ok(scene.includes(selector), 'seletor ausente na nova cena: ' + selector);
+  }
+  assert.match(scene, /@media\(max-width:700px\)/);
+  assert.match(scene, /naipe-vermelho/);
+  assert.match(scene, /naipe-preto/);
+});
+
+test('estrutura funcional da partida mantém IDs consumidos pelo motor', () => {
+  const html = read('client/index.html');
+  for (const id of ['gameWrapper', 'game', 'mesaCartas', 'hand1', 'hand2', 'hand3', 'vira', 'p0', 'p1', 'p2', 'p3', 'mao', 'infoRodada', 'historicoRodadas', 'cronometro', 'btnTruco', 'btnCorrer', 'placar', 'teamAScore', 'teamBScore']) {
+    assert.ok(html.includes('id="' + id + '"'), 'ID funcional ausente: ' + id);
+  }
+});
