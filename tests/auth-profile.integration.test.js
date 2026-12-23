@@ -23,6 +23,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
 
   let savedProfile = null;
   let resetEmailCalls = 0;
+  let signInCalls = 0;
   const persistenceCalls = [];
   const user = { uid: 'user-123', email: 'test@example.com', displayName: '  Nick   Test!!! ' };
   const db = {
@@ -50,7 +51,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
     onAuthStateChanged(callback) { callback(restoredUser || null); return () => {}; },
     async setPersistence(value) { persistenceCalls.push(value); if (persistenceError) throw persistenceError; },
     async createUserWithEmailAndPassword(email) { user.email = email; auth.currentUser = user; return { user }; },
-    async signInWithEmailAndPassword() { if (signInError) throw signInError; auth.currentUser = user; return { user }; },
+    async signInWithEmailAndPassword() { signInCalls += 1; if (signInError) throw signInError; auth.currentUser = user; return { user }; },
     async sendPasswordResetEmail() { resetEmailCalls += 1; if (resetEmailError) throw resetEmailError; },
     async signOut() { if (signOutError) throw signOutError; auth.currentUser = null; },
   };
@@ -73,7 +74,7 @@ function createAuthContext({ existingProfile = null, restoredUser = null, profil
   };
   vm.createContext(context);
   vm.runInContext(source, context, { filename: 'client/auth/auth.js' });
-  return { context, user, element, getSavedProfile: () => savedProfile, documentHandlers, toastMessages, getResetEmailCalls: () => resetEmailCalls, persistenceCalls };
+  return { context, user, element, getSavedProfile: () => savedProfile, documentHandlers, toastMessages, getResetEmailCalls: () => resetEmailCalls, getSignInCalls: () => signInCalls, persistenceCalls };
 }
 
 test('perfil de fallback criado pelo cliente respeita os campos iniciais permitidos pelas regras Firestore', async () => {
@@ -309,4 +310,17 @@ test('falha ao aplicar persistência é registrada e login segue com configuraç
   assert.deepEqual(harness.persistenceCalls, ['LOCAL']);
   assert.equal(harness.element('lobby').style.display, 'block');
   assert.equal(harness.element('btnLogin').disabled, false);
+});
+
+
+test('duplo submit rápido no login executa apenas uma tentativa Firebase', async () => {
+  const harness = createAuthContext({ existingProfile: { uid: 'user-123', nickname: 'UnicoLogin', coins: 0 } });
+  for (const handler of harness.documentHandlers.get('DOMContentLoaded') || []) handler();
+  harness.element('loginEmail').value = 'test@example.com';
+  harness.element('loginPassword').value = 'senha123';
+  const submit = harness.element('loginForm').handlers.submit;
+  await Promise.all([submit({ preventDefault() {} }), submit({ preventDefault() {} })]);
+  assert.equal(harness.getSignInCalls(), 1);
+  assert.equal(harness.element('btnLogin').disabled, false);
+  assert.equal(harness.element('lobby').style.display, 'block');
 });
