@@ -4,20 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Truco Mania</title>
-  <link rel="stylesheet" href="style.css?v=22" />
+  <link rel="stylesheet" href="style.css?v=23" />
   <link rel="stylesheet" href="auth/auth.css?v=1" />
   <link rel="stylesheet" href="hub-mobile-compact.css?v=1" />
-  <style id="table-stage-force">
-    /* Regras críticas espelhadas aqui para garantir prioridade durante a etapa visual. */
-    #gameWrapper:not(.game-hidden){position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;display:block!important;overflow:hidden!important;isolation:isolate!important;background:radial-gradient(ellipse at 50% 48%,rgba(79,48,27,.5),rgba(30,18,11,.25) 53%,transparent 76%),linear-gradient(135deg,#100905,#21130b 48%,#080503)!important}
-    #gameWrapper:not(.game-hidden)>:not(.mesa){display:none!important;visibility:hidden!important}
-    #gameWrapper:not(.game-hidden)>.mesa{position:absolute!important;z-index:2!important;display:block!important;left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;width:min(94vw,1560px)!important;height:min(68vh,760px)!important;height:min(68dvh,760px)!important;max-width:none!important;max-height:none!important;margin:0!important;border:1px solid rgba(37,17,7,.95)!important;border-radius:50%/50%!important;background:radial-gradient(ellipse at 30% 9%,rgba(255,214,145,.22),transparent 36%),radial-gradient(ellipse at 72% 100%,rgba(0,0,0,.4),transparent 48%),repeating-linear-gradient(4deg,rgba(255,220,166,.035) 0 1px,rgba(34,14,5,.055) 1px 3px,transparent 3px 7px),repeating-linear-gradient(92deg,rgba(20,8,3,.07) 0 1px,transparent 1px 5px),linear-gradient(145deg,#9b642e,#603719 13%,#b77b3c 28%,#75431f 48%,#4a2814 69%,#a66b32 86%,#3a1d0d)!important;box-shadow:0 42px 58px rgba(0,0,0,.82),0 20px 28px rgba(0,0,0,.68),0 0 0 2px #2c160b,0 0 0 4px #a36b35,0 0 0 7px #422313,inset 0 3px 5px rgba(255,226,180,.32),inset 0 -18px 28px rgba(0,0,0,.5),inset 0 0 0 2px rgba(35,15,6,.72)!important;filter:none!important}
-    #gameWrapper:not(.game-hidden)>.mesa:before{content:""!important;position:absolute!important;z-index:1!important;inset:2.65%!important;border-radius:50%!important;pointer-events:none!important;background:radial-gradient(ellipse at 48% 28%,rgba(24,139,67,.34),rgba(8,105,47,.12) 42%,transparent 72%),radial-gradient(ellipse at 50% 58%,#087235,#05612d 52%,#03451f 100%),repeating-linear-gradient(3deg,rgba(255,255,255,.025) 0 1px,rgba(0,0,0,.025) 1px 3px,transparent 3px 5px),repeating-linear-gradient(91deg,rgba(0,0,0,.018) 0 1px,transparent 1px 4px)!important;box-shadow:inset 0 2px 5px rgba(255,221,165,.18),inset 0 -24px 34px rgba(0,0,0,.36),inset 0 0 38px rgba(0,0,0,.19),0 0 0 1px rgba(23,11,5,.8)!important}
-    #gameWrapper:not(.game-hidden)>.mesa:after{content:""!important;position:absolute!important;z-index:2!important;inset:1.45%!important;border-radius:50%!important;pointer-events:none!important;border:10px solid transparent!important;background:linear-gradient(transparent,transparent) padding-box,linear-gradient(155deg,#d49a52,#5b3218 15%,#b77a39 32%,#4a2814 53%,#d09a55 76%,#512b15) border-box!important;box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 1px 2px rgba(255,232,185,.4),inset 0 -3px 5px rgba(0,0,0,.42)!important}
-    @media(max-width:1100px) and (min-width:701px){#gameWrapper:not(.game-hidden)>.mesa{width:96vw!important;height:66vh!important;height:66dvh!important}}
-    @media(max-width:700px){#gameWrapper:not(.game-hidden)>.mesa{width:145vw!important;height:58vh!important;height:58dvh!important}}
-    @media(max-height:620px) and (min-width:701px){#gameWrapper:not(.game-hidden)>.mesa{height:64vh!important;height:64dvh!important}}
-  </style>
   <link rel="icon" href="/img/carta-copag-vermelha.png" />
 </head>
 <body>
