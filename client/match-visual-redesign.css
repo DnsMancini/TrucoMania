@@ -1,0 +1,667 @@
+/* TrucoMania — reconstrução visual da mesa de partida.
+   A camada abaixo substitui os antigos ajustes fragmentados de posicionamento.
+   Não altera regras, eventos, estado do jogo ou protocolo Socket.IO. */
+
+:root {
+  --match-gold: #d6a63c;
+  --match-gold-light: #f7d77a;
+  --match-felt: #07552f;
+  --match-felt-dark: #00391f;
+  --match-ink: #080b0a;
+  --match-card-width: clamp(82px, 9.2vw, 148px);
+  --match-card-height: calc(var(--match-card-width) * 1.46);
+  --match-opponent-card-width: clamp(48px, 5vw, 78px);
+  --match-opponent-card-height: calc(var(--match-opponent-card-width) * 1.46);
+}
+
+body:has(#gameWrapper:not(.game-hidden)) {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(74, 43, 19, .34), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, #241307 0%, #100904 48%, #050403 100%);
+  color: #fff;
+}
+
+#gameWrapper {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: var(--viewport-height, 100dvh);
+  min-height: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(115, 73, 29, .16), transparent 64%),
+    linear-gradient(180deg, #080604 0%, #1a0d05 50%, #090503 100%);
+}
+
+/* Mesa oval, aro de madeira e feltro verde. */
+#gameWrapper > .mesa {
+  position: fixed;
+  left: 50%;
+  top: 49%;
+  width: min(96vw, 1500px);
+  height: min(76vh, 850px);
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  border: 13px solid transparent;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background:
+    linear-gradient(145deg, #08713c 0%, #07552f 34%, #034323 72%, #06351f 100%) padding-box,
+    linear-gradient(125deg, #d09a4b 0%, #613715 13%, #2c1608 30%, #a36b2d 52%, #44230e 76%, #c28b43 100%) border-box;
+  box-shadow:
+    inset 0 0 0 3px rgba(255, 215, 130, .18),
+    inset 0 0 42px rgba(0, 0, 0, .42),
+    0 16px 28px rgba(0, 0, 0, .72),
+    0 28px 58px rgba(0, 0, 0, .58);
+  z-index: 100;
+  pointer-events: none;
+}
+#gameWrapper > .mesa::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(224, 178, 92, .28);
+  border-radius: 50%;
+  box-shadow: inset 0 0 38px rgba(0, 0, 0, .25);
+  pointer-events: none;
+}
+#gameWrapper > .mesa::after {
+  content: "";
+  position: absolute;
+  inset: 2.5% 3%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 48% 38%, rgba(53, 150, 88, .15), transparent 56%),
+    linear-gradient(180deg, rgba(255,255,255,.025), transparent 38%, rgba(0,0,0,.08));
+  pointer-events: none;
+}
+
+/* Área lógica continua ocupando o viewport; as cartas são posicionadas sobre o feltro. */
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: var(--viewport-height, 100dvh);
+  left: 0;
+  top: 0;
+  transform: none;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1900;
+}
+#mesaCartas {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: min(46vw, 660px);
+  height: min(38vh, 390px);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  z-index: 1200;
+  pointer-events: none;
+}
+.cartaMesa {
+  position: absolute;
+  width: clamp(58px, 6vw, 92px);
+  height: clamp(84px, 8.8vw, 134px);
+  border: 1px solid rgba(0,0,0,.24);
+  border-radius: 9px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 9px 18px rgba(0,0,0,.48), inset 0 2px 3px rgba(255,255,255,.9);
+  opacity: 0;
+  animation: match-card-deal .42s cubic-bezier(.2,.75,.25,1) forwards;
+}
+.cartaMesa.c0 { top: 73%; left: 50%; transform: translate(-50%,-50%) rotate(0deg); }
+.cartaMesa.c1 { top: 50%; left: 27%; transform: translate(-50%,-50%) rotate(12deg); }
+.cartaMesa.c2 { top: 27%; left: 50%; transform: translate(-50%,-50%) rotate(0deg); }
+.cartaMesa.c3 { top: 50%; left: 73%; transform: translate(-50%,-50%) rotate(-12deg); }
+@keyframes match-card-deal {
+  from { opacity: 0; translate: 0 18px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.cartaMesa .carta-center { font-size: clamp(18px, 2vw, 27px); }
+.cartaMesa .carta-corner { font-size: clamp(10px, 1vw, 14px); }
+#vira {
+  position: absolute;
+  left: 69%;
+  top: 43%;
+  width: clamp(66px, 7vw, 104px);
+  height: clamp(96px, 10vw, 152px);
+  transform: translate(-50%, -50%) rotate(-7deg);
+  z-index: 1400;
+  border: 2px solid var(--match-gold);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.45), 0 9px 22px rgba(0,0,0,.48), 0 0 16px rgba(241,196,15,.24);
+}
+#vira::before {
+  content: "Vira";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%);
+  padding: 4px 18px;
+  border: 1px solid rgba(214,166,60,.72);
+  border-radius: 16px;
+  background: rgba(7,16,11,.92);
+  color: var(--match-gold-light);
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 2px 4px #000;
+}
+
+/* Cartas dos três adversários e mão do jogador. */
+.botHand { position: fixed; display: flex; gap: 0; z-index: 2020; pointer-events: none; }
+#hand2 {
+  top: 10.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  flex-direction: row;
+}
+#hand1 {
+  left: 11.5%;
+  top: 41%;
+  transform: translateY(-50%);
+  flex-direction: row;
+}
+#hand3 {
+  right: 11.5%;
+  top: 41%;
+  transform: translateY(-50%);
+  flex-direction: row;
+}
+#hand1 .carta, #hand2 .carta, #hand3 .carta {
+  flex: 0 0 auto;
+  width: var(--match-opponent-card-width);
+  height: var(--match-opponent-card-height);
+  margin: 0 0 0 -19px;
+  border: 2px solid rgba(255,255,255,.88);
+  border-radius: 7px;
+  box-shadow: 0 7px 13px rgba(0,0,0,.48);
+}
+#hand1 .carta:first-child, #hand2 .carta:first-child, #hand3 .carta:first-child { margin-left: 0; }
+#hand2 .carta:nth-child(1) { transform: rotate(-5deg) translateY(3px); }
+#hand2 .carta:nth-child(2) { transform: rotate(0deg) translateY(-2px); }
+#hand2 .carta:nth-child(3) { transform: rotate(5deg) translateY(3px); }
+#hand1 .carta:nth-child(1) { transform: rotate(-18deg) translateY(7px); }
+#hand1 .carta:nth-child(2) { transform: rotate(-7deg); }
+#hand1 .carta:nth-child(3) { transform: rotate(5deg) translateY(7px); }
+#hand3 .carta:nth-child(1) { transform: rotate(-5deg) translateY(7px); }
+#hand3 .carta:nth-child(2) { transform: rotate(7deg); }
+#hand3 .carta:nth-child(3) { transform: rotate(18deg) translateY(7px); }
+#mao {
+  position: fixed;
+  left: 50%;
+  bottom: 2.4vh;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: max-content;
+  max-width: 94vw;
+  padding: 0;
+  gap: 0;
+  z-index: 2550;
+  pointer-events: none;
+}
+#mao .playerCard {
+  width: var(--match-card-width);
+  height: var(--match-card-height);
+  flex: 0 1 auto;
+  margin-left: clamp(-28px, -2vw, -12px);
+  border: 1px solid rgba(0,0,0,.24);
+  border-radius: 12px;
+  box-shadow: 0 13px 24px rgba(0,0,0,.48), inset 0 2px 3px rgba(255,255,255,.9);
+  pointer-events: auto;
+  transition: transform .16s ease, filter .16s ease;
+}
+#mao .playerCard:first-child { margin-left: 0; transform: rotate(-8deg) translateY(5px); }
+#mao .playerCard:nth-child(2) { transform: rotate(0deg) translateY(-2px); }
+#mao .playerCard:nth-child(3) { transform: rotate(8deg) translateY(5px); }
+#gameWrapper #mao .playerCard.carta-selecionada,
+#gameWrapper #mao .playerCard.carta-selecionada:hover { transform: translateY(-25px) rotate(0deg) scale(1.04) !important; z-index: 2600; }
+#mao .playerCard:hover:not(.carta-selecionada) { filter: brightness(1.03); }
+
+/* Jogadores: avatares circulares com aro dourado e identificação escura. */
+.player {
+  position: fixed;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  z-index: 2150;
+  font-size: 16px;
+  font-weight: 850;
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0,0,0,.95);
+  pointer-events: none;
+}
+.player .avatar {
+  width: clamp(58px, 6.4vw, 96px);
+  height: clamp(58px, 6.4vw, 96px);
+  flex: 0 0 auto;
+  margin: 0;
+  border: 4px solid var(--match-gold);
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 25%, #355b7d, #101d2b 68%);
+  box-shadow: 0 0 0 2px rgba(0,0,0,.8), 0 5px 16px rgba(0,0,0,.65), inset 0 0 12px rgba(255,255,255,.14);
+  color: #fff;
+  font-size: clamp(24px, 3vw, 42px);
+}
+.player .avatar::after { content: none; }
+.player .avatar img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.player .name {
+  display: block;
+  max-width: clamp(110px, 17vw, 230px);
+  margin: 0;
+  padding: 5px 13px;
+  border: 1px solid rgba(214,166,60,.62);
+  border-radius: 18px;
+  background: rgba(5,8,8,.91);
+  color: #fff;
+  font-size: clamp(11px, 1.25vw, 17px);
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 10px rgba(0,0,0,.5);
+}
+#p2 { left: 50%; top: 2.2%; transform: translateX(-50%); }
+#p1 { left: 3.2%; top: 37%; transform: translateY(-50%); }
+#p3 { right: 3.2%; top: 37%; transform: translateY(-50%); }
+#p0 { left: 50%; bottom: 24.5%; transform: translateX(-50%); }
+#p0 .avatar { width: clamp(58px, 6vw, 88px); height: clamp(58px, 6vw, 88px); }
+
+/* Marca e código da sala. */
+.match-brand {
+  position: fixed;
+  top: max(16px, calc(var(--safe-top) + 10px));
+  left: max(20px, calc(var(--safe-left) + 18px));
+  z-index: 2850;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 4px rgba(0,0,0,.8));
+}
+.match-brand-suits {
+  display: flex;
+  gap: 7px;
+  margin-left: 62px;
+  color: #f5d36e;
+  font-size: clamp(19px, 2vw, 29px);
+  line-height: 1;
+  text-shadow: 1px 2px 2px #000;
+}
+.match-brand-suits span:nth-child(2), .match-brand-suits span:nth-child(4) { color: #d92b30; }
+.match-brand-word {
+  color: #f7f5ed;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: .92;
+  font-weight: 1000;
+  font-style: italic;
+  letter-spacing: -.07em;
+  -webkit-text-stroke: 1px rgba(0,0,0,.72);
+  text-shadow: 2px 3px 0 #6a4a20, 4px 6px 5px rgba(0,0,0,.8);
+}
+.match-brand-word span { color: #f2c229; }
+#compartilharSala {
+  position: fixed !important;
+  top: max(25px, calc(var(--safe-top) + 18px)) !important;
+  left: clamp(245px, 24vw, 370px) !important;
+  right: auto !important;
+  z-index: 2860 !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  max-width: min(38vw, 360px);
+  padding: 8px 12px;
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 13px;
+  background: linear-gradient(180deg, rgba(27,29,30,.94), rgba(5,7,8,.94));
+  box-shadow: 0 5px 14px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.12);
+}
+#btnCompartilharSala {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 23px;
+  cursor: pointer;
+}
+#codigoSalaHint {
+  display: block !important;
+  position: static !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  max-width: 260px;
+  color: #fff;
+  font-size: clamp(11px, 1.1vw, 15px);
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+
+/* Rodada, histórico, placar e eventos. */
+#painelHistorico {
+  position: fixed;
+  top: 15%;
+  left: max(18px, calc(var(--safe-left) + 18px));
+  bottom: auto;
+  width: clamp(190px, 18vw, 270px);
+  min-height: 0;
+  padding: 13px 17px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid rgba(214,166,60,.78);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(8,10,10,.94), rgba(20,15,10,.9));
+  box-shadow: 0 8px 22px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.08);
+  z-index: 2250;
+  box-sizing: border-box;
+}
+#infoRodada {
+  display: block;
+  margin: 0;
+  color: #f7f5ef;
+  font-size: clamp(16px, 1.8vw, 27px);
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+#historicoRodadas { display: flex; flex-direction: row; align-items: center; gap: 23px; }
+.bolinha-rodada {
+  width: clamp(23px, 2.5vw, 37px);
+  height: clamp(23px, 2.5vw, 37px);
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.45);
+  box-shadow: inset -3px -4px 6px rgba(0,0,0,.35), inset 2px 3px 5px rgba(255,255,255,.28), 0 4px 9px rgba(0,0,0,.5);
+}
+.bolinha-verde { background: radial-gradient(circle at 30% 26%, #80f5b1, #2ecc71, #1b7741); }
+.bolinha-azul { background: radial-gradient(circle at 30% 26%, #ff9a9a, #c1121f, #5b0a0f); }
+.bolinha-branca { background: radial-gradient(circle at 30% 26%, #fff, #ececec, #b8b8b8); }
+.bolinha-ouro { background: radial-gradient(circle at 30% 26%, #ffe8a3, #d4af37, #8a6a00); }
+
+#placar {
+  position: fixed;
+  top: max(18px, calc(var(--safe-top) + 14px));
+  right: max(18px, calc(var(--safe-right) + 18px));
+  width: clamp(250px, 21vw, 330px);
+  overflow: hidden;
+  border: 2px solid rgba(214,166,60,.78);
+  border-radius: 17px;
+  background: rgba(5,8,10,.95);
+  box-shadow: 0 8px 22px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.12);
+  z-index: 2800;
+  box-sizing: border-box;
+}
+.placar-times { display: flex; width: 100%; gap: 3px; }
+.placar-time {
+  width: 50%;
+  min-width: 0;
+  aspect-ratio: auto;
+  min-height: 92px;
+  padding: 9px 5px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+.placar-time--nos { background: linear-gradient(145deg, #1262a2, #06335e); }
+.placar-time--eles { background: linear-gradient(145deg, #b9181e, #650b10); }
+.placar-time-nome { color: #fff; font-size: clamp(16px, 1.8vw, 25px); font-weight: 950; text-transform: uppercase; }
+.placar-time-pontos { color: #fff; font-size: clamp(29px, 3.1vw, 45px); font-weight: 1000; line-height: 1; }
+.placar-status {
+  display: block;
+  padding: 5px 8px 7px;
+  color: #f5d22f;
+  font-size: clamp(13px, 1.45vw, 20px);
+  line-height: 1.1;
+  font-weight: 950;
+  text-align: center;
+  text-shadow: 0 2px 3px rgba(0,0,0,.8);
+}
+#painelEventosPartida {
+  position: fixed;
+  top: calc(max(18px, var(--safe-top) + 14px) + 132px);
+  right: max(18px, calc(var(--safe-right) + 18px));
+  left: auto;
+  width: clamp(250px, 21vw, 330px);
+  z-index: 2750;
+  pointer-events: none;
+}
+.eventos-partida-lista { display: flex; flex-direction: column; gap: 4px; }
+.evento-partida {
+  padding: 9px 12px;
+  border: 1px solid rgba(214,166,60,.38);
+  border-radius: 9px;
+  background: rgba(5,8,8,.91);
+  color: #f4f4f4;
+  font-size: clamp(11px, 1.05vw, 15px);
+  line-height: 1.25;
+  box-shadow: 0 4px 12px rgba(0,0,0,.42);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+.evento-partida.visivel { opacity: .96; transform: translateY(0); }
+.evento-partida.bet { color: #f5d45c; font-weight: 850; }
+
+/* Cronômetro circular à esquerda da zona central. */
+.cronometro {
+  position: fixed;
+  left: 28%;
+  top: 44%;
+  width: clamp(88px, 9vw, 132px);
+  height: clamp(88px, 9vw, 132px);
+  padding: 0;
+  transform: translate(-50%,-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 7px solid #dcae20;
+  border-right-color: #765d14;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 28%, #27302a, #080b09 72%);
+  color: #fff;
+  font-size: clamp(25px, 3vw, 43px);
+  font-weight: 950;
+  box-shadow: 0 0 0 3px rgba(0,0,0,.72), 0 8px 18px rgba(0,0,0,.55), inset 0 0 14px rgba(255,255,255,.08);
+  z-index: 2500;
+  box-sizing: border-box;
+}
+
+/* Ações ficam na frente da mão, mas acima do feltro e sem cobrir as cartas. */
+.game-button, .game-button-truco, .game-button-correr {
+  position: fixed;
+  top: auto;
+  bottom: 25.5%;
+  width: clamp(170px, 17vw, 255px);
+  min-width: 0;
+  max-width: 28vw;
+  height: clamp(54px, 6vw, 88px);
+  padding: 0 16px;
+  border: 3px solid transparent;
+  border-radius: 19px;
+  color: #fff;
+  font-size: clamp(18px, 2vw, 29px);
+  font-weight: 1000;
+  letter-spacing: .02em;
+  text-shadow: 0 2px 4px rgba(0,0,0,.6);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,.24), 0 9px 18px rgba(0,0,0,.52);
+  transform: none;
+  z-index: 2700;
+}
+.game-button-truco {
+  left: calc(50% - clamp(190px, 22vw, 330px));
+  right: auto;
+  background: linear-gradient(180deg, #f21e1e 0%, #b20d0d 58%, #790808 100%);
+  border-color: #ff6b57;
+}
+.game-button-correr {
+  left: calc(50% + clamp(20px, 3vw, 44px));
+  right: auto;
+  background: linear-gradient(180deg, #3c4a58 0%, #202a34 60%, #111820 100%);
+  border-color: #8594a2;
+}
+.game-button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.game-button:active { transform: translateY(1px); filter: brightness(.97); }
+
+/* Painéis de resposta, avisos, overlays e acessibilidade. */
+#betResponsePanel {
+  position: fixed; z-index: 3100; left: 50%; top: 50%; transform: translate(-50%,-50%);
+  width: min(360px, calc(100vw - 32px)); padding: 14px; border: 1px solid rgba(241,196,15,.45);
+  border-radius: 14px; background: rgba(5,10,8,.96); box-shadow: 0 16px 42px rgba(0,0,0,.65);
+  text-align: center; opacity: 0; pointer-events: none; visibility: hidden;
+}
+#betResponsePanel.visible { opacity: 1; pointer-events: auto; visibility: visible; }
+.bet-response-title { color: #f1c40f; font-size: 18px; font-weight: 900; }
+.bet-response-value { margin-top: 3px; color: rgba(255,255,255,.75); font-size: 12px; }
+.bet-response-actions { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.bet-response-actions button { min-width: 96px; height: 36px; padding: 0 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 8px; background: rgba(255,255,255,.08); color: #fff; font: 800 10px inherit; cursor: pointer; }
+#betAcceptBtn { border-color: rgba(92,184,92,.55); }
+#betRaiseBtn { border-color: rgba(241,196,15,.55); }
+#betFleeBtn { border-color: rgba(217,83,79,.55); }
+#turnIndicator { z-index: 2680 !important; }
+#anuncioTruco { z-index: 2950; }
+#btnSairSala { z-index: 3100 !important; }
+#toast { z-index: 3500; }
+#telaFinal { display: none !important; }
+#telaFinal.show { display: flex !important; }
+.oculto, .game-hidden { display: none !important; }
+#contagemRegressiva { z-index: 3300; }
+.avisoOrientacao { z-index: 9999; }
+
+/* Telas médias: preservar a composição sem encostar os painéis nas cartas. */
+@media (max-width: 1100px) and (min-width: 701px) {
+  #gameWrapper > .mesa { width: 98vw; height: 72vh; }
+  #p1 { left: 1.5%; }
+  #p3 { right: 1.5%; }
+  #hand1 { left: 8%; }
+  #hand3 { right: 8%; }
+  #painelHistorico { top: 16%; width: 190px; padding: 10px 12px; }
+  #placar, #painelEventosPartida { width: 235px; right: 10px; }
+  #painelEventosPartida { top: 145px; }
+  .match-brand { left: 12px; }
+  #compartilharSala { left: 225px !important; }
+  .game-button, .game-button-truco, .game-button-correr { bottom: 24%; width: 175px; }
+}
+
+/* Layout compacto para tablets e celulares em paisagem. */
+@media (max-width: 700px) {
+  #gameWrapper > .mesa {
+    top: 48%;
+    width: 110vw;
+    height: 70vh;
+    border-width: 8px;
+  }
+  .match-brand { top: max(7px, var(--safe-top)); left: 8px; }
+  .match-brand-suits { margin-left: 28px; gap: 4px; font-size: 15px; }
+  .match-brand-word { font-size: 25px; }
+  #compartilharSala {
+    top: max(8px, var(--safe-top)) !important;
+    left: 142px !important;
+    max-width: 31vw;
+    padding: 4px 6px;
+    gap: 4px;
+  }
+  #btnCompartilharSala { width: 20px; height: 22px; font-size: 17px; }
+  #codigoSalaHint { max-width: 24vw; font-size: 9px; }
+  #placar {
+    top: max(7px, var(--safe-top));
+    right: max(7px, var(--safe-right));
+    width: min(34vw, 205px);
+    border-radius: 10px;
+  }
+  .placar-time { min-height: 47px; padding: 3px; }
+  .placar-time-nome { font-size: 10px; }
+  .placar-time-pontos { font-size: 21px; }
+  .placar-status { padding: 3px; font-size: 9px; }
+  #painelEventosPartida {
+    top: 92px;
+    right: 7px;
+    width: min(34vw, 205px);
+  }
+  .evento-partida { padding: 4px 6px; font-size: 8px; border-radius: 6px; }
+  #painelHistorico {
+    top: 17%;
+    left: 7px;
+    width: min(31vw, 165px);
+    padding: 7px 9px;
+    gap: 6px;
+    border-radius: 9px;
+  }
+  #infoRodada { font-size: clamp(11px, 2.6vw, 16px); }
+  #historicoRodadas { gap: 9px; }
+  .bolinha-rodada { width: 15px; height: 15px; border-width: 1px; }
+  #p2 { top: 1%; }
+  #p1 { left: 1%; top: 39%; }
+  #p3 { right: 1%; top: 39%; }
+  #p0 { bottom: 22%; }
+  .player { gap: 2px; }
+  .player .avatar { width: 42px; height: 42px; border-width: 2px; font-size: 20px; }
+  #p0 .avatar { width: 46px; height: 46px; }
+  .player .name { max-width: 100px; padding: 3px 7px; font-size: 9px; }
+  #hand2 { top: 10%; }
+  #hand1 { left: 7%; top: 42%; }
+  #hand3 { right: 7%; top: 42%; }
+  #hand1 .carta, #hand2 .carta, #hand3 .carta {
+    width: clamp(31px, 6vw, 46px);
+    height: clamp(46px, 8.8vw, 67px);
+    margin-left: -13px;
+    border-width: 1px;
+  }
+  #mesaCartas { top: 47%; width: 47vw; height: 30vh; }
+  .cartaMesa { width: clamp(34px, 7vw, 49px); height: clamp(50px, 10vw, 72px); border-radius: 5px; }
+  .cartaMesa.c1 { left: 25%; }
+  .cartaMesa.c3 { left: 75%; }
+  .cartaMesa .carta-center { font-size: 14px; }
+  .cartaMesa .carta-corner { font-size: 7px; }
+  #vira { left: 72%; top: 46%; width: 43px; height: 64px; }
+  #vira::before { font-size: 10px; padding: 3px 10px; bottom: calc(100% + 4px); }
+  .cronometro { left: 25%; top: 48%; width: 58px; height: 58px; border-width: 4px; font-size: 18px; }
+  #mao { bottom: 1.5%; max-width: 92vw; }
+  #mao .playerCard { width: clamp(48px, 12vw, 72px); height: auto; aspect-ratio: 0.685; margin-left: -13px; border-radius: 7px; }
+  .game-button, .game-button-truco, .game-button-correr {
+    bottom: 21%;
+    width: clamp(104px, 27vw, 160px);
+    max-width: 31vw;
+    height: clamp(34px, 7vw, 46px);
+    padding: 0 6px;
+    border-width: 2px;
+    border-radius: 11px;
+    font-size: clamp(11px, 2.7vw, 16px);
+  }
+  .game-button-truco { left: calc(50% - clamp(116px, 30vw, 178px)); }
+  .game-button-correr { left: calc(50% + 10px); }
+  #betResponsePanel { width: min(330px, calc(100vw - 24px)); padding: 11px; }
+  .bet-response-actions { gap: 5px; margin-top: 9px; }
+  .bet-response-actions button { min-width: 0; flex: 1; height: 32px; font-size: 9px; padding: 0 6px; }
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  .avisoOrientacao { display: flex !important; }
+  #gameWrapper > :not(.avisoOrientacao) { visibility: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cartaMesa, .evento-partida, #mao .playerCard { animation: none !important; transition: none !important; }
+}
