@@ -9,6 +9,7 @@ const {
 } = require('@firebase/rules-unit-testing');
 const {
   doc,
+  getDoc,
   setDoc,
   updateDoc,
   serverTimestamp
@@ -201,4 +202,15 @@ test('Storage bloqueia gravação fora do diretório de avatares', async () => {
     contentType: 'image/jpeg',
     customMetadata: { uploadedBy: 'other-path-user' }
   }));
+});
+
+test('documentos de papel administrativo e coleções internas não são acessíveis pelo cliente', async () => {
+  const db = env.authenticatedContext('player-role-test', { email: 'role@example.com' }).firestore();
+
+  await assertFails(setDoc(doc(db, 'users/player-role-test'), { role: 'admin' }));
+  await assertFails(getDoc(doc(db, 'users/player-role-test')));
+  await assertFails(setDoc(doc(db, 'transactions/fake-transaction'), { uid: 'player-role-test', amount: 999999 }));
+  await assertFails(getDoc(doc(db, 'transactions/fake-transaction')));
+  await assertFails(setDoc(doc(db, 'audit_logs/fake-log'), { adminUid: 'player-role-test', action: 'ban_user' }));
+  await assertFails(getDoc(doc(db, 'audit_logs/fake-log')));
 });
