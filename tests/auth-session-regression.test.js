@@ -25,8 +25,8 @@ test('Firebase sign-out disconnects the authenticated Socket.IO session', () => 
   assert.match(socketAuthSource, /socket\.__trucoManiaAuthenticated\s*=\s*false/);
 });
 
-test('updated Firebase ID token renews Socket.IO auth through a new connection', () => {
-  assert.match(socketAuthSource, /socket\.connected && socket\.__trucoManiaAuthenticated && socket\.__trucoAuthUid === user\.uid/);
+test('updated Firebase ID token or account identity renews Socket.IO auth through a new connection', () => {
+  assert.match(socketAuthSource, /socket\.connected && socket\.__trucoManiaAuthenticated/);
   assert.match(socketAuthSource, /socket\.disconnect\(\);\s*socket\.connect\(\)/);
   assert.doesNotMatch(socketAuthSource, /__trucoOriginalEmit\('authenticate',[^;]*\);\s*__trucoOriginalEmit\('authenticate'/);
 });
