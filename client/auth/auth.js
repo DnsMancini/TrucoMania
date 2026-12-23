@@ -393,13 +393,15 @@ document.addEventListener('DOMContentLoaded', () => {
         AuthLog.error('ERRO LOGIN:', error.code, error.message);
         let msg = 'Erro ao fazer login';
         switch (error.code) {
-          case 'auth/user-not-found': case 'auth/wrong-password':
+          case 'auth/user-not-found': case 'auth/wrong-password': case 'auth/invalid-credential':
             msg = 'Email ou senha inválidos'; break;
           case 'auth/invalid-email': msg = 'Formato de email inválido'; break;
           case 'auth/too-many-requests': msg = 'Muitas tentativas. Tente mais tarde'; break;
           case 'auth/user-disabled': msg = 'Conta desativada'; break;
           case 'auth/invalid-api-key': msg = 'ERRO: Firebase API Key inválida'; break;
           case 'auth/network-request-failed': msg = 'Falha de conexão. Verifique sua internet'; break;
+          case 'profile/save-failed': msg = 'Não foi possível carregar seu perfil. Tente novamente'; break;
+          case 'permission-denied': msg = 'Sem permissão para acessar seu perfil. Entre em contato com o suporte'; break;
           case 'auth/configuration-not-found': msg = 'ERRO: Projeto Firebase não encontrado. Verifique credenciais'; break;
           case 'auth/operation-not-allowed': msg = 'Login não habilitado no Firebase Console'; break;
           default: msg = `Erro: ${error.message}`;
