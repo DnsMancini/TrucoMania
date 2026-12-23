@@ -139,7 +139,7 @@ firebase.auth().onAuthStateChanged(async (user) => {
   } catch (error) {
     console.error('[admin-ui] erro:', error);
     if (error.status === 403) {
-      showAdminAccessMessage('Sua conta está autenticada, mas não possui permissão de administrador ou está bloqueada. O painel não concede privilégios automaticamente.');
+      showAdminAccessMessage(`Sua conta está autenticada, mas não possui permissão de administrador ou está bloqueada. UID da conta: ${firebase.auth().currentUser?.uid || 'indisponível'}. Envie esse UID ao responsável para conferir a liberação. O painel não concede privilégios automaticamente.`);
     } else if (error.status === 401) {
       showAdminAccessMessage('Não foi possível validar sua sessão. Saia do jogo, entre novamente e tente abrir o painel.');
     } else {
