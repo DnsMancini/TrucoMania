@@ -46,19 +46,19 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) #mao\s*\{/);
 });
 
-test('mãos dos bots laterais usam posicionamento individual em leque horizontal espelhado', () => {
+test('mãos dos bots laterais ficam em linha horizontal sem inclinação', () => {
   const css = read('client/card-stage.css');
-  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta/);
   for (const selector of [
     '#hand1 .carta:nth-child(1)', '#hand1 .carta:nth-child(2)', '#hand1 .carta:nth-child(3)',
     '#hand3 .carta:nth-child(1)', '#hand3 .carta:nth-child(2)', '#hand3 .carta:nth-child(3)'
   ]) assert.ok(css.includes(selector), 'posição individual ausente: ' + selector);
-  assert.match(css, /#hand1 \.carta:nth-child\(2\)\s*\{[^}]*left:7px[^}]*top:48px/s);
-  assert.match(css, /#hand1 \.carta:nth-child\(2\)\s*\{[^}]*rotate\(-7deg\)/s);
-  assert.match(css, /#hand3 \.carta:nth-child\(2\)\s*\{[^}]*rotate\(7deg\)/s);
-  assert.match(css, /#hand1 \.carta:nth-child\(3\)\s*\{[^}]*left:20px[^}]*top:94px/s);
-  assert.match(css, /#hand3 \.carta:nth-child\(2\)\s*\{[^}]*right:7px[^}]*top:48px/s);
-  assert.match(css, /#hand3 \.carta:nth-child\(3\)\s*\{[^}]*right:20px[^}]*top:94px/s);
+  assert.match(css, /#hand1 \.carta:nth-child\(1\)\s*\{[^}]*left:0[^}]*top:0/s);
+  assert.match(css, /#hand1 \.carta:nth-child\(2\)\s*\{[^}]*left:82px[^}]*top:0/s);
+  assert.match(css, /#hand1 \.carta:nth-child\(3\)\s*\{[^}]*left:164px[^}]*top:0/s);
+  assert.match(css, /#hand3 \.carta:nth-child\(1\)\s*\{[^}]*right:0[^}]*top:0/s);
+  assert.match(css, /#hand3 \.carta:nth-child\(2\)\s*\{[^}]*right:82px[^}]*top:0/s);
+  assert.match(css, /#hand3 \.carta:nth-child\(3\)\s*\{[^}]*right:164px[^}]*top:0/s);
+  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*transform:none!important/s);
   assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\s*\{[^}]*display:block/s);
 });
 
