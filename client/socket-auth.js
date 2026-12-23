@@ -112,7 +112,8 @@
       if (!user) {
         socket.__trucoManiaAuthenticated = false;
         socket.__trucoAuthUid = null;
-        socket.__trucoAuthQueue = [];
+        // Não descarte callbacks de eventos protegidos silenciosamente no logout.
+        flushQueue(socket, false);
         if (socket.connected) socket.disconnect();
         return;
       }
