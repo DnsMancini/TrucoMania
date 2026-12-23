@@ -10,8 +10,8 @@ const profileJs = fs.readFileSync(require.resolve('../client/auth/profile.js'), 
 
 test('painel administrativo prioriza nickname e exibe avatar', () => {
   assert.match(adminJs, /u\.nickname\s*\|\|\s*u\.displayName/);
-  assert.match(adminJs, /function renderUserAvatar/);
-  assert.match(adminHtml, /<th>Avatar<\/th><th>Nickname<\/th>/);
+  assert.match(adminJs, /function avatarMarkup/);
+  assert.match(adminHtml, /<th>Jogador<\\/th>/);
 });
 
 test('mesa atualiza avatar de todos os jogadores e restringe origem da imagem', () => {
