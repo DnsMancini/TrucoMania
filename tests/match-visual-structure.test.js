@@ -46,7 +46,7 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) #mao\s*\{/);
 });
 
-test('mãos laterais mantêm posição original e cartas deitadas em fileira reta', () => {
+test('mãos laterais giram a arte Copag inteira sem cortar a imagem', () => {
   const css = read('client/card-stage.css');
   const scene = read('client/match-scene.css');
   assert.match(scene, /#hand1\{left:14%;top:42%;transform:translateY\(-50%\)\}/);
@@ -54,11 +54,10 @@ test('mãos laterais mantêm posição original e cartas deitadas em fileira ret
   assert.match(css, /#hand1\{left:14%!important;right:auto!important;top:42%!important\}/);
   assert.match(css, /#hand3\{right:14%!important;left:auto!important;top:42%!important\}/);
   assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\s*\{[^}]*display:flex!important[^}]*flex-direction:row!important/s);
-  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*width:clamp\(86px,8\.1vw,128px\)!important;[^}]*height:clamp\(58px,5\.6vw,88px\)!important;[^}]*transform:none!important[^}]*rotate:none!important/s);
-  assert.match(css, /#hand1 \.carta:first-child,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta:first-child\{margin-left:0!important\}/);
-  assert.match(css, /@media\(max-width:700px\)\{[^}]*#hand1\{left:7%!important/);
-  assert.match(css, /@media\(max-width:700px\)\{[^}]*#hand3\{right:7%!important/);
-});
+  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*width:clamp\(58px,5\.6vw,88px\)!important;[^}]*height:clamp\(86px,8\.1vw,128px\)!important;[^}]*transform:rotate\(90deg\)!important[^}]*background-size:100% 100%!important/s);
+  assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\{gap:8px!important\}/);
+  assert.match(css, /@media\(max-width:700px\)\{[^}]*#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{\s*width:34px!important;height:52px!important/s);
+});;
 
 test('status de turno não acumula texto repetido após atualizações sucessivas', () => {
   const source = read('client/game.js');
