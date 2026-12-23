@@ -99,7 +99,7 @@
       // O servidor não aceita um segundo authenticate no mesmo socket.
       // Reconectar cria uma sessão Socket.IO nova, que será autenticada
       // pelo listener "connect" com o token atualizado.
-      if (socket.connected && socket.__trucoManiaAuthenticated && socket.__trucoAuthUid === user.uid) {
+      if (socket.connected && socket.__trucoManiaAuthenticated) {
         socket.__trucoManiaAuthenticated = false;
         socket.disconnect();
         socket.connect();
