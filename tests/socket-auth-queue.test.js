@@ -49,7 +49,7 @@ function createBridge(authResponse = { ok: true }) {
   return { socket, handlers, emitted, authTokens, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user) };
 }
 
-test('login após conexão inicial sem usuário autentica socket e atualiza salas', async () => {
+test('login após conexão sem usuário reconecta, autentica socket e atualiza salas', async () => {
   const bridge = createBridge();
   bridge.auth.currentUser = null;
   const socket = bridge.wrappedIo();
@@ -58,6 +58,9 @@ test('login após conexão inicial sem usuário autentica socket e atualiza sala
 
   assert.equal(socket.__trucoManiaAuthenticated, false);
   assert.equal(bridge.emitted.includes('authenticate'), false);
+
+  bridge.notifyTokenChanged(null);
+  assert.equal(socket.connected, false);
 
   bridge.auth.currentUser = { uid: 'logged-user', getIdToken: async () => 'logged-token' };
   bridge.notifyTokenChanged(bridge.auth.currentUser);
