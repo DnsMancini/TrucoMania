@@ -8,12 +8,16 @@ const source = fs.readFileSync(require.resolve('../client/socket-auth.js'), 'utf
 function createBridge(authResponse = { ok: true }) {
   const handlers = {};
   const emitted = [];
+  const authTokens = [];
   const socket = {
     connected: false,
     on(event, callback) { handlers[event] = callback; return this; },
     emit(event, ...args) {
       emitted.push(event);
-      if (event === 'authenticate' && typeof args[1] === 'function') args[1](authResponse);
+      if (event === 'authenticate') {
+        authTokens.push(args[0]);
+        if (typeof args[1] === 'function') args[1](authResponse);
+      }
       return this;
     },
     disconnect() { this.connected = false; handlers.disconnect?.(); },
@@ -42,7 +46,7 @@ function createBridge(authResponse = { ok: true }) {
     setTimeout: () => 1,
     clearTimeout() {}
   });
-  return { socket, handlers, emitted, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user) };
+  return { socket, handlers, emitted, authTokens, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user) };
 }
 
 test('evento protegido emitido antes da conexão aguarda autenticação e é enviado depois', async () => {
@@ -110,5 +114,6 @@ test('token atrasado da conta anterior não autentica socket após troca durante
 
   assert.equal(socket.__trucoAuthUid, 'new-user');
   assert.equal(socket.__trucoManiaAuthenticated, true);
-  assert.equal(bridge.emitted.includes('old-token'), false);
+  assert.equal(bridge.authTokens.includes('old-token'), false);
+  assert.equal(bridge.authTokens.includes('new-token'), true);
 });
