@@ -46,6 +46,7 @@
  border:2px solid #f8f5ed!important;border-radius:inherit!important;
  box-shadow:0 7px 15px rgba(0,0,0,.46)!important
 }
+#gameWrapper:not(.game-hidden) .cartaMesa > .carta.virada{width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;margin:0!important;box-sizing:border-box!important}
 #gameWrapper:not(.game-hidden) .cartaMesa{
  position:absolute!important;width:clamp(68px,6.4vw,100px)!important;height:clamp(100px,9.4vw,146px)!important;
  border:1px solid rgba(75,58,36,.24)!important;border-radius:8px!important;overflow:hidden!important;
