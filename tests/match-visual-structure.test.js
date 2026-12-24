@@ -63,6 +63,18 @@ test('mãos laterais giram a arte Copag inteira sem cortar a imagem', () => {
   assert.match(css, /@media\(max-width:700px\)\{[^}]*#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{\s*width:34px!important;height:52px!important;[^}]*margin-top:-38px!important/s);
 });;
 
+test('layout reposiciona os elementos em faixas distintas nas duas orientações', () => {
+  const css = read('client/match-responsive-mobile.css');
+  for (const selector of ['#p0', '#p1', '#p2', '#p3', '#hand1', '#hand2', '#hand3', '#mesaCartas', '#vira', '#mao', '.game-button-truco', '.game-button-correr']) {
+    assert.ok(css.includes(selector), 'posição responsiva ausente: ' + selector);
+  }
+  assert.match(css, /@media \(orientation:landscape\)/);
+  assert.match(css, /@media \(orientation:portrait\) and \(max-width:700px\)/);
+  assert.match(css, /#mao\\?\{/);
+  assert.match(css, /#gameWrapper:not\(\.game-hidden\) \.game-button-truco/);
+  assert.match(css, /bottom:calc\(var\(--match-safe-bottom\) \+ 82px\)/);
+});
+
 test('status de turno não acumula texto repetido após atualizações sucessivas', () => {
   const source = read('client/game.js');
   assert.match(source, /function atualizarInfoLive\(\)[^{]*\{[^}]*textContent\.replace\([\s\S]*Sua vez![\s\S]*Aguardando oponente/s);
