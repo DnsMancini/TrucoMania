@@ -81,6 +81,21 @@
  box-shadow:0 3px 7px rgba(0,0,0,.38)!important;
 }
 #gameWrapper:not(.game-hidden) .carta.virada:first-child{margin-left:0!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta.virada,
+#gameWrapper:not(.game-hidden) #hand2 .carta.virada,
+#gameWrapper:not(.game-hidden) #hand3 .carta.virada{
+ width:clamp(21px,5.5vw,27px)!important;height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;
+ margin:0 0 0 -8px!important;transform:none!important;rotate:none!important;
+}
+#gameWrapper:not(.game-hidden) #hand1 .carta.virada:nth-child(1),
+#gameWrapper:not(.game-hidden) #hand2 .carta.virada:nth-child(1),
+#gameWrapper:not(.game-hidden) #hand3 .carta.virada:nth-child(1){transform:rotate(-3deg) translateY(1px)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta.virada:nth-child(2),
+#gameWrapper:not(.game-hidden) #hand2 .carta.virada:nth-child(2),
+#gameWrapper:not(.game-hidden) #hand3 .carta.virada:nth-child(2){transform:translateY(-2px)!important}
+#gameWrapper:not(.game-hidden) #hand1 .carta.virada:nth-child(3),
+#gameWrapper:not(.game-hidden) #hand2 .carta.virada:nth-child(3),
+#gameWrapper:not(.game-hidden) #hand3 .carta.virada:nth-child(3){transform:rotate(3deg) translateY(2px)!important}
 #gameWrapper:not(.game-hidden) #hand1,#gameWrapper:not(.game-hidden) #hand2,#gameWrapper:not(.game-hidden) #hand3{
  position:absolute!important;display:flex!important;flex-direction:row!important;align-items:center!important;
  justify-content:center!important;gap:0!important;z-index:18!important;pointer-events:none!important;
