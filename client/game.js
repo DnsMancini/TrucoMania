@@ -83,7 +83,8 @@ function createCardHTML(card){
  const suitArt=suitArtwork(card.suit);
  const court=courtCardIllustration(rank);
  const center=court?'<div class="carta-court-art">'+court+'</div>':'<div class="carta-center-suit">'+suitArt+'</div>';
- return '<div class="carta-face '+corClasse+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span></div>'+center+'</div>';
+ const referenciaRei=(rank.toUpperCase()==='K'&&card.suit==='copas')?' carta-referencia-rei-copas':'';
+ return '<div class="carta-face '+corClasse+referenciaRei+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span></div>'+center+'</div>';
 }
 createBtn.onclick=()=>{const name=getPlayerName();const options={visibility:roomVisibilityEl?.value||'public',fillWithBots:roomFillBotsEl?roomFillBotsEl.checked:true};socket.emit('createRoom',{playerName:name,options},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});};
 function joinRoomFromList(code){const name=getPlayerName();socket.emit('joinRoom',{roomCode:code,playerName:name},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});}
