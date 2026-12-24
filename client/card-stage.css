@@ -105,7 +105,7 @@
 #gameWrapper:not(.game-hidden) #hand1,
 #gameWrapper:not(.game-hidden) #hand3{
  display:flex!important;
- flex-direction:row!important;
+ flex-direction:column!important;
  align-items:center!important;
  justify-content:center!important;
  gap:8px!important;
@@ -119,6 +119,7 @@
  width:clamp(58px,5.6vw,88px)!important;
  height:clamp(86px,8.1vw,128px)!important;
  margin:0!important;
+ margin-top:-22px!important;
  transform:rotate(90deg)!important;
  rotate:none!important;
  background-position:center!important;
@@ -128,9 +129,10 @@
  #gameWrapper:not(.game-hidden) #hand1{left:7%!important;right:auto!important;top:43%!important}
  #gameWrapper:not(.game-hidden) #hand3{right:7%!important;left:auto!important;top:43%!important}
  #gameWrapper:not(.game-hidden) #hand1,
- #gameWrapper:not(.game-hidden) #hand3{gap:6px!important}
+ #gameWrapper:not(.game-hidden) #hand3{gap:0!important}
  #gameWrapper:not(.game-hidden) #hand1 .carta,
  #gameWrapper:not(.game-hidden) #hand3 .carta{
   width:34px!important;height:52px!important;
+  margin-top:-16px!important;
  }
 }
