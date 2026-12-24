@@ -130,13 +130,14 @@ btnTruco.onclick=()=>{if(!gameActive)return;if(isMaoDe11Decision){socket.emit('r
 btnCorrer.onclick=()=>{if(!gameActive)return;if(isMaoDe11Decision)socket.emit('respondMaoDe11','flee');else if(isRespondingToBet)responderApostaDentroDoJogo('flee');else{if(!isMyTurn||isMaoDeFerro)return;socket.emit('fleeHand');}clearTurnTimer();};
 function atualizarInfoLive(){if(!gameActive||!infoRodadaEl)return;const base=infoRodadaEl.textContent.replace(/\s*(?:🎯 Sua vez!|⏳ Aguardando oponente|⚠️ Decida a Mão de 11)\s*$/u,'').trim();infoRodadaEl.innerHTML=base+(isMaoDe11Decision?' <span class="turn-status turn-status--decision">⚠️ Decida a Mão de 11</span>':isMyTurn?' <span class="turn-status turn-status--mine">🎯 Sua vez!</span>':' <span class="turn-status turn-status--waiting">⏳ Aguardando oponente</span>');}
 function renderizarMao(hand,faceUp=true){
- maoDiv.innerHTML='';
- (Array.isArray(hand)?hand:[]).forEach((c,index)=>{
+ maoDiv.replaceChildren();
+ const cartas=Array.isArray(hand)?hand:[];
+ cartas.slice(0,3).forEach((c,index)=>{
   const valida=cartaValida(c),mostrarFace=Boolean(faceUp&&valida);
   const carta=document.createElement('div');
   carta.className='carta playerCard'+(mostrarFace?'':' virada');
   if(mostrarFace)carta.innerHTML=createCardHTML(c);
-  else if(faceUp&&!valida){console.error('[TrucoMania] Carta inválida na mão; exibindo verso:',c);}
+  else if(faceUp&&!valida)console.error('[TrucoMania] Carta inválida na mão; exibindo verso:',c);
   carta.style.pointerEvents='auto';
   carta.dataset.cardKey=mostrarFace?`${c.suit}:${c.rank}`:`blind:${index}`;
   carta.setAttribute('aria-label',mostrarFace?`Carta ${c.rank} de ${c.suit}`:'Carta virada');
