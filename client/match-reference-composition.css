@@ -14,9 +14,9 @@
 #matchReferenceStage .ref-you{left:44.9%;bottom:.5%;width:10.287%;aspect-ratio:158/161}
 #matchReferenceStage .ref-backs{position:absolute;display:flex;align-items:center;justify-content:center}
 #matchReferenceStage .ref-backs img{position:absolute;height:auto;aspect-ratio:66/96;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.42))}
-#matchReferenceStage .ref-backs-left{left:2.2%;top:39%;width:8%;height:17%}
+#matchReferenceStage .ref-backs-top{left:48.3%;top:13.3%;width:8%;height:10%}\n#matchReferenceStage .ref-backs-top img{width:36%;transform:translate(32%,5%) rotate(8deg)}\n#matchReferenceStage .ref-backs-left{left:2.2%;top:39%;width:8%;height:17%}
 #matchReferenceStage .ref-backs-right{right:2.2%;top:39%;width:8%;height:17%}
-#matchReferenceStage .ref-backs img{width:42%}
+#matchReferenceStage .ref-backs-left img,#matchReferenceStage .ref-backs-right img{width:42%}
 #matchReferenceStage .ref-backs img:nth-child(1){transform:translate(-42%,4%) rotate(-9deg)}
 #matchReferenceStage .ref-backs img:nth-child(2){transform:translate(0,-2%)}
 #matchReferenceStage .ref-backs img:nth-child(3){transform:translate(42%,4%) rotate(9deg)}
