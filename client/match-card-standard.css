@@ -537,3 +537,12 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #p1 .name{transform:translateY(-8px)!important}
 #gameWrapper:not(.game-hidden) #p2 .name{transform:translateY(-10px)!important}
 #gameWrapper:not(.game-hidden) #p3 .name{transform:translateY(-8px)!important}
+
+/* Mobile root fixes: timer em HUD superior, nunca sobre cartas da mesa. */
+@media (orientation:portrait) and (max-width:700px){
+ #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{position:absolute!important;left:50%!important;right:auto!important;top:calc(var(--tm-safe-t) + 96px)!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:48!important;width:auto!important;height:auto!important;min-width:30px!important;padding:3px 9px!important;border-radius:16px!important;background:rgba(4,12,8,.9)!important;border:1px solid rgba(240,205,125,.7)!important}
+ #gameWrapper:not(.game-hidden) #p1 .name,#gameWrapper:not(.game-hidden) #p2 .name,#gameWrapper:not(.game-hidden) #p3 .name{position:relative!important;z-index:20!important;transform:translateY(-14px)!important}
+ #gameWrapper:not(.game-hidden)>.mesa{width:min(96vw,176dvh)!important;top:50%!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 66px)!important}
+ #gameWrapper:not(.game-hidden) #hand2{top:24%!important}#gameWrapper:not(.game-hidden) #hand1{top:47%!important}#gameWrapper:not(.game-hidden) #hand3{top:47%!important}
+}
