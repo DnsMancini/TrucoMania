@@ -7,8 +7,14 @@
     const panel = document.createElement('div');
     panel.id = 'painelEventosPartida';
     panel.setAttribute('aria-live', 'polite');
-    panel.innerHTML = '<div class="eventos-partida-lista"></div><span id="gameEventsInitialized" hidden></span>';
+    panel.innerHTML = '<button type="button" class="eventos-toggle" aria-expanded="false">LOG DE AÇÕES ▾</button><div class="eventos-partida-lista"></div><span id="gameEventsInitialized" hidden></span>';
     document.body.appendChild(panel);
+    const toggle = panel.querySelector('.eventos-toggle');
+    toggle.addEventListener('click', () => {
+      const open = panel.classList.toggle('eventos-abertos');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? 'LOG DE AÇÕES ▴' : 'LOG DE AÇÕES ▾';
+    });
     const list = panel.querySelector('.eventos-partida-lista');
     const addEvent = (text, type = '') => {
       if (!text) return;
