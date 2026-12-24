@@ -33,7 +33,7 @@
  box-sizing:border-box!important;position:absolute!important;overflow:hidden!important;
  width:clamp(34px,8.5vw,44px)!important;height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;
  min-width:0!important;min-height:0!important;padding:0!important;
- border:1.5px solid var(--tm-card-edge)!important;border-radius:6px!important;
+ border:1.5px solid var(--tm-card-edge)!important;border-radius:8px!important;
  background:var(--tm-card-paper)!important;box-shadow:var(--tm-card-shadow)!important;
  transform:none!important;filter:none!important;
 }
@@ -42,7 +42,7 @@
  position:relative!important;flex:0 1 auto!important;width:clamp(60px,17vw,72px)!important;
  height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;margin-left:clamp(-17px,-4.4vw,-13px)!important;
  border:1.5px solid var(--tm-card-edge)!important;border-radius:8px!important;
- background:var(--tm-card-paper)!important;box-shadow:0 7px 14px rgba(0,0,0,.42)!important;
+ background:var(--tm-card-paper)!important;box-shadow:var(--tm-card-shadow)!important;
 }
 #gameWrapper:not(.game-hidden) #mao .playerCard:first-child{margin-left:0!important;transform:rotate(-4deg) translateY(4px)!important}
 #gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(2){transform:translateY(-3px)!important}
@@ -59,11 +59,11 @@
 #gameWrapper:not(.game-hidden) .carta-court-art svg{display:block!important;width:100%!important;height:100%!important}
 #gameWrapper:not(.game-hidden) .naipe-vermelho{color:var(--tm-card-red)!important}
 #gameWrapper:not(.game-hidden) .naipe-preto{color:var(--tm-card-black)!important}
-#gameWrapper:not(.game-hidden) .cartaMesa{position:absolute!important;width:clamp(32px,8.2vw,42px)!important;height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;border:1.5px solid var(--tm-card-edge)!important;border-radius:5px!important;background:var(--tm-card-paper)!important;box-shadow:var(--tm-card-shadow)!important}
+#gameWrapper:not(.game-hidden) .cartaMesa{position:absolute!important;width:clamp(32px,8.2vw,42px)!important;height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;border:1.5px solid var(--tm-card-edge)!important;border-radius:8px!important;background:var(--tm-card-paper)!important;box-shadow:var(--tm-card-shadow)!important}
 #gameWrapper:not(.game-hidden) .cartaMesa .carta-rank{font-size:12px!important}
 #gameWrapper:not(.game-hidden) .cartaMesa .carta-corner-suit{width:9px!important;height:9px!important}
 #gameWrapper:not(.game-hidden) .cartaMesa .carta-center-suit{font-size:27px!important}
-#gameWrapper:not(.game-hidden) #vira{left:78%!important;top:50%!important;width:clamp(36px,9vw,46px)!important;height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;border:3px solid #e4b52d!important;border-radius:7px!important;background:var(--tm-card-paper)!important;box-shadow:0 0 0 1px rgba(255,235,153,.65),var(--tm-card-shadow)!important}
+#gameWrapper:not(.game-hidden) #vira{left:78%!important;top:50%!important;width:clamp(36px,9vw,46px)!important;height:auto!important;aspect-ratio:var(--tm-card-ratio)!important;border:3px solid #e4b52d!important;border-radius:8px!important;background:var(--tm-card-paper)!important;box-shadow:0 0 0 1px rgba(255,235,153,.65),var(--tm-card-shadow)!important}
 #gameWrapper:not(.game-hidden) #vira .carta-corner{top:4px!important;left:4px!important}
 #gameWrapper:not(.game-hidden) #vira .carta-rank{font-size:13px!important}
 #gameWrapper:not(.game-hidden) #vira .carta-corner-suit{width:10px!important;height:10px!important}
