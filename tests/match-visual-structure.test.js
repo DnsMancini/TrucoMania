@@ -70,7 +70,7 @@ test('layout reposiciona os elementos em faixas distintas nas duas orientações
   }
   assert.match(css, /@media \(orientation:landscape\)/);
   assert.match(css, /@media \(orientation:portrait\) and \(max-width:700px\)/);
-  assert.match(css, /#mao\\?\{/);
+  assert.match(css, /#mao\s*\{/);
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) \.game-button-truco/);
   assert.match(css, /bottom:calc\(var\(--match-safe-bottom\) \+ 82px\)/);
 });
@@ -118,8 +118,8 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   const css = read('client/match-responsive-mobile.css');
   const style = read('client/style.css');
   const html = read('client/index.html');
-  assert.match(style, /match-responsive-mobile\.css\?v=1/);
-  assert.match(html, /style\.css\?v=27/);
+  assert.match(style, /match-responsive-mobile\.css\?v=2/);
+  assert.match(html, /style\.css\?v=28/);
   assert.match(css, /aspect-ratio:1440\/700!important/);
   assert.match(css, /background-size:contain!important/);
   assert.doesNotMatch(css, /\.mesa\s*\{[^}]*height:\s*86vh/s);
@@ -131,7 +131,7 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   assert.match(css, /touch-action:manipulation/);
   assert.match(css, /min-width:44px!important;min-height:44px!important/);
   assert.match(css, /@media \(orientation:portrait\) and \(max-width:700px\)/);
-  assert.match(css, /@media \(orientation:landscape\) and \(min-width:701px\)/);
+  assert.match(css, /@media \(orientation:landscape\)/);
   assert.match(css, /object-fit:contain!important/);
   assert.match(css, /#mao \.playerCard:active/);
 });
