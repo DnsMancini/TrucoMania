@@ -90,7 +90,8 @@ function createCardHTML(card){
  const originalAsset=window.TRUCOMANIA_ASSETS?.CARD_ASSETS?.[key];
  if(originalAsset){
   const alt=rank+' '+suitSymbol(suit);
-  return '<div class="carta-face carta-face-asset" aria-label="'+alt+'"><img class="card-asset-image" src="'+originalAsset+'" alt="'+alt+'" draggable="false" decoding="async"></div>';
+  const assetClass='carta-asset-'+key.toLowerCase().replace(':','-');
+  return '<div class="carta-face carta-face-asset '+assetClass+'" aria-label="'+alt+'"><img class="card-asset-image" src="'+originalAsset+'" alt="'+alt+'" draggable="false" decoding="async"></div>';
  }
  return CartaProcedural(card);
 }

@@ -1,0 +1,41 @@
+/* Composição fiel ao recorte de referência 1536x1024 (3:2). Cada asset mantém a razão IHDR do PNG. */
+#matchReferenceStage{position:absolute;z-index:14;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,150vh);aspect-ratio:3/2;pointer-events:none;overflow:visible;isolation:isolate}
+#matchReferenceStage .ref-asset{position:absolute;display:block;height:auto;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.38))}
+#matchReferenceStage .ref-logo{left:1.2%;top:1.3%;width:20.052%;aspect-ratio:308/110}
+#matchReferenceStage .ref-round{left:0;top:11.5%;width:17.383%;aspect-ratio:267/114}
+#matchReferenceStage .ref-room{left:41.2%;top:1.2%;width:14.909%;aspect-ratio:229/62}
+#matchReferenceStage .ref-partner{left:40.4%;top:7.1%;width:19.206%;aspect-ratio:295/114}
+#matchReferenceStage .ref-left{left:.5%;top:34%;width:11.914%;aspect-ratio:183/138}
+#matchReferenceStage .ref-right{right:.5%;top:34%;width:12.109%;aspect-ratio:186/138}
+#matchReferenceStage .ref-score{right:.6%;top:.8%;width:20.768%;aspect-ratio:319/136}
+#matchReferenceStage .ref-log{right:.6%;top:14.1%;width:20.768%;aspect-ratio:319/139}
+#matchReferenceStage .ref-timer{left:15.7%;top:34.5%;width:8.334%;aspect-ratio:128/126}
+#matchReferenceStage .ref-vira-label{left:67.8%;top:21.8%;width:5.925%;aspect-ratio:91/38}
+#matchReferenceStage .ref-you{left:44.9%;bottom:.5%;width:10.287%;aspect-ratio:158/161}
+#matchReferenceStage .ref-backs{position:absolute;display:flex;align-items:center;justify-content:center}
+#matchReferenceStage .ref-backs img{position:absolute;height:auto;aspect-ratio:66/96;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.42))}
+#matchReferenceStage .ref-backs-left{left:2.2%;top:39%;width:8%;height:17%}
+#matchReferenceStage .ref-backs-right{right:2.2%;top:39%;width:8%;height:17%}
+#matchReferenceStage .ref-backs img{width:42%}
+#matchReferenceStage .ref-backs img:nth-child(1){transform:translate(-42%,4%) rotate(-9deg)}
+#matchReferenceStage .ref-backs img:nth-child(2){transform:translate(0,-2%)}
+#matchReferenceStage .ref-backs img:nth-child(3){transform:translate(42%,4%) rotate(9deg)}
+/* Oculta duplicatas CSS antigas sem remover os nós usados pelo motor. */
+#gameWrapper:not(.game-hidden) .match-brand,#gameWrapper:not(.game-hidden) #painelHistorico,#gameWrapper:not(.game-hidden) #placar,#gameWrapper:not(.game-hidden) #painelEventosPartida,#gameWrapper:not(.game-hidden) .player,#gameWrapper:not(.game-hidden) .botHand,#gameWrapper:not(.game-hidden) #cronometro{visibility:hidden!important}
+#gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{width:16.47%!important;height:auto!important;aspect-ratio:253/93!important;bottom:8.2%!important;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;font-size:0!important;z-index:38!important}
+#gameWrapper:not(.game-hidden) .game-button-truco{left:1.5%!important;background-image:url("/assets/mesa-truco/botao_truco.png")!important}
+#gameWrapper:not(.game-hidden) .game-button-correr{left:auto!important;right:1.5%!important;background-image:url("/assets/mesa-truco/botao_correr.png")!important}
+#gameWrapper:not(.game-hidden) #game{z-index:20!important}
+#gameWrapper:not(.game-hidden) #mesaCartas{z-index:22!important;top:47%!important;width:42%!important;height:38%!important}
+#gameWrapper:not(.game-hidden) #vira{z-index:23!important;left:72%!important;top:45%!important}
+#gameWrapper:not(.game-hidden) #mao{z-index:30!important;bottom:1.5%!important}
+#gameWrapper:not(.game-hidden) #mao .playerCard:has(.carta-asset-a-espadas){width:clamp(112px,9.8vw,150px)!important;height:auto!important;aspect-ratio:168/221}
+#gameWrapper:not(.game-hidden) #mao .playerCard:has(.carta-asset-k-copas){width:clamp(112px,9.8vw,150px)!important;height:auto!important;aspect-ratio:154/209}
+#gameWrapper:not(.game-hidden) #mao .playerCard:has(.carta-asset-10-espadas){width:clamp(112px,9.8vw,150px)!important;height:auto!important;aspect-ratio:153/220}
+#gameWrapper:not(.game-hidden) .cartaMesa:has(.carta-asset-7-paus){width:clamp(68px,6.4vw,100px)!important;height:auto!important;aspect-ratio:97/96}
+#gameWrapper:not(.game-hidden) .cartaMesa:has(.carta-asset-q-ouros){width:clamp(68px,6.4vw,100px)!important;height:auto!important;aspect-ratio:132/122}
+#gameWrapper:not(.game-hidden) .cartaMesa:has(.carta-asset-j-espadas){width:clamp(68px,6.4vw,100px)!important;height:auto!important;aspect-ratio:135/123}
+#gameWrapper:not(.game-hidden) .cartaMesa:has(.carta-asset-10-copas){width:clamp(68px,6.4vw,100px)!important;height:auto!important;aspect-ratio:107/111}
+#gameWrapper:not(.game-hidden) #vira:has(.carta-asset-2-paus){width:clamp(78px,7vw,108px)!important;height:auto!important;aspect-ratio:124/118}
+#gameWrapper:not(.game-hidden) .card-asset-image{object-fit:contain!important}
+@media(max-width:700px){#matchReferenceStage{width:min(100vw,150vh)}#matchReferenceStage .ref-logo{width:19%}#matchReferenceStage .ref-round{width:18%}#matchReferenceStage .ref-score,#matchReferenceStage .ref-log{width:21%}#matchReferenceStage .ref-backs img{width:42%}#gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{bottom:8%!important;width:20%!important}}
