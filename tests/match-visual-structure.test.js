@@ -17,7 +17,7 @@ test('mesa de partida mantém os elementos visuais exigidos pela interface', () 
 
 test('folhas visuais atuais são carregadas na ordem correta', () => {
   const css = read('client/style.css');
-  const imports = ['style-mobile-current.css', 'game-events.css', 'match-scene.css', 'table-stage-only.css', 'card-stage.css'];
+  const imports = ['style-mobile-current.css', 'game-events.css', 'match-scene.css', 'table-stage-only.css', 'card-stage.css', 'match-reference-composition.css', 'match-responsive-mobile.css', 'match-card-standard.css'];
   for (const file of imports) assert.ok(css.includes(file), 'import ausente: ' + file);
   for (let i = 1; i < imports.length; i++) {
     assert.ok(css.indexOf(imports[i]) > css.indexOf(imports[i - 1]), imports[i] + ' deve vir depois de ' + imports[i - 1]);
@@ -46,22 +46,14 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) #mao\s*\{/);
 });
 
-test('mãos laterais giram a arte Copag inteira sem cortar a imagem', () => {
-  const css = read('client/card-stage.css');
-  const style = read('client/style.css');
-  const scene = read('client/match-scene.css');
-  assert.match(scene, /#hand1\{left:14%;top:42%;transform:translateY\(-50%\)\}/);
-  assert.match(scene, /#hand3\{right:14%;top:42%;transform:translateY\(-50%\)\}/);
-  assert.match(css, /#hand1\{left:14%!important;right:auto!important;top:42%!important\}/);
-  assert.match(css, /#hand3\{right:14%!important;left:auto!important;top:42%!important\}/);
-  assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\s*\{[^}]*display:flex!important[^}]*flex-direction:column!important/s);
-  assert.match(css, /#gameWrapper:not\(\.game-hidden\) #hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*width:clamp\(58px,5\.6vw,88px\)!important;[^}]*height:clamp\(86px,8\.1vw,128px\)!important;[^}]*transform:rotate\(90deg\)!important[^}]*background-size:100% 100%!important;[^}]*margin-top:-54px!important/s);
-  assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\{gap:8px!important\}/);
-  assert.match(css, /#hand1 \.carta:nth-child\(1\)\{transform:rotate\(78deg\)!important/);
-  assert.match(css, /#hand3 \.carta:nth-child\(3\)\{transform:rotate\(78deg\)!important/);
-  assert.match(style, /card-stage\.css\?v=11/);
-  assert.match(css, /@media\(max-width:700px\)\{[^}]*#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{\s*width:34px!important;height:52px!important;[^}]*margin-top:-38px!important/s);
-});;
+test('costas dos bots usam um único verso padronizado sem rotação embutida', () => {
+  const css = read('client/match-card-standard.css');
+  assert.match(css, /\.carta\.virada\{[\s\S]*carta_costas_individual\.png[\s\S]*background-size:100% 100%!important/);
+  assert.match(css, /aspect-ratio:var\(--tm-card-ratio\)!important/);
+  assert.match(css, /#hand1[\s\S]*#hand2[\s\S]*#hand3/);
+  assert.doesNotMatch(css, /rotate\(90deg\)/);
+  assert.match(css, /nth-child\(3\)[\s\S]*rotate\(3deg\)/);
+});
 
 test('layout reposiciona os elementos em faixas distintas nas duas orientações', () => {
   const css = read('client/match-responsive-mobile.css');
@@ -90,22 +82,17 @@ test('estrutura funcional da partida mantém IDs consumidos pelo motor', () => {
 });
 
 
-test('cartas extraídas usam PNGs originais e preservam fallback procedural', () => {
- const game=read('client/game.js'),assets=read('client/card-assets.js'),css=read('client/card-stage.css'),html=read('client/index.html');
- assert.match(html,/card-assets\.js\?v=1/);
- assert.match(assets,/'K:copas':ASSETS\.handKingHearts/);
- assert.match(assets,/'Q:ouros':ASSETS\.playedQueenDiamonds/);
- assert.match(assets,/'J:espadas':ASSETS\.playedJackSpades/);
- assert.match(assets,/'A:espadas':ASSETS\.handAceSpades/);
- assert.match(assets,/DECK_RANKS/);
- assert.match(game,/window\.TRUCOMANIA_ASSETS\?\.CARD_ASSETS/);
- assert.match(game,/card-asset-image/);
+test('todas as faces usam componente procedural e descartam recortes inconsistentes', () => {
+ const game=read('client/game.js'),css=read('client/match-card-standard.css');
  assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
- assert.match(game,/return CartaProcedural\(card\)/);
- assert.match(css,/card-asset-image/);
- assert.match(css,/object-fit:contain/);
+ assert.match(game,/function createCardHTML\(card\)\{[\s\S]*return CartaProcedural\(card\);/);
+ assert.doesNotMatch(game,/window\.TRUCOMANIA_ASSETS\?\.CARD_ASSETS/);
+ assert.match(css,/--tm-card-ratio:66\/96/);
+ assert.match(css,/aspect-ratio:var\(--tm-card-ratio\)!important/);
+ assert.match(css,/--tm-card-paper:#fbf8ef/);
+ assert.match(css,/--tm-card-red:#bd202b/);
+ assert.match(css,/--tm-card-black:#151515/);
  assert.match(css,/carta_costas_individual\.png/);
- assert.doesNotMatch(css,/background-size:auto 487\.6%/);
 });
 
 test('camada de palco não oculta mais os elementos da partida', () => {
@@ -118,8 +105,8 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   const css = read('client/match-responsive-mobile.css');
   const style = read('client/style.css');
   const html = read('client/index.html');
-  assert.match(style, /match-responsive-mobile\.css\?v=2/);
-  assert.match(html, /style\.css\?v=28/);
+  assert.match(style, /match-responsive-mobile\\.css\\?v=3/);
+  assert.match(html, /style\\.css\\?v=29/);
   assert.match(css, /aspect-ratio:1440\/700!important/);
   assert.match(css, /background-size:contain!important/);
   assert.doesNotMatch(css, /\.mesa\s*\{[^}]*height:\s*86vh/s);
@@ -134,4 +121,16 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   assert.match(css, /@media \(orientation:landscape\)/);
   assert.match(css, /object-fit:contain!important/);
   assert.match(css, /#mao \.playerCard:active/);
+});
+
+test('baralho e layout final são importados depois das camadas antigas', () => {
+ const style=read('client/style.css'),html=read('client/index.html'),css=read('client/match-card-standard.css');
+ assert.ok(style.indexOf('match-card-standard.css')>style.indexOf('match-responsive-mobile.css'));
+ assert.match(html,/style\.css\?v=29/);
+ assert.match(css,/body:has\(#gameWrapper:not\(\.game-hidden\)\) #compartilharSala/);
+ assert.match(css,/#placar[\s\S]*trucoStatusPlacar/);
+ assert.match(css,/min-width:44px!important;min-height:44px!important/);
+ assert.match(css,/bottom:calc\(var\(--tm-safe-b\) \+ 7px\)/);
+ assert.match(css,/@media\(orientation:landscape\)/);
+ assert.match(css,/@media\(orientation:portrait\) and \(max-width:700px\)/);
 });
