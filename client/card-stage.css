@@ -119,12 +119,21 @@
  width:clamp(58px,5.6vw,88px)!important;
  height:clamp(86px,8.1vw,128px)!important;
  margin:0!important;
- margin-top:-22px!important;
+ margin-top:-54px!important;
  transform:rotate(90deg)!important;
+ transform-origin:center center;
  rotate:none!important;
  background-position:center!important;
  background-size:100% 100%!important;
+
 }
+/* Leque sobreposto: inclinação gradual entre cartas, espelhada nas duas mãos. */
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){transform:rotate(78deg)!important;}
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){transform:rotate(90deg)!important;}
+#gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){transform:rotate(102deg)!important;}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){transform:rotate(102deg)!important;}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){transform:rotate(90deg)!important;}
+#gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){transform:rotate(78deg)!important;}
 @media(max-width:700px){
  #gameWrapper:not(.game-hidden) #hand1{left:7%!important;right:auto!important;top:43%!important}
  #gameWrapper:not(.game-hidden) #hand3{right:7%!important;left:auto!important;top:43%!important}
@@ -133,6 +142,6 @@
  #gameWrapper:not(.game-hidden) #hand1 .carta,
  #gameWrapper:not(.game-hidden) #hand3 .carta{
   width:34px!important;height:52px!important;
-  margin-top:-16px!important;
+  margin-top:-38px!important;
  }
 }
