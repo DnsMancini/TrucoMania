@@ -7,4 +7,6 @@
 @import url("/card-stage.css?v=13");
 
 @import url("/match-reference-composition.css?v=2");
-@import url("/match-responsive-mobile.css?v=2");
+@import url("/match-responsive-mobile.css?v=3");
+
+@import url("/match-card-standard.css?v=1");
