@@ -77,14 +77,17 @@ function suitArtwork(suit){
  return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%;overflow:visible"><g fill="'+color+'" stroke="'+color+'" stroke-width="1.5" stroke-linejoin="round">'+(paths[suit]||paths.espadas)+'</g></svg>';
 }
 function createCardHTML(card){
- const suitSym=suitSymbol(card.suit);
- const corClasse=(card.suit==='copas'||card.suit==='ouros')?'naipe-vermelho':'naipe-preto';
- const rank=String(card.rank);
- const suitArt=suitArtwork(card.suit);
- const court=courtCardIllustration(rank);
+ const rank=String(card.rank),suit=String(card.suit);
+ const key=rank.toUpperCase()+':'+suit.toLowerCase();
+ const originalAsset=window.TRUCOMANIA_ASSETS?.CARD_ASSETS?.[key];
+ if(originalAsset){
+  const alt=rank+' '+suitSymbol(suit);
+  return '<div class="carta-face carta-face-asset" aria-label="'+alt+'"><img class="card-asset-image" src="'+originalAsset+'" alt="'+alt+'" draggable="false" decoding="async"></div>';
+ }
+ const corClasse=(suit==='copas'||suit==='ouros')?'naipe-vermelho':'naipe-preto';
+ const suitArt=suitArtwork(suit),court=courtCardIllustration(rank);
  const center=court?'<div class="carta-court-art">'+court+'</div>':'<div class="carta-center-suit">'+suitArt+'</div>';
- const referenciaRei=(rank.toUpperCase()==='K'&&card.suit==='copas')?' carta-referencia-rei-copas':'';
- return '<div class="carta-face '+corClasse+referenciaRei+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span></div>'+center+'</div>';
+ return '<div class="carta-face '+corClasse+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span></div>'+center+'</div>';
 }
 createBtn.onclick=()=>{const name=getPlayerName();const options={visibility:roomVisibilityEl?.value||'public',fillWithBots:roomFillBotsEl?roomFillBotsEl.checked:true};socket.emit('createRoom',{playerName:name,options},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});};
 function joinRoomFromList(code){const name=getPlayerName();socket.emit('joinRoom',{roomCode:code,playerName:name},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});}
