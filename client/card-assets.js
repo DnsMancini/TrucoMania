@@ -18,10 +18,10 @@
  });
  const CARD_ASSETS=Object.freeze({
   '7:paus':ASSETS.played7Clubs,'Q:ouros':ASSETS.playedQueenDiamonds,
-  'J:espadas':ASSETS.playedJackSpades,'10:copas':ASSETS.played10Hearts,
+  'J:espadas':ASSETS.playedJackSpades,
   '2:paus':ASSETS.vira2Clubs,'A:espadas':ASSETS.handAceSpades,
-  'K:copas':ASSETS.handKingHearts,'10:espadas':ASSETS.hand10Spades
+  'K:copas':ASSETS.handKingHearts,
  });
- const DECK_RANKS=Object.freeze(['4','5','6','7','Q','J','K','A','2','3','10']);
+ const DECK_RANKS=Object.freeze(['4','5','6','7','Q','J','K','A','2','3']);
  global.TRUCOMANIA_ASSETS=Object.freeze({ASSETS,CARD_ASSETS,DECK_RANKS});
 })(window);
