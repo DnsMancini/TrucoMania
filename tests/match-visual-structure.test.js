@@ -156,3 +156,17 @@ test('três mãos dos bots usam cartas legíveis em proporção de baralho', () 
  assert.match(css,/aspect-ratio:63\/88!important/);
  assert.match(css,/width:clamp\(34px,8\.5vw,47px\)!important/);
 });
+
+
+test('cartas da mesa e da mão têm dimensões explícitas e fallback de verso', () => {
+ const game=read('client/game.js'),table=read('client/game/table.js'),css=read('client/match-card-standard.css');
+ assert.match(game,/cartas\.slice\(0,3\)/);
+ assert.match(game,/Carta inválida na mão; exibindo verso/);
+ assert.match(table,/!validCard/);
+ assert.match(table,/Carta inválida recebida na mesa; exibindo verso/);
+ assert.match(css,/--tm-hand-card-w:clamp/);
+ assert.match(css,/--tm-table-card-w:clamp/);
+ assert.match(css,/height:var\(--tm-table-card-h\)!important/);
+ assert.match(css,/height:var\(--tm-hand-card-h\)!important/);
+ assert.match(css,/left:calc\(50% \+ 58px\)!important/);
+});
