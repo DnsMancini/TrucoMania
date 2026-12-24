@@ -101,3 +101,25 @@ test('camada de palco não oculta mais os elementos da partida', () => {
   assert.doesNotMatch(css, />:not\(\.mesa\):not\(#game\):not\(#mao\)\s*\{/);
   assert.match(css, /todos os elementos funcionais e visuais da partida/);
 });
+
+test('layout mobile preserva proporção da mesa, safe areas e controles acessíveis', () => {
+  const css = read('client/match-responsive-mobile.css');
+  const style = read('client/style.css');
+  const html = read('client/index.html');
+  assert.match(style, /match-responsive-mobile\.css\?v=1/);
+  assert.match(html, /style\.css\?v=27/);
+  assert.match(css, /aspect-ratio:1440\/700!important/);
+  assert.match(css, /background-size:contain!important/);
+  assert.doesNotMatch(css, /\.mesa\s*\{[^}]*height:\s*86vh/s);
+  for (const safe of ['safe-area-inset-top', 'safe-area-inset-right', 'safe-area-inset-bottom', 'safe-area-inset-left']) {
+    assert.ok(css.includes(safe), 'safe area ausente: ' + safe);
+  }
+  assert.match(css, /height:100vh!important;height:100svh!important;height:100dvh!important/);
+  assert.match(css, /overscroll-behavior:none/);
+  assert.match(css, /touch-action:manipulation/);
+  assert.match(css, /min-width:44px!important;min-height:44px!important/);
+  assert.match(css, /@media \(orientation:portrait\) and \(max-width:700px\)/);
+  assert.match(css, /@media \(orientation:landscape\) and \(min-width:701px\)/);
+  assert.match(css, /object-fit:contain!important/);
+  assert.match(css, /#mao \.playerCard:active/);
+});
