@@ -20,8 +20,7 @@
 #matchReferenceStage .ref-backs img:nth-child(1){transform:translate(-42%,4%) rotate(-9deg)}
 #matchReferenceStage .ref-backs img:nth-child(2){transform:translate(0,-2%)}
 #matchReferenceStage .ref-backs img:nth-child(3){transform:translate(42%,4%) rotate(9deg)}
-/* Oculta duplicatas CSS antigas sem remover os nós usados pelo motor. */
-#gameWrapper:not(.game-hidden) .match-brand,#gameWrapper:not(.game-hidden) #painelHistorico,#gameWrapper:not(.game-hidden) #placar,#gameWrapper:not(.game-hidden) #painelEventosPartida,#gameWrapper:not(.game-hidden) .player,#gameWrapper:not(.game-hidden) .botHand,#gameWrapper:not(.game-hidden) #cronometro{visibility:hidden!important}
+/* Elementos funcionais permanecem visíveis; ocultação temporária é controlada pelo estado do jogo. */
 #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{width:16.47%!important;height:auto!important;aspect-ratio:253/93!important;bottom:8.2%!important;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;font-size:0!important;z-index:38!important}
 #gameWrapper:not(.game-hidden) .game-button-truco{left:1.5%!important;background-image:url("/assets/mesa-truco/botao_truco.png")!important}
 #gameWrapper:not(.game-hidden) .game-button-correr{left:auto!important;right:1.5%!important;background-image:url("/assets/mesa-truco/botao_correr.png")!important}
