@@ -14,7 +14,9 @@
     cartaDiv.className = `cartaMesa ${posicoes[relPos >= 0 ? relPos : player]}`;
     cartaDiv.dataset.cardPlayer = String(player);
     cartaDiv.dataset.cardRound = String(round);
-    cartaDiv.innerHTML = hidden ? '<div class="carta virada"></div>' : createCardHTML(card);
+    const validCard = typeof cartaValida === 'function' && cartaValida(card);
+    if (!hidden && !validCard) console.error('[TrucoMania] Carta inválida recebida na mesa; exibindo verso:', card);
+    cartaDiv.innerHTML = (hidden || !validCard) ? '<div class="carta virada" role="img" aria-label="Carta virada"></div>' : createCardHTML(card);
 
     if (!animate) {
       cartaDiv.style.opacity = '1';
