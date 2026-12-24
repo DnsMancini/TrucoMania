@@ -106,7 +106,7 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   const style = read('client/style.css');
   const html = read('client/index.html');
   assert.match(style, /match-responsive-mobile\.css\?v=3/);
-  assert.match(html, /style\.css\?v=30/);
+  assert.match(html, /style\.css\?v=31/);
   assert.match(css, /aspect-ratio:1440\/700!important/);
   assert.match(css, /background-size:contain!important/);
   assert.doesNotMatch(css, /\.mesa\s*\{[^}]*height:\s*86vh/s);
@@ -126,7 +126,7 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
 test('baralho e layout final são importados depois das camadas antigas', () => {
  const style=read('client/style.css'),html=read('client/index.html'),css=read('client/match-card-standard.css');
  assert.ok(style.indexOf('match-card-standard.css')>style.indexOf('match-responsive-mobile.css'));
- assert.match(html,/style\.css\?v=30/);
+ assert.match(html,/style\.css\?v=31/);
  assert.match(css,/body:has\(#gameWrapper:not\(\.game-hidden\)\) #compartilharSala/);
  assert.match(css,/min-width:44px!important;min-height:44px!important/);
  assert.match(css,/bottom:calc\(var\(--tm-safe-b\) \+ 7px\)/);
