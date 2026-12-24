@@ -114,7 +114,7 @@
 #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:19%!important;bottom:auto!important;transform:translateX(-50%)!important}
 #gameWrapper:not(.game-hidden) #p1{left:4%!important;right:auto!important;top:43%!important;bottom:auto!important;transform:translateY(-50%)!important}
 #gameWrapper:not(.game-hidden) #p3{right:4%!important;left:auto!important;top:43%!important;bottom:auto!important;transform:translateY(-50%)!important}
-#gameWrapper:not(.game-hidden) #p0{left:50%!important;right:auto!important;top:auto!important;bottom:25%!important;transform:translateX(-50%)!important}
+#gameWrapper:not(.game-hidden) #p0{left:50%!important;right:auto!important;top:auto!important;bottom:31%!important;transform:translateX(-50%)!important}
 #gameWrapper:not(.game-hidden) .player{display:flex!important;min-width:0!important;max-width:75px!important;gap:2px!important;z-index:25!important;text-shadow:0 1px 3px #000!important}
 #gameWrapper:not(.game-hidden) .player .avatar{width:clamp(27px,7.5vw,34px)!important;height:clamp(27px,7.5vw,34px)!important;border:2px solid #d8b65a!important;border-radius:50%!important;margin:0!important}
 #gameWrapper:not(.game-hidden) .player .name{max-width:74px!important;padding:2px 4px!important;font-size:8px!important;line-height:1.05!important;white-space:nowrap!important}
@@ -185,4 +185,14 @@
 }
 @media(prefers-reduced-motion:reduce){
  #gameWrapper:not(.game-hidden) #mao .playerCard,#gameWrapper:not(.game-hidden) .game-button{transition:none!important}
+}
+
+/* O código da sala é irmão do palco no DOM, por isso recebe seletor próprio. */
+body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+ position:fixed!important;left:auto!important;right:calc(var(--tm-safe-r) + 8px)!important;
+ top:calc(var(--tm-safe-t) + 6px)!important;z-index:80!important;
+}
+body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
+ opacity:1!important;visibility:visible!important;transform:translateY(-50%)!important;
+ left:auto!important;right:40px!important;font-size:10px!important;padding:5px 7px!important;
 }
