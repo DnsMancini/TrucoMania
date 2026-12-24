@@ -55,7 +55,7 @@ test('mãos laterais giram a arte Copag inteira sem cortar a imagem', () => {
   assert.match(css, /#hand1\{left:14%!important;right:auto!important;top:42%!important\}/);
   assert.match(css, /#hand3\{right:14%!important;left:auto!important;top:42%!important\}/);
   assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\s*\{[^}]*display:flex!important[^}]*flex-direction:column!important/s);
-  assert.match(css, /#hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*width:clamp\(58px,5\.6vw,88px\)!important;[^}]*height:clamp\(86px,8\.1vw,128px\)!important;[^}]*transform:rotate\(90deg\)!important[^}]*background-size:100% 100%!important;[^}]*margin-top:-54px!important/s);
+  assert.match(css, /#gameWrapper:not\(\.game-hidden\) #hand1 \.carta,\s*#gameWrapper:not\(\.game-hidden\) #hand3 \.carta\s*\{[^}]*width:clamp\(58px,5\.6vw,88px\)!important;[^}]*height:clamp\(86px,8\.1vw,128px\)!important;[^}]*transform:rotate\(90deg\)!important[^}]*background-size:100% 100%!important;[^}]*margin-top:-54px!important/s);
   assert.match(css, /#hand1,\s*#gameWrapper:not\(\.game-hidden\) #hand3\{gap:8px!important\}/);
   assert.match(css, /#hand1 \.carta:nth-child\(1\)\{transform:rotate\(78deg\)!important/);
   assert.match(css, /#hand3 \.carta:nth-child\(3\)\{transform:rotate\(78deg\)!important/);
