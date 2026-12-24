@@ -85,14 +85,9 @@ function CartaProcedural(card,opts={}){
  return '<div class="carta-face '+corClasse+extraClass+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span></div>'+center+'</div>';
 }
 function createCardHTML(card){
- const rank=String(card.rank),suit=String(card.suit);
- const key=rank.toUpperCase()+':'+suit.toLowerCase();
- const originalAsset=window.TRUCOMANIA_ASSETS?.CARD_ASSETS?.[key];
- if(originalAsset){
-  const alt=rank+' '+suitSymbol(suit);
-  const assetClass='carta-asset-'+key.toLowerCase().replace(':','-');
-  return '<div class="carta-face carta-face-asset '+assetClass+'" aria-label="'+alt+'"><img class="card-asset-image" src="'+originalAsset+'" alt="'+alt+'" draggable="false" decoding="async"></div>';
- }
+ // Todas as faces usam o mesmo componente vetorial procedural.
+ // Os PNGs recortados da referência tinham proporções/perspectivas diferentes
+ // e não devem ser misturados ao baralho frontal padronizado.
  return CartaProcedural(card);
 }
 createBtn.onclick=()=>{const name=getPlayerName();const options={visibility:roomVisibilityEl?.value||'public',fillWithBots:roomFillBotsEl?roomFillBotsEl.checked:true};socket.emit('createRoom',{playerName:name,options},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});};
