@@ -1,0 +1,26 @@
+Imagem-fonte: 1536 x 1024 px
+Coordenadas: (x1, y1, x2, y2), limite direito/inferior exclusivo.
+
+carta_A_espadas.png: (547, 765, 715, 986) | 168 x 221 px
+carta_K_copas.png: (690, 764, 844, 973) | 154 x 209 px
+carta_10_espadas.png: (839, 766, 992, 986) | 153 x 220 px
+carta_7_paus.png: (716, 271, 813, 367) | 97 x 96 px
+carta_Q_ouros.png: (574, 353, 706, 475) | 132 x 122 px
+carta_J_espadas.png: (823, 353, 958, 476) | 135 x 123 px
+carta_10_copas.png: (713, 462, 820, 573) | 107 x 111 px
+carta_vira_2_paus.png: (1004, 373, 1128, 491) | 124 x 118 px
+vira_label.png: (1002, 329, 1093, 367) | 91 x 38 px
+carta_costas_individual.png: (743, 104, 809, 200) | 66 x 96 px
+maos_bots_empilhadas.png: (164, 103, 1370, 518) | 1206 x 415 px
+avatar_bot_parceiro.png: (635, 21, 930, 135) | 295 x 114 px
+avatar_bot_adversario_esq.png: (15, 365, 198, 503) | 183 x 138 px
+avatar_bot_adversario_dir.png: (1335, 365, 1521, 503) | 186 x 138 px
+avatar_voce_sua_vez.png: (689, 600, 847, 761) | 158 x 161 px
+botao_truco.png: (396, 634, 649, 727) | 253 x 93 px
+botao_correr.png: (888, 634, 1140, 727) | 252 x 93 px
+logo_trucomania.png: (30, 21, 338, 131) | 308 x 110 px
+etiqueta_sala_72834.png: (364, 24, 593, 86) | 229 x 62 px
+painel_rodada_2_de_3.png: (18, 153, 285, 267) | 267 x 114 px
+placar_nos_eles.png: (1202, 19, 1521, 155) | 319 x 136 px
+painel_log_acoes.png: (1202, 163, 1521, 302) | 319 x 139 px
+timer_18s.png: (365, 375, 493, 501) | 128 x 126 px
