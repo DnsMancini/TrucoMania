@@ -105,8 +105,8 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   const css = read('client/match-responsive-mobile.css');
   const style = read('client/style.css');
   const html = read('client/index.html');
-  assert.match(style, /match-responsive-mobile\\.css\\?v=3/);
-  assert.match(html, /style\\.css\\?v=29/);
+  assert.match(style, /match-responsive-mobile\.css\?v=3/);
+  assert.match(html, /style\.css\?v=29/);
   assert.match(css, /aspect-ratio:1440\/700!important/);
   assert.match(css, /background-size:contain!important/);
   assert.doesNotMatch(css, /\.mesa\s*\{[^}]*height:\s*86vh/s);
