@@ -78,15 +78,17 @@ test('estrutura funcional da partida mantém IDs consumidos pelo motor', () => {
 });
 
 
-test('rei de copas usa a imagem original da referência, sem SVG genérico', () => {
-  const game = read('client/game.js');
-  const css = read('client/card-stage.css');
-  const style = read('client/style.css');
-  assert.match(game, /rank\.toUpperCase\(\)==='K'&&card\.suit==='copas'/);
-  assert.match(game, /carta-referencia-rei-copas/);
-  assert.match(css, /raw\.githubusercontent\.com\/DnsMancini\/TrucoMania\/main\/docs\//);
-  assert.match(css, /background-size:auto 487\.6%!important/);
-  assert.match(css, /background-position:49\.8% 93\.9%!important/);
-  assert.match(css, /\.carta-referencia-rei-copas>\*\s*\{\s*display:none!important/s);
-  assert.match(style, /card-stage\.css\?v=12/);
+test('cartas extraídas usam PNGs originais e preservam fallback procedural', () => {
+ const game=read('client/game.js'),assets=read('client/card-assets.js'),css=read('client/card-stage.css'),html=read('client/index.html');
+ assert.match(html,/card-assets\.js\?v=1/);
+ assert.match(assets,/'K:copas':ASSETS\.handKingHearts/);
+ assert.match(assets,/'Q:ouros':ASSETS\.playedQueenDiamonds/);
+ assert.match(assets,/'J:espadas':ASSETS\.playedJackSpades/);
+ assert.match(assets,/'A:espadas':ASSETS\.handAceSpades/);
+ assert.match(assets,/DECK_RANKS/);
+ assert.match(game,/window\.TRUCOMANIA_ASSETS\?\.CARD_ASSETS/);
+ assert.match(game,/card-asset-image/);
+ assert.match(css,/card-asset-image/);
+ assert.match(css,/carta_costas_individual\.png/);
+ assert.doesNotMatch(css,/background-size:auto 487\.6%/);
 });
