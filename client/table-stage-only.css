@@ -1,11 +1,11 @@
 /* Mesa TrucoMania — arte vetorial em curvas Bézier, traçado pela referência 1536x1024.
-   Nesta fase só o elemento da mesa fica visível. */
+   A arte da mesa permanece como fundo; todos os elementos funcionais e visuais da partida
+   voltam a ser exibidos pelas camadas próprias, respeitando estados ocultos temporários. */
 #gameWrapper:not(.game-hidden){
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
  display:block!important;overflow:hidden!important;isolation:isolate!important;
  background:radial-gradient(ellipse at 50% 48%,#28180e 0%,#170d07 58%,#080503 100%)!important;
 }
-#gameWrapper:not(.game-hidden)>:not(.mesa):not(#game):not(#mao){display:none!important;visibility:hidden!important}
 #gameWrapper:not(.game-hidden)>.mesa{
  position:absolute!important;z-index:2!important;display:block!important;
  left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;
