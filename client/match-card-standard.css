@@ -338,3 +338,31 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #hand3{right:16%!important}
  #gameWrapper:not(.game-hidden) #vira{left:72%!important}
 }
+
+
+/* Ordem definitiva do HUD: sala/logo, placar, rodada; mãos dos bots fora da Vira/timer. */
+@media(orientation:portrait) and (max-width:700px){
+ #gameWrapper:not(.game-hidden) #placar{
+  top:calc(var(--tm-safe-t) + 35px)!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;width:min(58vw,220px)!important;max-width:220px!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelHistorico{
+  top:calc(var(--tm-safe-t) + 81px)!important;left:50%!important;right:auto!important;
+  transform:translateX(-50%)!important;max-width:94vw!important;
+ }
+ #gameWrapper:not(.game-hidden) #p2{top:19%!important}
+ #gameWrapper:not(.game-hidden) #hand2{top:27%!important;left:50%!important}
+ #gameWrapper:not(.game-hidden) #p1{left:3%!important;top:45%!important}
+ #gameWrapper:not(.game-hidden) #p3{right:3%!important;top:45%!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:3%!important;top:55%!important;z-index:39!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:3%!important;top:55%!important;z-index:39!important}
+ #gameWrapper:not(.game-hidden) #vira{left:66%!important;top:50%!important;z-index:28!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas{top:49%!important;z-index:30!important}
+ #gameWrapper:not(.game-hidden) .cronometro{left:50%!important;top:31%!important;z-index:32!important}
+}
+@media(orientation:portrait) and (max-width:380px){
+ #gameWrapper:not(.game-hidden) #placar{top:calc(var(--tm-safe-t) + 34px)!important;width:60vw!important}
+ #gameWrapper:not(.game-hidden) #painelHistorico{top:calc(var(--tm-safe-t) + 78px)!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:2%!important;top:55%!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:2%!important;top:55%!important}
+}
