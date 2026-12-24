@@ -76,7 +76,7 @@
   window.mostrarAnuncioTruco = level => {
     const text = labels[level] || labels.truco;
     let el = document.getElementById('anuncioTruco');
-    if (!el) { el = document.createElement('div'); el.id = 'anuncioTruco'; document.body.appendChild(el); }
+    if (!el) { el = document.createElement('div'); el.id = 'anuncioTruco'; (document.getElementById('gameWrapper') || document.body).appendChild(el); }
     el.innerHTML = '';
     [...text].forEach((char, index) => {
       const span = document.createElement('span');
