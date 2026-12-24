@@ -128,7 +128,7 @@ test('baralho e layout final são importados depois das camadas antigas', () => 
  assert.ok(style.indexOf('match-card-standard.css')>style.indexOf('match-responsive-mobile.css'));
  assert.match(html,/style\.css\?v=\d+/);
  assert.match(css,/body:has\(#gameWrapper:not\(\.game-hidden\)\) #compartilharSala/);
- assert.match(css,/min-width:44px!important;min-height:44px!important/);
+ assert.match(css,/min-width:44px!important;height:46px!important;min-height:44px!important/);
  assert.match(css,/bottom:calc\(var\(--tm-safe-b\) \+ 7px\)/);
  assert.match(css,/@media\(orientation:landscape\)/);
  assert.match(css,/@media\(orientation:portrait\) and \(max-width:700px\)/);
