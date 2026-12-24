@@ -95,3 +95,9 @@ test('cartas extraídas usam PNGs originais e preservam fallback procedural', ()
  assert.match(css,/carta_costas_individual\.png/);
  assert.doesNotMatch(css,/background-size:auto 487\.6%/);
 });
+
+test('camada de palco não oculta mais os elementos da partida', () => {
+  const css = read('client/table-stage-only.css');
+  assert.doesNotMatch(css, />:not\(\.mesa\):not\(#game\):not\(#mao\)\s*\{/);
+  assert.match(css, /todos os elementos funcionais e visuais da partida/);
+});
