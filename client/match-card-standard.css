@@ -510,3 +510,30 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #hand2{top:22%!important}
  #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 60px)!important;top:13%!important}
 }
+
+
+/* Correção de raiz: cartas inválidas/sem face nunca deixam o papel branco vazio. */
+#gameWrapper:not(.game-hidden) #mao .playerCard.virada{
+ background-color:#a81723!important;
+ background-image:url("/assets/mesa-truco/carta_costas_individual.png")!important;
+ background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important;
+}
+#gameWrapper:not(.game-hidden) #mao .playerCard.virada .carta.virada{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ margin:0!important;border:0!important;border-radius:0!important;
+}
+#gameWrapper:not(.game-hidden) #betResponsePanel{
+ position:absolute!important;left:50%!important;top:calc(var(--tm-safe-t) + 105px)!important;
+ bottom:auto!important;transform:translateX(-50%)!important;width:min(90vw,300px)!important;
+ z-index:50!important;box-sizing:border-box!important;
+}
+#gameWrapper:not(.game-hidden) #cronometro{
+ left:calc(50% + 40px)!important;top:calc(50% - 5px)!important;
+ transform:translateY(-50%)!important;z-index:43!important;
+ display:flex!important;align-items:center!important;gap:4px!important;
+ padding:3px 7px!important;border-radius:14px!important;
+ background:rgba(5,15,10,.86)!important;border:1px solid rgba(240,205,125,.55)!important;
+}
+#gameWrapper:not(.game-hidden) #p1 .name{transform:translateY(-8px)!important}
+#gameWrapper:not(.game-hidden) #p2 .name{transform:translateY(-10px)!important}
+#gameWrapper:not(.game-hidden) #p3 .name{transform:translateY(-8px)!important}
