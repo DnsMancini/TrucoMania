@@ -137,7 +137,7 @@ function renderizarMao(hand,faceUp=true){
   const carta=document.createElement('div');
   carta.className='carta playerCard'+(mostrarFace?'':' virada');
   if(mostrarFace)carta.innerHTML=createCardHTML(c);
-  else if(faceUp&&!valida)console.error('[TrucoMania] Carta inválida na mão; exibindo verso:',c);
+  else { if(faceUp&&!valida)console.error('[TrucoMania] Carta inválida na mão; exibindo verso:',c); carta.innerHTML='<div class="carta virada" role="img" aria-label="Carta indisponível; verso de segurança"></div>'; }
   carta.style.pointerEvents='auto';
   carta.dataset.cardKey=mostrarFace?`${c.suit}:${c.rank}`:`blind:${index}`;
   carta.setAttribute('aria-label',mostrarFace?`Carta ${c.rank} de ${c.suit}`:'Carta virada');
