@@ -76,24 +76,13 @@ function suitArtwork(suit){
  const color=(suit==='copas'||suit==='ouros')?'#bd171d':'#101010';
  return '<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:100%;overflow:visible"><g fill="'+color+'" stroke="'+color+'" stroke-width="1.5" stroke-linejoin="round">'+(paths[suit]||paths.espadas)+'</g></svg>';
 }
-function cartaValida(card){
- const ranks=['4','5','6','7','Q','J','K','A','2','3'];
- const suits=['paus','copas','espadas','ouros'];
- return Boolean(card&&typeof card==='object'&&ranks.includes(String(card.rank).toUpperCase())&&suits.includes(String(card.suit).toLowerCase()));
-}
+const TRUCO_RANKS=Object.freeze(['4','5','6','7','Q','J','K','A','2','3']);
+const TRUCO_SUITS=Object.freeze(['paus','copas','espadas','ouros']);
+function cartaValida(card){return Boolean(card&&typeof card==='object'&&!Array.isArray(card)&&typeof card.rank==='string'&&TRUCO_RANKS.includes(card.rank)&&typeof card.suit==='string'&&TRUCO_SUITS.includes(card.suit));}
+function assertCartaValida(card,source='renderer'){if(!cartaValida(card)){const error=new TypeError('[TrucoMania] Carta inválida antes da renderização ('+source+'): '+JSON.stringify(card));console.error(error.message,{source,card,rank:card?.rank,naipe:card?.suit});throw error;}return card;}
 function CartaProcedural(card,opts={}){
- if(!cartaValida(card)){console.error('[TrucoMania] Carta inválida recebida pelo renderizador:',card);return '<div class="carta-face carta-invalida" role="img" aria-label="Carta indisponível"><span>?</span><small>INDISP.</small></div>';}
- const rank=String(card.rank).toUpperCase(),suit=String(card.suit).toLowerCase();
- const corClasse=(suit==='copas'||suit==='ouros')?'naipe-vermelho':'naipe-preto';
- const suitArt=suitArtwork(suit),court=courtCardIllustration(rank);
- const center=court?'<div class="carta-court-art">'+court+'</div>':'<div class="carta-center-suit">'+suitArt+'</div>';
- const extraClass=opts.className?' '+String(opts.className):'';
- return '<div class="carta-face '+corClasse+extraClass+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span></div>'+center+'</div>';
-}
-function createCardHTML(card){
- if(!cartaValida(card)){console.error('[TrucoMania] Não foi possível renderizar carta inválida:',card);return '<div class="carta-face carta-invalida" role="img" aria-label="Carta indisponível"><span>?</span><small>INDISP.</small></div>';}
- return CartaProcedural(card);
-}
+ assertCartaValida(card,'CartaProcedural');const rank=card.rank,suit=card.suit;const corClasse=(suit==='copas'||suit==='ouros')?'naipe-vermelho':'naipe-preto';const suitArt=suitArtwork(suit),court=courtCardIllustration(rank);if(!suitArt||!suitArt.includes('<svg')||(!suitArt.includes('<path')&&!suitArt.includes('<circle')))throw new Error('[TrucoMania] Arte SVG ausente para naipe '+suit);if(['Q','J','K'].includes(rank)&&(!court||!court.includes('<svg')))throw new Error('[TrucoMania] Arte de figura ausente para rank '+rank);const center=court?'<div class="carta-court-art">'+court+'</div>':'<div class="carta-center-suit">'+suitArt+'</div>';const extraClass=opts.className?' '+String(opts.className):'';const symbol={paus:'♣',copas:'♥',espadas:'♠',ouros:'♦'}[suit];return '<div class="carta-face '+corClasse+extraClass+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span><span class="carta-corner-symbol">'+symbol+'</span></div>'+center+'</div>';}
+function createCardHTML(card){return CartaProcedural(assertCartaValida(card,'createCardHTML'));}
 createBtn.onclick=()=>{const name=getPlayerName();const options={visibility:roomVisibilityEl?.value||'public',fillWithBots:roomFillBotsEl?roomFillBotsEl.checked:true};socket.emit('createRoom',{playerName:name,options},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});};
 function joinRoomFromList(code){const name=getPlayerName();socket.emit('joinRoom',{roomCode:code,playerName:name},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});}
 if(joinCodeBtn)joinCodeBtn.onclick=()=>{const code=roomCodeInput?.value.trim().toUpperCase();if(!code)return alert('Informe o código da sala.');joinRoomFromList(code);};
@@ -129,21 +118,7 @@ function atualizarBotaoTruco(){if(isMaoDe11Hand&&!isMaoDe11Decision){btnTruco.cl
 btnTruco.onclick=()=>{if(!gameActive)return;if(isMaoDe11Decision){socket.emit('respondMaoDe11','play');clearTurnTimer();return;}if(isMaoDe11Hand)return;if(isRespondingToBet)return;if(!isMyTurn||aguardandoResposta||isMaoDeFerro)return;let betType='truco';if(currentHandValue>=9)betType='valedoze';else if(currentHandValue>=6)betType='valenove';else if(currentHandValue>=3)betType='retruco';tocarSomAposta(betType);socket.emit('callBet',betType);clearTurnTimer();};
 btnCorrer.onclick=()=>{if(!gameActive)return;if(isMaoDe11Decision)socket.emit('respondMaoDe11','flee');else if(isRespondingToBet)responderApostaDentroDoJogo('flee');else{if(!isMyTurn||isMaoDeFerro)return;socket.emit('fleeHand');}clearTurnTimer();};
 function atualizarInfoLive(){if(!gameActive||!infoRodadaEl)return;const base=infoRodadaEl.textContent.replace(/\s*(?:🎯 Sua vez!|⏳ Aguardando oponente|⚠️ Decida a Mão de 11)\s*$/u,'').trim();infoRodadaEl.innerHTML=base+(isMaoDe11Decision?' <span class="turn-status turn-status--decision">⚠️ Decida a Mão de 11</span>':isMyTurn?' <span class="turn-status turn-status--mine">🎯 Sua vez!</span>':' <span class="turn-status turn-status--waiting">⏳ Aguardando oponente</span>');}
-function renderizarMao(hand,faceUp=true){
- maoDiv.replaceChildren();
- const cartas=Array.isArray(hand)?hand:[];
- cartas.slice(0,3).forEach((c,index)=>{
-  const valida=cartaValida(c),mostrarFace=Boolean(faceUp&&valida);
-  const carta=document.createElement('div');
-  carta.className='carta playerCard'+(mostrarFace?'':' virada');
-  if(mostrarFace)carta.innerHTML=createCardHTML(c);
-  else { if(faceUp&&!valida)console.error('[TrucoMania] Carta inválida na mão; exibindo verso:',c); carta.innerHTML='<div class="carta virada" role="img" aria-label="Carta indisponível; verso de segurança"></div>'; }
-  carta.style.pointerEvents='auto';
-  carta.dataset.cardKey=mostrarFace?`${c.suit}:${c.rank}`:`blind:${index}`;
-  carta.setAttribute('aria-label',mostrarFace?`Carta ${c.rank} de ${c.suit}`:'Carta virada');
-  maoDiv.appendChild(carta);
- });
-}
+function renderizarMao(hand,faceUp=true){maoDiv.replaceChildren();const cartas=Array.isArray(hand)?hand:[];cartas.slice(0,3).forEach((c,index)=>{const carta=document.createElement('div');carta.className='carta playerCard';if(faceUp){try{carta.innerHTML=createCardHTML(assertCartaValida(c,'mão do jogador'));}catch(error){carta.classList.add('carta-render-error');carta.innerHTML='<div class="carta-face carta-invalida"><strong>ERRO DE CARTA</strong><span>Rank/naipe inválido</span></div>';carta.setAttribute('aria-label','Erro de carta inválida');}}else{carta.classList.add('virada');carta.innerHTML='<div class="carta virada" role="img" aria-label="Carta oculta na Mão de Ferro"></div>';}carta.style.pointerEvents='auto';carta.dataset.cardKey=faceUp&&cartaValida(c)?c.suit+':'+c.rank:'blind:'+index;carta.setAttribute('aria-label',faceUp&&cartaValida(c)?'Carta '+c.rank+' de '+c.suit:'Carta oculta');maoDiv.appendChild(carta);});}
 function autoPlayRandomCard(){if(!gameActive||!isMyTurn||isMaoDe11Decision||playerHand.length===0)return;const idx=Math.floor(Math.random()*playerHand.length);socket.emit('playCard',isMaoDeFerro?{blindIndex:idx}:playerHand[idx]);}
 function mostrarMensagem(texto){if(!texto||!toastEl)return;toastEl.textContent=texto;toastEl.style.display='block';setTimeout(()=>{toastEl.style.display='none';},3000);}
 function suitSymbol(suit){const map={paus:'♣',copas:'♥',espadas:'♠',ouros:'♦'};return map[suit]||suit;}
