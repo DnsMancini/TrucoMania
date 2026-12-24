@@ -172,3 +172,5 @@ body{min-height:100vh;min-height:100svh;min-height:100dvh;touch-action:manipulat
   #gameWrapper:not(.game-hidden) #mao .playerCard,
   #gameWrapper:not(.game-hidden) .game-button{transition:none!important}
 }
+
+@media (orientation:portrait) and (max-width:700px){#gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{top:calc(var(--match-safe-top) + 96px)!important;left:50%!important;right:auto!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:48!important}}
