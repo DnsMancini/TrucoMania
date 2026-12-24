@@ -211,3 +211,42 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  opacity:1!important;visibility:visible!important;transform:translateY(-50%)!important;
  left:auto!important;right:40px!important;font-size:10px!important;padding:5px 7px!important;
 }
+
+/* Tablets em retrato e desktops preservam escala de jogo ampla. */
+@media(min-width:701px){
+ #gameWrapper:not(.game-hidden) .match-brand-word{font-size:clamp(30px,3.6vw,58px)!important;letter-spacing:-2.2px!important}
+ #gameWrapper:not(.game-hidden) .match-brand-suits{margin-left:44px!important;gap:8px!important;font-size:clamp(14px,1.4vw,22px)!important}
+ #gameWrapper:not(.game-hidden) #placar{padding:8px 12px!important}
+ #gameWrapper:not(.game-hidden) .placar-time-nome{font-size:12px!important}
+ #gameWrapper:not(.game-hidden) .placar-time-pontos{font-size:25px!important}
+ #gameWrapper:not(.game-hidden) .placar-status{font-size:12px!important}
+ #gameWrapper:not(.game-hidden) #painelHistorico{max-width:230px!important;padding:9px 12px!important}
+ #gameWrapper:not(.game-hidden) #infoRodada{font-size:14px!important}
+ #gameWrapper:not(.game-hidden) #historicoRodadas{gap:8px!important}
+ #gameWrapper:not(.game-hidden) .bolinha-rodada{width:13px!important;height:13px!important}
+ #gameWrapper:not(.game-hidden) .player{max-width:130px!important}
+ #gameWrapper:not(.game-hidden) .player .avatar{width:clamp(42px,5vh,64px)!important;height:clamp(42px,5vh,64px)!important}
+ #gameWrapper:not(.game-hidden) .player .name{max-width:130px!important;font-size:11px!important;padding:4px 7px!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard{width:clamp(82px,8vw,112px)!important}
+ #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{height:52px!important;font-size:14px!important}
+}
+@media(min-width:701px) and (orientation:portrait){
+ #gameWrapper:not(.game-hidden)>.mesa{width:min(94vw,96dvh)!important;top:51%!important}
+ #gameWrapper:not(.game-hidden) #placar{top:calc(var(--tm-safe-t) + 74px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;min-width:300px!important}
+ #gameWrapper:not(.game-hidden) #painelHistorico{top:calc(var(--tm-safe-t) + 126px)!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+ #gameWrapper:not(.game-hidden) #p2{top:24%!important}
+ #gameWrapper:not(.game-hidden) #p1{left:5%!important;top:48%!important}
+ #gameWrapper:not(.game-hidden) #p3{right:5%!important;top:48%!important}
+ #gameWrapper:not(.game-hidden) #p0{bottom:26%!important}
+ #gameWrapper:not(.game-hidden) #hand2{top:34%!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:12%!important;top:56%!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:12%!important;top:56%!important}
+ #gameWrapper:not(.game-hidden) .carta.virada{width:clamp(32px,4vw,42px)!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas{width:42vw!important;height:24dvh!important;max-width:360px!important;max-height:250px!important;top:53%!important}
+ #gameWrapper:not(.game-hidden) .cartaMesa{width:clamp(42px,5vw,58px)!important}
+ #gameWrapper:not(.game-hidden) #vira{left:74%!important;top:52%!important;width:clamp(50px,6vw,68px)!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 66px)!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard{width:clamp(82px,11vw,112px)!important}
+ #gameWrapper:not(.game-hidden) .game-button-truco{left:calc(var(--tm-safe-l) + 14px)!important;bottom:calc(var(--tm-safe-b) + 8px)!important;width:clamp(130px,20vw,180px)!important}
+ #gameWrapper:not(.game-hidden) .game-button-correr{right:calc(var(--tm-safe-r) + 14px)!important;bottom:calc(var(--tm-safe-b) + 8px)!important;width:clamp(130px,20vw,180px)!important}
+}
