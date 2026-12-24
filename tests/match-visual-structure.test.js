@@ -89,6 +89,7 @@ test('cartas extraídas usam PNGs originais e preservam fallback procedural', ()
  assert.match(game,/window\.TRUCOMANIA_ASSETS\?\.CARD_ASSETS/);
  assert.match(game,/card-asset-image/);
  assert.match(css,/card-asset-image/);
+ assert.match(css,/object-fit:contain/);
  assert.match(css,/carta_costas_individual\.png/);
  assert.doesNotMatch(css,/background-size:auto 487\.6%/);
 });
