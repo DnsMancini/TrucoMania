@@ -170,3 +170,28 @@ test('cartas da mesa e da mão têm dimensões explícitas e fallback de verso',
  assert.match(css,/height:var\(--tm-hand-card-h\)!important/);
  assert.match(css,/left:calc\(50% \+ 58px\)!important/);
 });
+
+
+test('fallback da mão inválida renderiza verso visível em vez de container branco',()=>{
+ const game=read('client/game.js'),assets=read('client/card-assets.js');
+ assert.match(game,/Carta indisponível; verso de segurança/);
+ assert.match(game,/carta\.innerHTML='<div class="carta virada"/);
+ assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
+ assert.match(game,/const ranks=\['4','5','6','7','Q','J','K','A','2','3'\]/);
+ assert.match(game,/const suits=\['paus','copas','espadas','ouros'\]/);
+ assert.match(assets,/DECK_RANKS=Object\.freeze/);
+});
+test('renderer procedural inclui arte para todos os naipes e rank de truco',()=>{
+ const game=read('client/game.js');
+ assert.match(game,/function suitArtwork\(suit\)/);
+ for(const suit of ['espadas','copas','paus','ouros']) assert.ok(game.includes(suit+':'), 'arte ausente '+suit);
+ for(const rank of ['4','5','6','7','Q','J','K','A','2','3']) assert.ok(game.includes(rank), 'rank ausente '+rank);
+ assert.match(game,/Carta inválida recebida pelo renderizador/);
+ assert.match(game,/carta-invalida/);
+});
+test('badge TRUCO e timer recebem faixa HUD e estilo integrado',()=>{
+ const css=read('client/match-card-standard.css');
+ assert.match(css,/#betResponsePanel[\s\S]*top:calc\(var\(--tm-safe-t\) \+ 105px\)/);
+ assert.match(css,/#cronometro[\s\S]*background:rgba\(5,15,10,.86\)!important/);
+ assert.match(css,/#p2 \.name\{transform:translateY\(-10px\)!important\}/);
+});
