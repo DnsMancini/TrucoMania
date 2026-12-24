@@ -195,3 +195,8 @@ test('badge TRUCO e timer recebem faixa HUD e estilo integrado',()=>{
  assert.match(css,/#cronometro[\s\S]*background:rgba\(5,15,10,.86\)!important/);
  assert.match(css,/#p2 \.name\{transform:translateY\(-10px\)!important\}/);
 });
+
+test('renderer da mesa rejeita HTML sem rank e naipe e usa verso',()=>{const table=read('client/game/table.js');assert.match(table,/face\.includes\('carta-face'\)/);assert.match(table,/face\.includes\('carta-rank'\)/);assert.match(table,/face\.includes\('carta-corner-suit'\)/);assert.match(table,/Fallback: carta virada por erro de renderização/);});
+test('baralho de 40 cartas cobre dez ranks e quatro naipes no renderer',()=>{const game=read('client/game.js');assert.match(game,/const ranks=\['4','5','6','7','Q','J','K','A','2','3'\]/);assert.match(game,/const suits=\['paus','copas','espadas','ouros'\]/);assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);assert.match(game,/carta-rank/);assert.match(game,/carta-corner-suit/);assert.match(game,/function suitArtwork\(suit\)/);});
+test('mãos dos bots são renderizadas a partir da contagem restante',()=>{const game=read('client/game.js');assert.match(game,/opponentCardsRemaining=\[3,3,3,3\]/);assert.match(game,/function renderOpponentHand\(el,count\)/);assert.match(game,/opponentCardsRemaining\[player\]=Math\.max\(0,/);assert.match(game,/renderOpponentHand\(handEl,opponentCardsRemaining\[player\]\)/);});
+test('timer mobile fica no HUD acima da mesa',()=>{const css=read('client/match-card-standard.css'),mobile=read('client/match-responsive-mobile.css');assert.match(css,/#cronometro[\s\S]*96px/);assert.match(mobile,/#cronometro[\s\S]*96px/);});
