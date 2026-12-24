@@ -106,7 +106,7 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   const style = read('client/style.css');
   const html = read('client/index.html');
   assert.match(style, /match-responsive-mobile\.css\?v=3/);
-  assert.match(html, /style\.css\?v=31/);
+  assert.match(html, /style\.css\?v=32/);
   assert.match(css, /aspect-ratio:1440\/700!important/);
   assert.match(css, /background-size:contain!important/);
   assert.doesNotMatch(css, /\.mesa\s*\{[^}]*height:\s*86vh/s);
@@ -132,4 +132,27 @@ test('baralho e layout final são importados depois das camadas antigas', () => 
  assert.match(css,/bottom:calc\(var\(--tm-safe-b\) \+ 7px\)/);
  assert.match(css,/@media\(orientation:landscape\)/);
  assert.match(css,/@media\(orientation:portrait\) and \(max-width:700px\)/);
+});
+
+
+test('renderização de cartas inválidas nunca cria face branca sem conteúdo', () => {
+ const game=read('client/game.js');
+ assert.match(game,/function cartaValida\(card\)/);
+ assert.match(game,/Carta inválida na mão; exibindo verso/);
+ assert.match(game,/carta\.className='carta playerCard'\+\(mostrarFace\?'':' virada'\)/);
+ assert.match(game,/INDISP\./);
+});
+
+test('topo usa um único código de sala e o log é recolhível', () => {
+ const css=read('client/match-card-standard.css'),events=read('client/game-events.js');
+ assert.match(css,/#roomSharePanel\{display:none!important/);
+ assert.match(events,/class="eventos-toggle"/);
+ assert.match(events,/eventos-abertos/);
+});
+
+test('três mãos dos bots usam cartas legíveis em proporção de baralho', () => {
+ const css=read('client/match-card-standard.css');
+ for(const id of ['#hand1','#hand2','#hand3']) assert.ok(css.includes(id));
+ assert.match(css,/aspect-ratio:63\/88!important/);
+ assert.match(css,/width:clamp\(34px,8\.5vw,47px\)!important/);
 });
