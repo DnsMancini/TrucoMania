@@ -15,9 +15,7 @@
     cartaDiv.dataset.cardPlayer = String(player);
     cartaDiv.dataset.cardRound = String(round);
     const validCard = typeof cartaValida === 'function' && cartaValida(card);
-    if (!hidden && !validCard) console.error('[TrucoMania] Carta inválida recebida na mesa; exibindo verso:', card);
-    if (hidden || !validCard) { cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Carta virada"></div>'; }
-    else { const face = createCardHTML(card); if (typeof face !== 'string' || !face.includes('carta-face') || !face.includes('carta-rank') || !face.includes('carta-corner-suit')) { console.error('[TrucoMania] Renderer devolveu face incompleta; usando verso:', card, face); cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Fallback: carta virada por erro de renderização"></div>'; } else cartaDiv.innerHTML = face; }
+    if (hidden) { cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Carta oculta na Mão de Ferro"></div>'; } else { try { const face=createCardHTML(assertCartaValida(card,'carta da mesa')); if(!face.includes('carta-rank')||!face.includes('carta-corner-suit')||!face.includes('<svg'))throw new Error('Face sem rank/naipe/SVG'); cartaDiv.innerHTML=face; } catch(error) { console.error('[TrucoMania] FALHA DE RENDERIZAÇÃO NA MESA; carta recebida:',card,error); cartaDiv.innerHTML='<div class="carta-face carta-invalida"><strong>ERRO</strong><span>FACE AUSENTE</span></div>'; cartaDiv.classList.add('card-render-error'); } }
 
     if (!animate) {
       cartaDiv.style.opacity = '1';
