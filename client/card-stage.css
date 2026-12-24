@@ -145,3 +145,16 @@
   margin-top:-38px!important;
  }
 }
+
+
+/* Rei de copas: recorte direto da carta na imagem de referência do projeto.
+   A imagem é usada como sprite de fundo para preservar a ilustração original. */
+#gameWrapper:not(.game-hidden) .carta-face.carta-referencia-rei-copas{
+ background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/Imagem%20do%20ChatGPT%2023%20de%20dez.%20de%202026%2C%2016_22_25.png")!important;
+ background-repeat:no-repeat!important;
+ background-size:auto 487.6%!important;
+ background-position:49.8% 93.9%!important;
+}
+#gameWrapper:not(.game-hidden) .carta-face.carta-referencia-rei-copas>*{
+ display:none!important;
+}
