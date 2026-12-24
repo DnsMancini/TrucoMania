@@ -48,6 +48,7 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
 
 test('mãos laterais giram a arte Copag inteira sem cortar a imagem', () => {
   const css = read('client/card-stage.css');
+  const style = read('client/style.css');
   const scene = read('client/match-scene.css');
   assert.match(scene, /#hand1\{left:14%;top:42%;transform:translateY\(-50%\)\}/);
   assert.match(scene, /#hand3\{right:14%;top:42%;transform:translateY\(-50%\)\}/);
@@ -74,4 +75,18 @@ test('estrutura funcional da partida mantém IDs consumidos pelo motor', () => {
   for (const id of ['gameWrapper', 'game', 'mesaCartas', 'hand1', 'hand2', 'hand3', 'vira', 'p0', 'p1', 'p2', 'p3', 'mao', 'infoRodada', 'historicoRodadas', 'cronometro', 'btnTruco', 'btnCorrer', 'placar', 'teamAScore', 'teamBScore']) {
     assert.ok(html.includes('id="' + id + '"'), 'ID funcional ausente: ' + id);
   }
+});
+
+
+test('rei de copas usa a imagem original da referência, sem SVG genérico', () => {
+  const game = read('client/game.js');
+  const css = read('client/card-stage.css');
+  const style = read('client/style.css');
+  assert.match(game, /rank\.toUpperCase\(\)==='K'&&card\.suit==='copas'/);
+  assert.match(game, /carta-referencia-rei-copas/);
+  assert.match(css, /raw\.githubusercontent\.com\/DnsMancini\/TrucoMania\/main\/docs\//);
+  assert.match(css, /background-size:auto 487\.6%!important/);
+  assert.match(css, /background-position:49\.8% 93\.9%!important/);
+  assert.match(css, /\.carta-referencia-rei-copas>\*\s*\{\s*display:none!important/s);
+  assert.match(style, /card-stage\.css\?v=12/);
 });
