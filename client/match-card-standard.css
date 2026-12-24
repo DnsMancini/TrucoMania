@@ -550,3 +550,71 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #betResponsePanel{position:fixed!important;left:50%!important;top:calc(env(safe-area-inset-top,0px) + 112px)!important;transform:translateX(-50%)!important;bottom:auto!important}#gameWrapper:not(.game-hidden) .carta-corner-suit{display:block!important;width:12px!important;height:12px!important;flex:0 0 12px!important}#gameWrapper:not(.game-hidden) .carta-corner-symbol{display:block!important;font-size:11px!important;font-weight:900!important;line-height:1!important;margin-top:-1px!important}#gameWrapper:not(.game-hidden) .carta-invalida{display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;background:#fee!important;color:#a00!important;border:2px solid #a00!important;font-size:clamp(7px,1.6vw,10px)!important}#gameWrapper:not(.game-hidden) .card-render-error{background:#fee!important;border:2px solid #a00!important}
 
 #gameWrapper:not(.game-hidden) #anuncioTruco{position:fixed!important;left:50%!important;top:calc(env(safe-area-inset-top,0px) + 112px)!important;transform:translateX(-50%)!important;max-width:90vw!important;z-index:70!important}
+
+
+/* Correção consolidada do HUD portrait — uma única faixa superior sem fixed aninhado. */
+@media (orientation:portrait) and (max-width:700px){
+ #gameWrapper:not(.game-hidden) #painelHistorico{
+  position:absolute!important;left:50%!important;right:auto!important;
+  top:calc(var(--tm-safe-t) + 82px)!important;bottom:auto!important;
+  transform:translateX(-50%)!important;width:max-content!important;
+  max-width:96vw!important;min-height:34px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;
+  justify-content:center!important;gap:7px!important;padding:4px 7px!important;
+  z-index:54!important;
+ }
+ #gameWrapper:not(.game-hidden) #infoRodada{
+  position:static!important;left:auto!important;top:auto!important;right:auto!important;bottom:auto!important;
+  transform:none!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;gap:4px!important;white-space:nowrap!important;
+  font-size:clamp(8px,2.35vw,10px)!important;line-height:1!important;
+ }
+ #gameWrapper:not(.game-hidden) #infoRodada .turn-status{font-size:8px!important;padding:2px 4px!important}
+ #gameWrapper:not(.game-hidden) #historicoRodadas{display:flex!important;flex-direction:row!important;align-items:center!important;gap:3px!important;margin:0!important}
+ #gameWrapper:not(.game-hidden) .bolinha-rodada{width:7px!important;height:7px!important}
+ #gameWrapper:not(.game-hidden) #cronometro,
+ #gameWrapper:not(.game-hidden) .cronometro{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+  transform:none!important;display:grid!important;place-items:center!important;
+  width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;
+  margin:0!important;padding:0!important;font-size:13px!important;z-index:55!important;
+ }
+ #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:23%!important;bottom:auto!important;transform:translateX(-50%)!important}
+ #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:30%!important;bottom:auto!important;transform:translateX(-50%)!important}
+ #gameWrapper:not(.game-hidden) #p1{left:2%!important;right:auto!important;top:43%!important;transform:translateY(-50%)!important;width:21vw!important;max-width:78px!important}
+ #gameWrapper:not(.game-hidden) #p3{right:2%!important;left:auto!important;top:43%!important;transform:translateY(-50%)!important;width:21vw!important;max-width:78px!important}
+ #gameWrapper:not(.game-hidden) #p1 .name,
+ #gameWrapper:not(.game-hidden) #p2 .name,
+ #gameWrapper:not(.game-hidden) #p3 .name{
+  position:static!important;transform:none!important;max-width:21vw!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  overflow-wrap:normal!important;font-size:clamp(7px,2.1vw,9px)!important;
+  line-height:1.05!important;padding:2px 3px!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand1{left:3%!important;right:auto!important;top:55%!important;transform:translateY(-50%)!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:3%!important;left:auto!important;top:55%!important;transform:translateY(-50%)!important}
+ #gameWrapper:not(.game-hidden) #vira{left:69%!important;top:50%!important;width:clamp(31px,9vw,38px)!important;z-index:34!important}
+ #gameWrapper:not(.game-hidden) #betResponsePanel{
+  position:fixed!important;left:50%!important;top:46%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;width:min(92vw,350px)!important;max-width:92vw!important;
+  padding:13px!important;z-index:100!important;
+  background:rgba(5,12,9,.98)!important;backdrop-filter:blur(8px)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.82)!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelEventosPartida{
+  position:fixed!important;left:6px!important;right:auto!important;top:auto!important;
+  bottom:calc(var(--tm-safe-b) + 118px)!important;width:96px!important;
+  max-width:96px!important;max-height:42px!important;z-index:46!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelEventosPartida.eventos-abertos{max-height:180px!important}
+}
+#anuncioTruco{
+ position:fixed!important;left:50%!important;top:36%!important;right:auto!important;bottom:auto!important;
+ transform:translate(-50%,-50%)!important;max-width:90vw!important;z-index:75!important;
+ opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+#anuncioTruco.visivel{opacity:1!important;visibility:visible!important}
+#gameWrapper:has(#betResponsePanel.visible) #anuncioTruco{opacity:0!important;visibility:hidden!important}
+@media (orientation:portrait) and (max-width:700px){
+ #anuncioTruco{top:36%!important}
+}
