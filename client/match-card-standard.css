@@ -601,12 +601,14 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   background:rgba(5,12,9,.98)!important;backdrop-filter:blur(8px)!important;
   box-shadow:0 14px 38px rgba(0,0,0,.82)!important;
  }
- #gameWrapper:not(.game-hidden) #painelEventosPartida{
+ #painelEventosPartida{
   position:fixed!important;left:6px!important;right:auto!important;top:auto!important;
   bottom:calc(var(--tm-safe-b) + 118px)!important;width:96px!important;
   max-width:96px!important;max-height:42px!important;z-index:46!important;
  }
- #gameWrapper:not(.game-hidden) #painelEventosPartida.eventos-abertos{max-height:180px!important}
+ #painelEventosPartida.eventos-abertos{max-height:180px!important}
+ #gameWrapper:not(.game-hidden) #cronometro.oculto{display:none!important}
+ #gameWrapper:not(.game-hidden) #cronometro:not(.oculto){display:grid!important}
 }
 #anuncioTruco{
  position:fixed!important;left:50%!important;top:36%!important;right:auto!important;bottom:auto!important;
