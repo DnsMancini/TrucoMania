@@ -1,0 +1,28 @@
+name: Recuperar imagem original para recorte
+on:
+  push:
+    branches:
+      - temp/extract-rei-copas
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar PNG original
+        run: |
+          mkdir -p output
+          curl -L --fail --silent --show-error "https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/Imagem%20do%20ChatGPT%2023%20de%20dez.%20de%202026%2C%2016_22_25.png" -o output/original.png
+          file output/original.png
+          python - <<'PY'
+          from PIL import Image
+          im = Image.open("output/original.png")
+          print("Imagem original:", im.size, im.mode)
+          PY
+      - name: Publicar PNG original como artefato temporário
+        uses: actions/upload-artifact@v4
+        with:
+          name: imagem-original-para-recorte
+          path: output/original.png
+          retention-days: 1
