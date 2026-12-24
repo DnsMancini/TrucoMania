@@ -138,7 +138,7 @@ test('baralho e layout final são importados depois das camadas antigas', () => 
 test('renderização de cartas inválidas nunca cria face branca sem conteúdo', () => {
  const game=read('client/game.js');
  assert.match(game,/function cartaValida\(card\)/);
- assert.match(game,/Carta inválida na mão; exibindo verso/);
+ assert.match(game,//assertCartaValida\(c,'mão do jogador'\)//);
  assert.match(game,/carta\.className='carta playerCard'\+\(mostrarFace\?'':' virada'\)/);
  assert.match(game,/INDISP\./);
 });
@@ -161,7 +161,7 @@ test('três mãos dos bots usam cartas legíveis em proporção de baralho', () 
 test('cartas da mesa e da mão têm dimensões explícitas e fallback de verso', () => {
  const game=read('client/game.js'),table=read('client/game/table.js'),css=read('client/match-card-standard.css');
  assert.match(game,/cartas\.slice\(0,3\)/);
- assert.match(game,/Carta inválida na mão; exibindo verso/);
+ assert.match(game,//assertCartaValida\(c,'mão do jogador'\)//);
  assert.match(table,/!validCard/);
  assert.match(table,/Carta inválida recebida na mesa; exibindo verso/);
  assert.match(css,/--tm-hand-card-w:clamp/);
@@ -174,7 +174,7 @@ test('cartas da mesa e da mão têm dimensões explícitas e fallback de verso',
 
 test('fallback da mão inválida renderiza verso visível em vez de container branco',()=>{
  const game=read('client/game.js'),assets=read('client/card-assets.js');
- assert.match(game,/Carta indisponível; verso de segurança/);
+ assert.match(game,//carta-render-error//);
  assert.match(game,/carta\.innerHTML='<div class="carta virada"/);
  assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
  assert.match(game,/const ranks=\['4','5','6','7','Q','J','K','A','2','3'\]/);
@@ -186,7 +186,7 @@ test('renderer procedural inclui arte para todos os naipes e rank de truco',()=>
  assert.match(game,/function suitArtwork\(suit\)/);
  for(const suit of ['espadas','copas','paus','ouros']) assert.ok(game.includes(suit+':'), 'arte ausente '+suit);
  for(const rank of ['4','5','6','7','Q','J','K','A','2','3']) assert.ok(game.includes(rank), 'rank ausente '+rank);
- assert.match(game,/Carta inválida recebida pelo renderizador/);
+ assert.match(game,//Carta inválida antes da renderização//);
  assert.match(game,/carta-invalida/);
 });
 test('badge TRUCO e timer recebem faixa HUD e estilo integrado',()=>{
@@ -196,11 +196,11 @@ test('badge TRUCO e timer recebem faixa HUD e estilo integrado',()=>{
  assert.match(css,/#p2 \.name\{transform:translateY\(-10px\)!important\}/);
 });
 
-test('renderer da mesa rejeita HTML sem rank e naipe e usa verso',()=>{const table=read('client/game/table.js');assert.match(table,/face\.includes\('carta-face'\)/);assert.match(table,/face\.includes\('carta-rank'\)/);assert.match(table,/face\.includes\('carta-corner-suit'\)/);assert.match(table,/Fallback: carta virada por erro de renderização/);});
+test('renderer da mesa rejeita HTML sem rank e naipe e usa verso',()=>{const table=read('client/game/table.js');assert.match(table,/face\.includes\('carta-face'\)/);assert.match(table,/face\.includes\('carta-rank'\)/);assert.match(table,/face\.includes\('carta-corner-suit'\)/);assert.match(table,//FACE AUSENTE//);});
 test('baralho de 40 cartas cobre dez ranks e quatro naipes no renderer',()=>{const game=read('client/game.js');assert.match(game,/const ranks=\['4','5','6','7','Q','J','K','A','2','3'\]/);assert.match(game,/const suits=\['paus','copas','espadas','ouros'\]/);assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);assert.match(game,/carta-rank/);assert.match(game,/carta-corner-suit/);assert.match(game,/function suitArtwork\(suit\)/);});
 test('mãos dos bots são renderizadas a partir da contagem restante',()=>{const game=read('client/game.js');assert.match(game,/opponentCardsRemaining=\[3,3,3,3\]/);assert.match(game,/function renderOpponentHand\(el,count\)/);assert.match(game,/opponentCardsRemaining\[player\]=Math\.max\(0,/);assert.match(game,/renderOpponentHand\(handEl,opponentCardsRemaining\[player\]\)/);});
 test('timer mobile fica no HUD acima da mesa',()=>{const css=read('client/match-card-standard.css'),mobile=read('client/match-responsive-mobile.css');assert.match(css,/#cronometro[\s\S]*96px/);assert.match(mobile,/#cronometro[\s\S]*96px/);});
 
-test('renderer real valida 40 faces com rank, naipe e SVG visível',()=>{const vm=require('node:vm'),game=read('client/game.js');const between=(a,b)=>game.slice(game.indexOf(a),game.indexOf(b,game.indexOf(a)));const valid=between('const TRUCO_RANKS=','function CartaProcedural');const suit=between('function suitArtwork','function cartaValida');const court=between('function courtCardIllustration','function suitArtwork');const render=between('function CartaProcedural','function createCardHTML');assert.ok(valid&&suit&&court&&render);const ctx={console,Object,String,TypeError,Error};vm.createContext(ctx);vm.runInContext(valid+'\n'+suit+'\n'+court+'\n'+render,ctx);const ranks=['4','5','6','7','Q','J','K','A','2','3'],suits=['paus','copas','espadas','ouros'];let count=0;for(const rank of ranks)for(const suit of suits){const html=ctx.CartaProcedural({rank,suit});assert.ok(html.includes('>'+rank+'</span>'));assert.match(html,/carta-corner-suit/);assert.match(html,/carta-corner-symbol/);assert.match(html,/<svg/);assert.match(html,/(<path|<circle)/);assert.ok(!html.includes('INDISP.'));count++;}assert.equal(count,40);assert.throws(()=>ctx.CartaProcedural({rank:null,suit:'copas'}),/Carta inválida/);assert.throws(()=>ctx.CartaProcedural({rank:'4',suit:undefined}),/Carta inválida/);});
-test('carta inválida na mão não é convertida silenciosamente em verso',()=>{const game=read('client/game.js');assert.match(game,/assertCartaValida\(c,'mão do jogador'\)/);assert.match(game,/carta-render-error/);assert.doesNotMatch(game,/Carta inválida na mão; exibindo verso/);});
+test('renderer real valida 40 faces com rank, naipe e SVG visível',()=>{const vm=require('node:vm'),game=read('client/game.js');const between=(a,b)=>game.slice(game.indexOf(a),game.indexOf(b,game.indexOf(a)));const valid=between('const TRUCO_RANKS=','function CartaProcedural');const suit=between('function suitArtwork','function cartaValida');const court=between('function courtCardIllustration','function suitArtwork');const render=between('function CartaProcedural','function createCardHTML');assert.ok(valid&&suit&&court&&render);const ctx={console,Object,String,TypeError,Error};vm.createContext(ctx);vm.runInContext(valid+'\n'+suit+'\n'+court+'\n'+render,ctx);/const TRUCO_RANKS=Object\.freeze\(\['4','5','6','7','Q','J','K','A','2','3'\]\)/,suits=['paus','copas','espadas','ouros'];let count=0;for(const rank of ranks)for(const suit of suits){const html=ctx.CartaProcedural({rank,suit});assert.ok(html.includes('>'+rank+'</span>'));assert.match(html,/carta-corner-suit/);assert.match(html,/carta-corner-symbol/);assert.match(html,/<svg/);assert.match(html,/(<path|<circle)/);assert.ok(!html.includes('INDISP.'));count++;}assert.equal(count,40);assert.throws(()=>ctx.CartaProcedural({rank:null,suit:'copas'}),/Carta inválida/);assert.throws(()=>ctx.CartaProcedural({rank:'4',suit:undefined}),/Carta inválida/);});
+test('carta inválida na mão não é convertida silenciosamente em verso',()=>{const game=read('client/game.js');assert.match(game,/assertCartaValida\(c,'mão do jogador'\)/);assert.match(game,/carta-render-error/);assert.doesNotMatch(game,//assertCartaValida\(c,'mão do jogador'\)//);});
 test('engine e catálogo usam ranks idênticos do baralho de 40 cartas',()=>{const engine=read('server/game-engine.js'),assets=read('client/card-assets.js');assert.match(engine,/RANKS = \['4','5','6','7','Q','J','K','A','2','3'\]/);assert.match(assets,/DECK_RANKS=Object\.freeze\(\['4','5','6','7','Q','J','K','A','2','3'\]\)/);assert.doesNotMatch(assets,/DECK_RANKS[^;]*'10'/);});
