@@ -88,6 +88,8 @@ test('cartas extraídas usam PNGs originais e preservam fallback procedural', ()
  assert.match(assets,/DECK_RANKS/);
  assert.match(game,/window\.TRUCOMANIA_ASSETS\?\.CARD_ASSETS/);
  assert.match(game,/card-asset-image/);
+ assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
+ assert.match(game,/return CartaProcedural\(card\)/);
  assert.match(css,/card-asset-image/);
  assert.match(css,/object-fit:contain/);
  assert.match(css,/carta_costas_individual\.png/);
