@@ -16,7 +16,8 @@
     cartaDiv.dataset.cardRound = String(round);
     const validCard = typeof cartaValida === 'function' && cartaValida(card);
     if (!hidden && !validCard) console.error('[TrucoMania] Carta inválida recebida na mesa; exibindo verso:', card);
-    cartaDiv.innerHTML = (hidden || !validCard) ? '<div class="carta virada" role="img" aria-label="Carta virada"></div>' : createCardHTML(card);
+    if (hidden || !validCard) { cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Carta virada"></div>'; }
+    else { const face = createCardHTML(card); if (typeof face !== 'string' || !face.includes('carta-face') || !face.includes('carta-rank') || !face.includes('carta-corner-suit')) { console.error('[TrucoMania] Renderer devolveu face incompleta; usando verso:', card, face); cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Fallback: carta virada por erro de renderização"></div>'; } else cartaDiv.innerHTML = face; }
 
     if (!animate) {
       cartaDiv.style.opacity = '1';
