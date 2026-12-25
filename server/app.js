@@ -240,6 +240,8 @@ app.get('/', (_req, res) => {
   res.type('html').send(html);
 });
 
+app.use('/docs', express.static(path.join(__dirname, '..', 'docs'), { maxAge: '1d' }));
+
 app.use(express.static(path.join(__dirname, '..', 'client'), {
   setHeaders: (res, filePath) => {
     if (/\.(?:js|css|png|jpg|jpeg|webp|gif|svg|mp3|wav|ico)$/i.test(filePath)) res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
