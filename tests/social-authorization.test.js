@@ -57,12 +57,13 @@ function createHarness() {
     sockets: { sockets: new Map() }
   };
   const handlers = new Map();
+  const emitted = [];
   const socket = {
     id: 'socket-test',
     connected: true,
     user: null,
     on(event, callback) { handlers.set(event, callback); },
-    emit() {},
+    emit(event, payload) { emitted.push({ event, payload }); },
     clientEmit(event, ...args) {
       const handler = handlers.get(event);
       assert.ok(handler, 'Evento registrado: ' + event);
@@ -72,7 +73,7 @@ function createHarness() {
 
   attachSocialHandlers(io);
   connectionHandlers.forEach(handler => handler(socket));
-  return { socket, calls };
+  return { socket, calls, emitted };
 }
 
 function ack(socket, event, ...args) {
@@ -121,4 +122,17 @@ test('jogador não pode remover amizade de terceiros', async () => {
   const result = await ack(h.socket, 'removeFriend', { uid: 'member-b' });
   assert.match(result.error, /Acesso negado/);
   assert.equal(h.calls.deletes, 0);
+});
+
+test('presença só é atualizada após evento determinístico de autenticação, mesmo com validação demorada', async () => {
+  const h = createHarness();
+
+  // Simula Firebase demorando mais de 100 ms: antes do evento, ainda não há usuário.
+  await new Promise(resolve => setTimeout(resolve, 130));
+  assert.equal(h.emitted.some(item => item.event === 'friendsUpdate'), false);
+
+  h.socket.user = { uid: 'authenticated-late', banned: false };
+  await h.socket.clientEmit('userAuthenticated');
+
+  assert.equal(h.emitted.some(item => item.event === 'friendsUpdate'), true);
 });
