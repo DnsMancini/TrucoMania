@@ -409,3 +409,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
   - A nova folha inclui composição desktop e adaptação mobile; os quatro naipes e cores vermelha/preta das cartas são preservados.
   - Cache bust atualizado no HTML.
   - Pendente: CI, deploy Live e inspeção visual real. A fidelidade final só será aceita após comparar a captura do navegador com a imagem de referência e ajustar diferenças de escala, textura, iluminação e coordenadas.
+
+
+| 25/12/2026 | Fase 1 — destaque visual da aposta de Truco | `client/mesa-v2.css`, `client/game.js`, `client/game-events.js`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js` | Painel central com grito dinâmico (TRUCO/SEIS/NOVE/DOZE), tipografia dourada animada, pílula de pontos e botões 3D; anúncio do grito recebe animação letra a letra; barra inferior ocultada durante a resposta; caches invalidados e teste estrutural de regressão adicionado. | Implementação enviada à branch principal; aguarda CI e publicação Render. Inspeção visual real em desktop/mobile permanece necessária. |
