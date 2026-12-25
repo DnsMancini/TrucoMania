@@ -186,3 +186,13 @@
 }
 @media(max-width:360px) and (orientation:portrait){#gameWrapper:not(.game-hidden) .match-brand{width:112px!important}#gameWrapper:not(.game-hidden) #compartilharSala{left:124px!important;max-width:calc(100vw - 132px)!important}#gameWrapper:not(.game-hidden) #codigoSalaHint{max-width:65px!important;font-size:9px!important}#gameWrapper:not(.game-hidden) #painelHistorico{max-width:54vw!important;padding:4px 6px!important}#gameWrapper:not(.game-hidden) #infoRodada{font-size:10px!important}#gameWrapper:not(.game-hidden) #mao .playerCard{width:62px!important}}
 @media(prefers-reduced-motion:reduce){#gameWrapper:not(.game-hidden) *,#gameWrapper:not(.game-hidden) *::before,#gameWrapper:not(.game-hidden) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Recorte do logo: remove o excesso de fundo interno sem alterar o arquivo original. */
+@media (min-width:701px) and (orientation:landscape){
+ #gameWrapper:not(.game-hidden) .match-brand{top:8px!important;left:8px!important;height:clamp(98px,7.5vw,120px)!important;overflow:hidden!important}
+ #gameWrapper:not(.game-hidden) .match-brand-logo{position:absolute!important;left:0!important;top:0!important;width:111%!important;height:auto!important;max-width:none!important;transform:translate(-5.5%,-34%)!important}
+}
+@media (orientation:landscape) and (max-height:500px){
+ #gameWrapper:not(.game-hidden) .match-brand{top:4px!important;left:8px!important;height:clamp(62px,6.8vw,82px)!important;overflow:hidden!important}
+ #gameWrapper:not(.game-hidden) .match-brand-logo{position:absolute!important;left:0!important;top:0!important;width:111%!important;height:auto!important;max-width:none!important;transform:translate(-5.5%,-34%)!important}
+}
