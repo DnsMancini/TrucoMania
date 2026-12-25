@@ -1118,6 +1118,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 }
 
 
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:112/160!important;}
 /* Composição do topo e etiqueta independente da Vira: última camada responsiva. */
 #gameWrapper:not(.game-hidden) .match-brand{
  width:clamp(220px,17vw,250px)!important;max-width:30vw!important;
