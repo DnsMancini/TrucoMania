@@ -219,7 +219,7 @@ test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas três �
  assert.match(game,/function CartaSprite\(card\)/);
  assert.match(game,/--sprite-x:/);assert.match(game,/--sprite-y:/);
  assert.match(game,/function createCardHTML\(card\)\{return CartaSprite/);
- assert.match(css,/background-size:1214\.285714% 472\.5%!important/);
+ assert.match(css,/background-size:1275% 496\.125%!important/);
  assert.match(css,/background-position:var\(--sprite-x\) var\(--sprite-y\)!important/);
  assert.match(css,/aspect-ratio:112\/160!important/);
  assert.match(table,/carta-sprite/);
@@ -247,9 +247,9 @@ test('sprite sheet usa células reais com margens e gaps calibrados e escala uni
  const assets=read('client/card-assets.js'),game=read('client/game.js'),css=read('client/match-card-standard.css');
  assert.match(assets,/width:1360,height:756,cardWidth:112,cardHeight:160/);
  assert.match(assets,/originX:41,originY:34,columnGap:16,rowGap:16,marginRight:55,marginBottom:34/);
- assert.match(game,/\(sheet\.originX\+\(sheet\.cardWidth\+sheet\.columnGap\)\*col\)\/\(sheet\.width-sheet\.cardWidth\)/);
- assert.match(game,/\(sheet\.originY\+\(sheet\.cardHeight\+sheet\.rowGap\)\*row\)\/\(sheet\.height-sheet\.cardHeight\)/);
- assert.match(css,/background-size:1214\.285714% auto!important/);
+ assert.match(game,/const zoom=1\.05/); assert.match(game,/sheet\.cardWidth\+sheet\.columnGap\)\*col\+\(sheet\.cardWidth-visibleWidth\)\/2/);
+ assert.match(game,/sheet\.cardHeight\+sheet\.rowGap\)\*row\+\(sheet\.cardHeight-visibleHeight\)\/2/);
+ assert.match(css,/background-size:1275% 496\.125%!important/);
  assert.match(css,/\.carta-face\.carta-sprite\{[\s\S]*inset:0!important/);
  assert.match(css,/#vira \.carta-face\.carta-sprite\{inset:0!important/);
  assert.match(css,/\.cartaMesa \.carta-face\.carta-sprite\{inset:0!important/);
