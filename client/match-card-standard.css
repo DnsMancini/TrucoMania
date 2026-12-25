@@ -1002,8 +1002,8 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  background-color:transparent!important;
  background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png")!important;
  background-repeat:no-repeat!important;
- /* Escala uniforme: 1360px da folha para 112px da célula. A altura fica automática
-    para preservar a proporção nativa e impedir deriva entre X e Y. */
+ /* Zoom uniforme de 5% (1360x756 -> 1275% x 496.125%); o cálculo JS
+    reposiciona o centro da célula para preservar o alinhamento horizontal e vertical. */
  background-size:1275% 496.125%!important;
  background-position:var(--sprite-x) var(--sprite-y)!important;
  background-origin:border-box!important;background-clip:border-box!important;
