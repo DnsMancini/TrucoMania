@@ -322,7 +322,7 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
  assert.match(html,/style\.css\?v=68/);
- assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=36");'));
+ assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=44");'));
  const finalCss=css.slice(css.lastIndexOf('/* Composição desktop 16:9'));
  assert.ok(finalCss.includes('@media (min-width: 701px)'));
  assert.ok(finalCss.includes('top:6px!important;left:10px!important;'));
@@ -382,4 +382,24 @@ test("addTableCard mapeia cada posição visual às classes CSS reais e ancora a
  assert.match(tail,/> \.cartaMesa\.c1\s*\{\s*left:\s*64vw\s*!important/);
  assert.match(style,/match-card-standard\.css\?v=43/);
  assert.match(html,/style\.css\?v=68/);
+});
+
+
+test("animação de jogar carta e distribuição da mão têm ritmo suave e escalonado",()=>{
+ const table=read("client/game/table.js"),game=read("client/game.js"),cardStage=read("client/card-stage.css"),matchCss=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");
+ assert.match(table,/cartaMesa-entrando/);
+ assert.match(table,/event\.animationName !== 'tm-table-card-entry'/);
+ assert.match(table,/cartaDiv\.style\.scale = '1'/);
+ assert.match(game,/function animarDistribuicaoCartas\(\)/);
+ assert.match(game,/sequence\*150/);
+ assert.match(game,/animarDistribuicaoCartas\(\);/);
+ assert.match(cardStage,/tm-card-deal-in \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
+ assert.match(cardStage,/animation-delay: var\(--deal-delay, 0ms\)/);
+ assert.match(matchCss,/transition:[\s\S]*opacity \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)[\s\S]*translate \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)[\s\S]*scale \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
+ assert.match(matchCss,/tm-table-card-entry \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
+ assert.match(style,/card-stage\.css\?v=14/);
+ assert.match(style,/match-card-standard\.css\?v=44/);
+ assert.match(html,/game\/table\.js\?v=3/);
+ assert.match(html,/game\.js\?v=14/);
+ assert.match(html,/style\.css\?v=69/);
 });
