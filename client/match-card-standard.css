@@ -1652,7 +1652,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 }
 #gameWrapper:not(.game-hidden) #painelHistorico {
   position: fixed !important;
-  top: 125px !important;
+  top: 168px !important;
   left: 18px !important;
   right: auto !important;
   bottom: auto !important;
@@ -1661,4 +1661,12 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   margin: 0 !important;
   transform: none !important;
   z-index: 66 !important;
+}
+
+
+/* Ajuste final: mantém o painel abaixo do logo também em telas mobile. */
+@media (max-width: 700px) {
+  #gameWrapper:not(.game-hidden) #painelHistorico {
+    top: 112px !important;
+  }
 }
