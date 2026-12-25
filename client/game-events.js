@@ -22,9 +22,8 @@
       item.className = `evento-partida ${type}`.trim();
       item.textContent = text;
       list.appendChild(item);
-      while (list.children.length > 4) list.firstElementChild.remove();
+      while (list.children.length > 3) list.firstElementChild.remove();
       requestAnimationFrame(() => item.classList.add('visivel'));
-      setTimeout(() => { item.classList.remove('visivel'); setTimeout(() => item.remove(), 250); }, 4200);
     };
     const playerName = index => {
       const el = document.querySelector(`#p${index} .name, #p${index} .player-name`);
