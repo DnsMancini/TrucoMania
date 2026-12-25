@@ -21,15 +21,21 @@
       cartaDiv.style.opacity = '1';
       cartaDiv.style.animation = 'none';
       cartaDiv.style.translate = '0 0';
+      cartaDiv.style.scale = '1';
+    } else {
+      cartaDiv.classList.add('cartaMesa-entrando');
+      const finalizarEntrada = event => {
+        if (event.target !== cartaDiv || event.animationName !== 'tm-table-card-entry') return;
+        cartaDiv.classList.remove('cartaMesa-entrando');
+        cartaDiv.style.opacity = '1';
+        cartaDiv.style.translate = '0 0';
+        cartaDiv.style.scale = '1';
+        cartaDiv.removeEventListener('animationend', finalizarEntrada);
+      };
+      cartaDiv.addEventListener('animationend', finalizarEntrada);
     }
 
     mesaCartas.appendChild(cartaDiv);
-
-    if (animate) {
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (cartaDiv.isConnected) cartaDiv.style.translate = '0 0';
-      }));
-    }
   }
 
   window.gameTable = { addTableCard };
