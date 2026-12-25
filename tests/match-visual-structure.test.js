@@ -270,8 +270,8 @@ test('mão do jogador fica apoiada na borda inferior sem conflito com badges e b
  assert.match(tail,/\.game-button-correr\{right:calc\(env\(safe-area-inset-right,0px\) \+ 12px\)!important/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:portrait\)/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:landscape\)/);
- assert.match(style,/match-card-standard\.css\?v=27/);
- assert.match(html,/style\.css\?v=53/);
+ assert.match(style,/match-card-standard\.css\?v=29/);
+ assert.match(html,/style\.css\?v=54/);
 });
 
 
@@ -281,12 +281,12 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
  assert.match(tail,/#mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.doesNotMatch(tail,/#mao>\.playerCard/);
  assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 65px\)!important\}/);
- assert.match(style,/match-card-standard\.css\?v=27/);
- assert.match(html,/style\.css\?v=53/);
+ assert.match(style,/match-card-standard\.css\?v=29/);
+ assert.match(html,/style\.css\?v=54/);
 });
 
 
-test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=2'/);assert.match(assets,/width:1376,height:768,cardWidth:111,cardHeight:158/);assert.match(assets,/originX:44,originY:38,stepX:130.6,stepY:178/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=2"\)/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=27/);});
+test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=2'/);assert.match(assets,/width:1376,height:768,cardWidth:111,cardHeight:158/);assert.match(assets,/originX:44,originY:38,stepX:130.6,stepY:178/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=2"\)/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=29/);});
 
 
 test('sprite sheet usa escala nativa e não duplica o badge de turno',()=>{const game=read('client/game.js'),css=read('client/match-card-standard.css');assert.doesNotMatch(game,/const zoom=/);assert.match(game,/sheet\.width-sheet\.cardWidth/);assert.match(game,/sheet\.height-sheet\.cardHeight/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.doesNotMatch(game,/class="turn-status turn-status--mine"/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);});
@@ -304,4 +304,15 @@ test('logo e código da sala ficam alinhados no cabeçalho desktop',()=>{
  const css=read('client/match-card-standard.css');
  assert.match(css,/left:20px!important;top:16px!important;width:clamp\(240px,19vw,280px\)!important/);
  assert.match(css,/left:clamp\(300px,calc\(20px \+ 19vw\),320px\)!important;right:auto!important;top:16px!important/);
+});
+
+
+test('logo fica alinhado ao código da sala e painel de rodada reaparece abaixo à esquerda',()=>{
+ const css=read('client/match-card-standard.css'),style=read('client/style.css'),html=read('client/index.html');
+ assert.match(css,/left:calc\(var\(--tm-safe-l\) \+ 20px\)!important;[\s\S]*top:calc\(var\(--tm-safe-t\) \+ 16px\)!important/);
+ assert.match(css,/painelHistorico\{[\s\S]*left:calc\(var\(--tm-safe-l\) \+ 20px\)!important[\s\S]*top:calc\(var\(--tm-safe-t\) \+ 116px\)!important/);
+ assert.match(css,/historicoRodadas\{[\s\S]*display:flex!important[\s\S]*flex-direction:row!important/);
+ assert.match(html,/id="painelHistorico"[\s\S]*id="infoRodada"[\s\S]*id="historicoRodadas"[\s\S]*bolinha-rodada[\s\S]*bolinha-rodada[\s\S]*bolinha-rodada/);
+ assert.match(style,/match-card-standard\.css\?v=29/);
+ assert.match(html,/style\.css\?v=54/);
 });
