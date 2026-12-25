@@ -1174,3 +1174,33 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   width:clamp(270px,20vw,320px)!important;
  }
 }
+
+
+/* Ajustes finais do cabeçalho e seleção da mão; não altera o sprite sheet. */
+#gameWrapper:not(.game-hidden) .match-brand{
+ left:20px!important;top:16px!important;width:clamp(240px,19vw,280px)!important;
+ max-width:42vw!important;height:auto!important;
+}
+#gameWrapper:not(.game-hidden) .match-brand-logo{width:100%!important;height:auto!important;max-height:none!important}
+body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+ left:clamp(300px,calc(20px + 19vw),320px)!important;right:auto!important;top:16px!important;
+}
+body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
+ left:44px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;
+ white-space:nowrap!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard{
+ transition:transform .2s ease,box-shadow .2s ease,filter .2s ease!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard.carta-selecionada{
+ z-index:12!important;transform:translateY(-22px) scale(1.05)!important;
+ box-shadow:0 0 0 2px #ffe08a,0 0 18px rgba(255,211,91,.9),0 12px 22px rgba(0,0,0,.65)!important;
+ filter:brightness(1.08)!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard.carta-arrastando{opacity:.88!important;cursor:grabbing!important}
+@media(max-width:700px){
+ #gameWrapper:not(.game-hidden) .match-brand{left:8px!important;top:8px!important;width:clamp(180px,42vw,205px)!important;max-width:46vw!important}
+ #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:none!important}
+ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{left:auto!important;right:8px!important;top:8px!important}
+ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{left:auto!important;right:44px!important;top:50%!important;transform:translateY(-50%)!important;max-width:calc(100vw - 220px)!important;white-space:normal!important}
+}
