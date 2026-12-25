@@ -1204,3 +1204,65 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{left:auto!important;right:8px!important;top:8px!important}
  body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{left:auto!important;right:44px!important;top:50%!important;transform:translateY(-50%)!important;max-width:calc(100vw - 220px)!important;white-space:normal!important}
 }
+
+
+/* Cabeçalho final: marca no topo, sala na mesma linha e rodada logo abaixo. */
+#gameWrapper:not(.game-hidden) .match-brand{
+ left:calc(var(--tm-safe-l) + 20px)!important;
+ top:calc(var(--tm-safe-t) + 16px)!important;
+ width:clamp(240px,19vw,280px)!important;
+ max-width:42vw!important;
+}
+body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+ left:clamp(300px,calc(20px + 19vw),320px)!important;
+ right:auto!important;
+ top:calc(var(--tm-safe-t) + 16px)!important;
+}
+#gameWrapper:not(.game-hidden) #painelHistorico{
+ position:fixed!important;
+ left:calc(var(--tm-safe-l) + 20px)!important;
+ right:auto!important;
+ top:calc(var(--tm-safe-t) + 116px)!important;
+ bottom:auto!important;
+ transform:none!important;
+ width:max-content!important;
+ min-width:0!important;
+ max-width:min(280px,55vw)!important;
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:8px!important;
+ padding:6px 9px!important;
+ border:1px solid rgba(240,205,125,.45)!important;
+ border-radius:8px!important;
+ background:rgba(4,12,8,.88)!important;
+ z-index:42!important;
+}
+#gameWrapper:not(.game-hidden) #infoRodada{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:5px!important;font-size:11px!important;line-height:1.15!important;
+ white-space:nowrap!important;
+}
+#gameWrapper:not(.game-hidden) #historicoRodadas{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ gap:5px!important;margin:0!important;
+}
+#gameWrapper:not(.game-hidden) .bolinha-rodada{
+ width:9px!important;height:9px!important;flex:0 0 9px!important;
+}
+@media(max-width:700px){
+ #gameWrapper:not(.game-hidden) .match-brand{
+  left:calc(var(--tm-safe-l) + 20px)!important;
+  top:calc(var(--tm-safe-t) + 16px)!important;
+ }
+ body:has(#gameWrapper:not(.game-hidden)) #painelHistorico{
+  left:calc(var(--tm-safe-l) + 20px)!important;
+  top:calc(var(--tm-safe-t) + 88px)!important;
+  max-width:calc(100vw - 40px)!important;
+ }
+ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+  left:auto!important;right:calc(var(--tm-safe-r) + 8px)!important;
+  top:calc(var(--tm-safe-t) + 16px)!important;
+ }
+}
