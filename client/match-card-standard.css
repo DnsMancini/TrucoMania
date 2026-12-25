@@ -985,6 +985,14 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{bottom:calc(env(safe-area-inset-bottom,0px) + 1vh)!important;width:clamp(90px,18vw,130px)!important;min-height:44px!important}
 }
 
+
+/* Recorte externo das cartas: mascara qualquer pixel da célula vizinha. */
+#gameWrapper:not(.game-hidden) #mao .playerCard,
+#gameWrapper:not(.game-hidden) .cartaMesa,
+#gameWrapper:not(.game-hidden) #vira{
+ overflow:hidden!important;border-radius:8px!important;
+}
+
 /* Baralho oficial 4x10: recorte do sprite sheet docs/cartas baralho.png (1360x756).
    A posição é calculada em CartaSprite conforme a linha do naipe e a coluna do valor. */
 #gameWrapper:not(.game-hidden) .carta-face.carta-sprite{
@@ -996,7 +1004,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  background-repeat:no-repeat!important;
  /* Escala uniforme: 1360px da folha para 112px da célula. A altura fica automática
     para preservar a proporção nativa e impedir deriva entre X e Y. */
- background-size:1214.285714% auto!important;
+ background-size:1275% 496.125%!important;
  background-position:var(--sprite-x) var(--sprite-y)!important;
  background-origin:border-box!important;background-clip:border-box!important;
  color:transparent!important;
