@@ -58,26 +58,6 @@
  background:linear-gradient(145deg,#fffdf7 0%,#f8f5ed 72%,#e9e3d7 100%);
  color:#171717
 }
-#gameWrapper:not(.game-hidden) .carta-corner{
- position:absolute;top:7px;left:8px;display:flex;flex-direction:column;align-items:center;
- gap:0;font-family:Georgia,"Times New Roman",serif;font-weight:900;line-height:.88
-}
-#gameWrapper:not(.game-hidden) .carta-rank{font-size:clamp(18px,1.55vw,25px);letter-spacing:-1px}
-#gameWrapper:not(.game-hidden) .carta-corner-suit{width:clamp(13px,1.15vw,18px);height:clamp(13px,1.15vw,18px);line-height:0}
-#gameWrapper:not(.game-hidden) .carta-center-suit{
- position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);
- font-family:Georgia,"Times New Roman",serif;width:58%;height:54%;
- line-height:1;font-weight:400;text-shadow:0 1px 0 rgba(0,0,0,.08)
-}
-#gameWrapper:not(.game-hidden) .naipe-vermelho{color:#c51d27}
-#gameWrapper:not(.game-hidden) .naipe-preto{color:#111}
-#gameWrapper:not(.game-hidden) .carta-court-art{
- position:absolute;left:17%;right:8%;top:20%;bottom:4%;display:flex;align-items:center;justify-content:center
-}
-#gameWrapper:not(.game-hidden) .carta-court-art svg{width:100%;height:100%;display:block}
-#gameWrapper:not(.game-hidden) .cartaMesa .carta-rank{font-size:clamp(15px,1.35vw,21px)}
-#gameWrapper:not(.game-hidden) .cartaMesa .carta-corner-suit{width:clamp(11px,1vw,15px);height:clamp(11px,1vw,15px)}
-#gameWrapper:not(.game-hidden) .cartaMesa .carta-center-suit{font-size:clamp(40px,3.8vw,58px)}
 #gameWrapper:not(.game-hidden) #vira{
  position:absolute!important;left:67%!important;top:43%!important;
  width:clamp(78px,7vw,108px)!important;height:clamp(116px,10vw,156px)!important;
@@ -86,9 +66,6 @@
  background:linear-gradient(145deg,#fffdf7,#f3eddf)!important;
  box-shadow:0 0 0 1px rgba(255,237,170,.8),0 10px 20px rgba(0,0,0,.44)!important
 }
-#gameWrapper:not(.game-hidden) #vira .carta-rank{font-size:21px}
-#gameWrapper:not(.game-hidden) #vira .carta-corner-suit{width:17px;height:17px}
-#gameWrapper:not(.game-hidden) #vira .carta-center-suit{font-size:56px}
 @media(max-width:700px){
  #gameWrapper:not(.game-hidden) #mao .playerCard{width:clamp(88px,27vw,120px)!important;height:clamp(132px,40vw,180px)!important;margin-left:-3px!important}
  #gameWrapper:not(.game-hidden) #hand1{left:4%!important}
@@ -148,8 +125,6 @@
 
 
 /* Faces e costas das cartas usam os PNGs originais, sem filtros ou redesenho. */
-#gameWrapper:not(.game-hidden) .carta-face-asset{background:transparent!important}
-#gameWrapper:not(.game-hidden) .carta-face-asset .card-asset-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
 #gameWrapper:not(.game-hidden) .carta.virada{background-image:url("/docs/fundo.png?v=1")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important}
 
 

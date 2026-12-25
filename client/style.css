@@ -1,12 +1,12 @@
-@import url("/style-base.css?v=10");
+@import url("/style-base.css?v=11");
 @import url("/style-mobile-current.css?v=10");
 @import url("/btn-sair-sala.css?v=3");
 @import url("/game-events.css?v=4");
 @import url("/match-scene.css?v=1");
 @import url("/table-stage-only.css?v=8");
-@import url("/card-stage.css?v=14");
+@import url("/card-stage.css?v=15");
 
-@import url("/match-reference-composition.css?v=2");
+@import url("/match-reference-composition.css?v=3");
 @import url("/match-responsive-mobile.css?v=7");
 
-@import url("/match-card-standard.css?v=44");
+@import url("/match-card-standard.css?v=45");

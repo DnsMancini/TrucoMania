@@ -22,8 +22,8 @@
 #matchReferenceStage .ref-backs img:nth-child(3){transform:translate(42%,4%) rotate(9deg)}
 /* Elementos funcionais permanecem visíveis; ocultação temporária é controlada pelo estado do jogo. */
 #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{width:16.47%!important;height:auto!important;aspect-ratio:253/93!important;bottom:8.2%!important;padding:0!important;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:none!important;color:transparent!important;text-shadow:none!important;font-size:0!important;z-index:38!important}
-#gameWrapper:not(.game-hidden) .game-button-truco{left:1.5%!important;background-image:url("/assets/mesa-truco/botao_truco.png")!important}
-#gameWrapper:not(.game-hidden) .game-button-correr{left:auto!important;right:1.5%!important;background-image:url("/assets/mesa-truco/botao_correr.png")!important}
+#gameWrapper:not(.game-hidden) .game-button-truco{left:1.5%!important}
+#gameWrapper:not(.game-hidden) .game-button-correr{left:auto!important;right:1.5%!important}
 #gameWrapper:not(.game-hidden) #game{z-index:20!important}
 #gameWrapper:not(.game-hidden) #mesaCartas{z-index:22!important;top:47%!important;width:42%!important;height:38%!important}
 #gameWrapper:not(.game-hidden) #vira{z-index:23!important;left:72%!important;top:45%!important}
@@ -36,5 +36,4 @@
 #gameWrapper:not(.game-hidden) .cartaMesa:has(.carta-asset-j-espadas){width:clamp(68px,6.4vw,100px)!important;height:auto!important;aspect-ratio:135/123}
 #gameWrapper:not(.game-hidden) .cartaMesa:has(.carta-asset-10-copas){width:clamp(68px,6.4vw,100px)!important;height:auto!important;aspect-ratio:107/111}
 #gameWrapper:not(.game-hidden) #vira:has(.carta-asset-2-paus){width:clamp(78px,7vw,108px)!important;height:auto!important;aspect-ratio:124/118}
-#gameWrapper:not(.game-hidden) .card-asset-image{object-fit:contain!important}
 @media(max-width:700px){#matchReferenceStage{width:min(100vw,150vh)}#matchReferenceStage .ref-logo{width:19%}#matchReferenceStage .ref-round{width:18%}#matchReferenceStage .ref-score,#matchReferenceStage .ref-log{width:21%}#matchReferenceStage .ref-backs img{width:42%}#gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{bottom:8%!important;width:20%!important}}
