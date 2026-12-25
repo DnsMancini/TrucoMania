@@ -1000,7 +1000,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  width:auto!important;height:auto!important;box-sizing:border-box!important;
  overflow:hidden!important;border:0!important;border-radius:6px!important;
  background-color:transparent!important;
- background-image:url("/docs/cartas%20baralho.png?v=1")!important;
+ background-image:url("/docs/cartas%20baralho.png?v=2")!important;
  background-repeat:no-repeat!important;
  /* Escala exata do sprite sheet em relação à célula de 111x158. */
  background-size:calc(100% * 1376 / 111) calc(100% * 768 / 158)!important;
@@ -1011,8 +1011,8 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #vira .carta-face.carta-sprite{inset:0!important;border-radius:5px!important}
 #gameWrapper:not(.game-hidden) .cartaMesa .carta-face.carta-sprite{inset:0!important;border-radius:5px!important}
 #gameWrapper:not(.game-hidden) #mao .playerCard{aspect-ratio:111/158!important}
-#gameWrapper:not(.game-hidden) .cartaMesa{aspect-ratio:112/160!important}
-#gameWrapper:not(.game-hidden) #vira{aspect-ratio:112/160!important}
+#gameWrapper:not(.game-hidden) .cartaMesa{aspect-ratio:111/158!important}
+#gameWrapper:not(.game-hidden) #vira{aspect-ratio:111/158!important}
 
 
 /* Correção definitiva da faixa inferior: mão apoiada na borda da mesa,
@@ -1057,7 +1057,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 }
 @media (max-width:700px) and (orientation:portrait){
   #gameWrapper:not(.game-hidden) #mao{max-width:94vw!important}
-  #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(54px,17vw,72px)!important;height:auto!important;aspect-ratio:112/160!important}
+  #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(54px,17vw,72px)!important;height:auto!important;aspect-ratio:111/158!important}
   #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 122px)!important}
   #gameWrapper:not(.game-hidden) #p0{bottom:calc(env(safe-area-inset-bottom,0px) + 122px)!important}
   #gameWrapper:not(.game-hidden) .game-button-truco,
@@ -1117,7 +1117,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 }
 
 
-#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:112/160!important;}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:111/158!important;}
 /* Composição do topo e etiqueta independente da Vira: última camada responsiva. */
 #gameWrapper:not(.game-hidden) .match-brand{
  width:clamp(240px,19vw,280px)!important;max-width:42vw!important;
