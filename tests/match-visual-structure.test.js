@@ -220,6 +220,7 @@ test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas trÃªs Ã
  assert.match(game,/--sprite-x:/);assert.match(game,/--sprite-y:/);
  assert.match(game,/function createCardHTML\(card\)\{return CartaSprite/);
  assert.match(css,/background-size:1275% 496\.125%!important/);
+ assert.match(css,/#gameWrapper:not\(\.game-hidden\) #mao \.playerCard,[\s\S]*overflow:hidden!important;border-radius:8px!important/);
  assert.match(css,/background-position:var\(--sprite-x\) var\(--sprite-y\)!important/);
  assert.match(css,/aspect-ratio:112\/160!important/);
  assert.match(table,/carta-sprite/);
