@@ -308,10 +308,11 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
  assert.match(html,/style\.css\?v=60/);
- assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=35");'));
+ assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=36");'));
  const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
  assert.match(finalCss,/\.match-brand\s*\{[\s\S]*top:\s*12px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*width:\s*240px\s*!important[\s\S]*z-index:\s*65\s*!important/);
- assert.match(finalCss,/#painelHistorico\s*\{[\s\S]*top:\s*125px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*z-index:\s*66\s*!important/);
+ assert.match(finalCss,/#painelHistorico\s*\{[\s\S]*top:\s*168px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*z-index:\s*66\s*!important/);
+ assert.match(finalCss,/@media\s*\(max-width:\s*700px\)[\s\S]*#painelHistorico\s*\{[\s\S]*top:\s*112px\s*!important/);
 });
 test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas',()=>{
  const css=read('client/match-card-standard.css');
