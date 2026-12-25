@@ -4,7 +4,7 @@
  --tm-safe-r:env(safe-area-inset-right,0px);
  --tm-safe-b:env(safe-area-inset-bottom,0px);
  --tm-safe-l:env(safe-area-inset-left,0px);
- --tm-card-ratio:66/96;
+ --tm-card-ratio:112/160;
  --tm-card-paper:#fbf8ef;
  --tm-card-red:#bd202b;
  --tm-card-black:#151515;
@@ -984,3 +984,23 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(44px,8vh,68px)!important;height:auto!important;aspect-ratio:154/209!important}
  #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{bottom:calc(env(safe-area-inset-bottom,0px) + 1vh)!important;width:clamp(90px,18vw,130px)!important;min-height:44px!important}
 }
+
+/* Baralho oficial 4x10: recorte do sprite sheet docs/cartas baralho.png (1360x756).
+   A posição é calculada em CartaSprite conforme a linha do naipe e a coluna do valor. */
+#gameWrapper:not(.game-hidden) .carta-face.carta-sprite{
+ position:absolute!important;inset:1.5px!important;display:block!important;
+ width:auto!important;height:auto!important;box-sizing:border-box!important;
+ overflow:hidden!important;border:0!important;border-radius:7px!important;
+ background-color:transparent!important;
+ background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png")!important;
+ background-repeat:no-repeat!important;
+ background-size:1214.285714% 472.5%!important;
+ background-position:var(--sprite-x) var(--sprite-y)!important;
+ background-origin:border-box!important;background-clip:border-box!important;
+ color:transparent!important;
+}
+#gameWrapper:not(.game-hidden) #vira .carta-face.carta-sprite{inset:3px!important;border-radius:6px!important}
+#gameWrapper:not(.game-hidden) .cartaMesa .carta-face.carta-sprite{inset:1.5px!important;border-radius:6px!important}
+#gameWrapper:not(.game-hidden) #mao .playerCard{aspect-ratio:112/160!important}
+#gameWrapper:not(.game-hidden) .cartaMesa{aspect-ratio:112/160!important}
+#gameWrapper:not(.game-hidden) #vira{aspect-ratio:112/160!important}
