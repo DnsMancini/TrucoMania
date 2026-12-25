@@ -24,7 +24,7 @@
   position:absolute;z-index:1;left:50%;top:51%;transform:translate(-50%,-50%);
   width:min(98vw,1880px);height:min(88vh,980px);height:min(88dvh,980px);
   border-radius:50% / 50%;
-  background:#064323 url("/img/mesa.png?v=2") center/100% 100% no-repeat;
+  background:#064323 url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/mesa.jpg") center/100% 100% no-repeat;
   box-shadow:0 32px 75px rgba(0,0,0,.82),0 0 0 2px rgba(226,177,91,.68),
     0 0 0 8px rgba(53,24,11,.94),0 0 0 11px rgba(190,130,54,.65),
     inset 0 0 42px rgba(0,0,0,.34);
