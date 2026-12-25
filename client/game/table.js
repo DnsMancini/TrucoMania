@@ -15,7 +15,7 @@
     cartaDiv.dataset.cardPlayer = String(player);
     cartaDiv.dataset.cardRound = String(round);
     const validCard = typeof cartaValida === 'function' && cartaValida(card);
-    if (hidden) { cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Carta oculta na Mão de Ferro"></div>'; } else { try { const face=createCardHTML(assertCartaValida(card,'carta da mesa')); if(!face.includes('carta-rank')||!face.includes('carta-corner-suit')||!face.includes('<svg'))throw new Error('Face sem rank/naipe/SVG'); cartaDiv.innerHTML=face; } catch(error) { console.error('[TrucoMania] FALHA DE RENDERIZAÇÃO NA MESA; carta recebida:',card,error); cartaDiv.innerHTML='<div class="carta-face carta-invalida"><strong>ERRO</strong><span>FACE AUSENTE</span></div>'; cartaDiv.classList.add('card-render-error'); } }
+    if (hidden) { cartaDiv.innerHTML = '<div class="carta virada" role="img" aria-label="Carta oculta na Mão de Ferro"></div>'; } else { try { const face=createCardHTML(assertCartaValida(card,'carta da mesa')); if(!face.includes('carta-sprite')||!face.includes('--sprite-x:')||!face.includes('--sprite-y:'))throw new Error('Face sem recorte válido do sprite sheet'); cartaDiv.innerHTML=face; } catch(error) { console.error('[TrucoMania] FALHA DE RENDERIZAÇÃO NA MESA; carta recebida:',card,error); cartaDiv.innerHTML='<div class="carta-face carta-invalida"><strong>ERRO</strong><span>FACE AUSENTE</span></div>'; cartaDiv.classList.add('card-render-error'); } }
 
     if (!animate) {
       cartaDiv.style.opacity = '1';
