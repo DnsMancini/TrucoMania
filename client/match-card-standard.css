@@ -1820,19 +1820,22 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 
 /* Composição precisa das cartas jogadas e da Vira conforme referência 1600x900. */
 @media (min-width:701px){
+ #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa{position:fixed!important}
  #gameWrapper:not(.game-hidden) #mesaCartas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;z-index:44!important}
  #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa{position:fixed!important;width:clamp(64px,5.2vw,84px)!important;height:auto!important;aspect-ratio:111/158!important;margin:0!important;transition:transform .25s ease,left .25s ease,top .25s ease!important}
  #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c0{left:49.8vw!important;top:59.5vh!important;transform:translate(-50%,-50%) rotate(-4deg)!important;z-index:47!important}
- #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c1{left:57.6vw!important;top:48.2vh!important;transform:translate(-50%,-50%) rotate(14deg)!important;z-index:46!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c3{left:57.6vw!important;top:48.2vh!important;transform:translate(-50%,-50%) rotate(14deg)!important;z-index:46!important}
  #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c2{left:49.6vw!important;top:36.8vh!important;transform:translate(-50%,-50%) rotate(3deg)!important;z-index:45!important}
- #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c3{left:41.3vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(-13deg)!important;z-index:46!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c1{left:41.3vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(-13deg)!important;z-index:46!important}
  #gameWrapper:not(.game-hidden) #vira{position:fixed!important;left:69.2vw!important;top:48.8vh!important;right:auto!important;bottom:auto!important;width:clamp(64px,5.2vw,84px)!important;height:auto!important;aspect-ratio:111/158!important;transform:translate(-50%,-50%) rotate(3deg)!important;border:2px solid #e7bc52!important;border-radius:9px!important;box-shadow:0 0 14px rgba(245,198,74,.45),0 8px 18px rgba(0,0,0,.45)!important;z-index:44!important}
  #gameWrapper:not(.game-hidden) #viraLabel{position:fixed!important;left:69.2vw!important;top:calc(48.8vh - clamp(46px,3.8vw,62px) - 24px)!important;transform:translateX(-50%)!important;padding:3px 14px!important;border-radius:999px!important;background:rgba(16,22,18,.88)!important;border:1.5px solid #d9ad48!important;color:#f4d27a!important;font-weight:800!important;font-size:14px!important;letter-spacing:.3px!important;z-index:45!important}
 }
 @media(max-width:700px){
+ #gameWrapper:not(.game-hidden) #mesaCartas{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;pointer-events:none!important;z-index:44!important;transform:none!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa{position:fixed!important;width:clamp(64px,5.2vw,84px)!important;height:auto!important;aspect-ratio:111/158!important;margin:0!important}
  #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c0{left:49.8vw!important;top:59.5vh!important;transform:translate(-50%,-50%) rotate(-4deg)!important}
- #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c1{left:64vw!important;top:48.2vh!important;transform:translate(-50%,-50%) rotate(14deg)!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c3{left:64vw!important;top:48.2vh!important;transform:translate(-50%,-50%) rotate(14deg)!important;z-index:46!important}
  #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c2{left:49.6vw!important;top:36.8vh!important;transform:translate(-50%,-50%) rotate(3deg)!important}
- #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c3{left:36vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(-13deg)!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.c1{left:36vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(-13deg)!important;z-index:46!important}
  #gameWrapper:not(.game-hidden) #vira{left:78vw!important;top:48.8vh!important;transform:translate(-50%,-50%) rotate(3deg)!important}
 }
