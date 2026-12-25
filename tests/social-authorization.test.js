@@ -1,5 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('node:fs');
 
 const firebasePath = require.resolve('../server/firebaseAdmin');
 const socialPath = require.resolve('../server/social');
@@ -132,7 +133,19 @@ test('presença só é atualizada após evento determinístico de autenticação
   assert.equal(h.emitted.some(item => item.event === 'friendsUpdate'), false);
 
   h.socket.user = { uid: 'authenticated-late', banned: false };
-  await h.socket.clientEmit('userAuthenticated');
+  assert.equal(typeof h.socket.onUserAuthenticated, 'function');
+  await h.socket.onUserAuthenticated();
 
   assert.equal(h.emitted.some(item => item.event === 'friendsUpdate'), true);
+});
+
+test('core dispara callback interno e emite confirmação após preencher socket.user', () => {
+  const source = fs.readFileSync(require.resolve('../server/socketHandler-core'), 'utf8');
+  const userAssignment = source.indexOf('socket.user={uid:decodedToken.uid');
+  const presenceHook = source.indexOf('socket.onUserAuthenticated?.();', userAssignment);
+  const clientEvent = source.indexOf("socket.emit('userAuthenticated');", userAssignment);
+
+  assert.ok(userAssignment >= 0, 'socket.user deve ser preenchido');
+  assert.ok(presenceHook > userAssignment, 'presença deve ser sinalizada depois do preenchimento');
+  assert.ok(clientEvent > presenceHook, 'evento de confirmação deve ser emitido depois do callback interno');
 });
