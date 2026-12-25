@@ -15,7 +15,7 @@
  width:clamp(54px,5.2vw,82px)!important;height:clamp(80px,7.7vw,120px)!important;
  flex:0 0 auto!important;margin-left:clamp(-22px,-1.35vw,-12px)!important;
  border:2px solid #f8f5ed!important;border-radius:8px!important;
- background:#a91d25 url("/img/carta-copag-vermelha.png") center/cover no-repeat!important;
+ background:#a91d25 url("/docs/fundo.png?v=1") center/cover no-repeat!important;
  box-shadow:0 7px 15px rgba(0,0,0,.46),0 1px 2px rgba(0,0,0,.3)!important;
 }
 #gameWrapper:not(.game-hidden) #hand1 .carta:first-child,
@@ -42,7 +42,7 @@
 #gameWrapper:not(.game-hidden) #mao .playerCard:hover,
 #gameWrapper:not(.game-hidden) #mao .playerCard.carta-selecionada{z-index:5!important;transform:translateY(-20px) rotate(0) scale(1.035)!important}
 #gameWrapper:not(.game-hidden) .carta.virada{
- background:#a91d25 url("/img/carta-copag-vermelha.png") center/cover no-repeat!important;
+ background:#a91d25 url("/docs/fundo.png?v=1") center/cover no-repeat!important;
  border:2px solid #f8f5ed!important;border-radius:inherit!important;
  box-shadow:0 7px 15px rgba(0,0,0,.46)!important
 }
@@ -150,4 +150,4 @@
 /* Faces e costas das cartas usam os PNGs originais, sem filtros ou redesenho. */
 #gameWrapper:not(.game-hidden) .carta-face-asset{background:transparent!important}
 #gameWrapper:not(.game-hidden) .carta-face-asset .card-asset-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;user-select:none;-webkit-user-drag:none}
-#gameWrapper:not(.game-hidden) .carta.virada{background-image:url("/assets/mesa-truco/carta_costas_individual.png")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important}
+#gameWrapper:not(.game-hidden) .carta.virada{background-image:url("/docs/fundo.png?v=1")!important;background-position:center!important;background-repeat:no-repeat!important;background-size:100% 100%!important}
