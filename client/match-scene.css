@@ -188,3 +188,6 @@
  .avisoOrientacao{display:flex}
 }
 @media(prefers-reduced-motion:reduce){#mao .playerCard,.game-button{transition:none}}
+
+/* Timer único do HUD; mantém compatibilidade com os seletores legados. */
+#cronometro,.cronometro{position:absolute!important;z-index:46!important;left:50%!important;top:calc(var(--tm-safe-t,0px) + 12px)!important;transform:translateX(-50%)!important;width:96px!important;height:96px!important;min-width:96px!important;min-height:96px!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:50%!important;background:rgba(5,15,10,.86)!important;border:2px solid var(--scene-gold,#d8b65a)!important;color:#fff!important;box-shadow:0 5px 16px rgba(0,0,0,.5)!important;}
