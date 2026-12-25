@@ -1389,21 +1389,23 @@ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
 }
 
 
-/* Correção autoritativa das cartas ocultas: sem moldura externa, inclusive na mão coberta. */
-#gameWrapper:not(.game-hidden) .carta.virada,
+/* Camada definitiva: o verso é a própria imagem, sem moldura CSS adicional.
+   Este arquivo é o último importado por style.css. */
+#gameWrapper:not(.game-hidden) #hand1 .carta.virada,
+#gameWrapper:not(.game-hidden) #hand2 .carta.virada,
+#gameWrapper:not(.game-hidden) #hand3 .carta.virada,
 #gameWrapper:not(.game-hidden) .botHand>.carta.virada,
-#gameWrapper:not(.game-hidden) #hand1>.carta.virada,
-#gameWrapper:not(.game-hidden) #hand2>.carta.virada,
-#gameWrapper:not(.game-hidden) #hand3>.carta.virada,
-#gameWrapper:not(.game-hidden) #mesaCartas .cartaMesa>.carta.virada,
-#gameWrapper:not(.game-hidden) #mao>.playerCard.virada,
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa>.carta.virada,
 #gameWrapper:not(.game-hidden) #mao>.playerCard.virada>.carta.virada{
+ display:block!important;
  box-sizing:border-box!important;
+ height:auto!important;
+ min-height:0!important;
  padding:0!important;
  border:0!important;
  outline:0!important;
  background-color:transparent!important;
- background-image:url("/docs/fundo.png?v=3")!important;
+ background-image:url("/assets/mesa-truco/carta_costas_individual.png?v=1")!important;
  background-position:center!important;
  background-repeat:no-repeat!important;
  background-size:100% 100%!important;
@@ -1411,22 +1413,46 @@ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
  border-radius:8px!important;
  overflow:hidden!important;
  box-shadow:none!important;
+ filter:none!important;
 }
-#gameWrapper:not(.game-hidden) #mao>.playerCard.virada{
- background-image:none!important;
+#gameWrapper:not(.game-hidden) #mao>.playerCard.virada,
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa:has(>.carta.virada){
+ box-sizing:border-box!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:0!important;
+ border:0!important;
+ outline:0!important;
  background-color:transparent!important;
- border:0!important;outline:0!important;padding:0!important;
- box-shadow:none!important;border-radius:8px!important;overflow:hidden!important;
+ background-image:none!important;
+ border-radius:8px!important;
+ overflow:hidden!important;
+ box-shadow:none!important;
+ aspect-ratio:111/158!important;
 }
-#gameWrapper:not(.game-hidden) #mao>.playerCard.virada>.carta.virada{
- position:absolute!important;inset:0!important;
- display:block!important;width:100%!important;height:100%!important;
- min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
- margin:0!important;flex:none!important;
+#gameWrapper:not(.game-hidden) #mao>.playerCard.virada>.carta.virada,
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa>.carta.virada{
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-width:none!important;
+ max-height:none!important;
+ margin:0!important;
+ flex:none!important;
+ border:0!important;
+ outline:0!important;
+ padding:0!important;
+ border-radius:8px!important;
+ background-color:transparent!important;
+ background-size:100% 100%!important;
+ box-shadow:none!important;
 }
 
-/* HUD real fora do gameWrapper: coordenadas fixas da viewport, sem herdar
-   transforms, alinhamentos laterais ou regras responsivas antigas. */
+/* HUD único da partida: fora do gameWrapper e preso à viewport. */
 .top-left-hud{
  display:none;
  position:fixed!important;
@@ -1435,10 +1461,12 @@ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
  flex-direction:column!important;
  align-items:flex-start!important;
  gap:10px!important;
- z-index:50!important;
+ z-index:60!important;
  pointer-events:none!important;
- margin:0!important;padding:0!important;
- width:max-content!important;height:auto!important;
+ margin:0!important;
+ padding:0!important;
+ width:max-content!important;
+ height:auto!important;
  transform:none!important;
 }
 body:has(#gameWrapper:not(.game-hidden))>.top-left-hud,
@@ -1447,25 +1475,24 @@ body:has(#gameWrapper:not(.game-hidden)) .top-left-hud{
 }
 .top-left-hud>.match-brand-logo{
  display:block!important;
+ position:static!important;
  width:230px!important;
  max-width:230px!important;
  height:auto!important;
  max-height:none!important;
  margin:0!important;
  padding:0!important;
- position:static!important;
- inset:auto!important;
  transform:none!important;
  object-fit:contain!important;
  object-position:left top!important;
  border:0!important;
+ outline:0!important;
  background:transparent!important;
  box-shadow:none!important;
 }
 .top-left-hud>#painelHistorico{
  position:static!important;
  inset:auto!important;
- left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
  margin:0!important;
  padding:6px 9px!important;
  transform:none!important;
@@ -1477,39 +1504,27 @@ body:has(#gameWrapper:not(.game-hidden)) .top-left-hud{
  align-items:flex-start!important;
  justify-content:flex-start!important;
  gap:6px!important;
- z-index:50!important;
+ z-index:60!important;
  pointer-events:none!important;
 }
-.top-left-hud>#painelHistorico #infoRodada{
- display:flex!important;flex-direction:row!important;align-items:center!important;
- gap:6px!important;white-space:nowrap!important;
-}
 .top-left-hud>#painelHistorico #historicoRodadas{
- display:flex!important;flex-direction:row!important;align-items:center!important;
- gap:6px!important;margin:0!important;
+ display:flex!important;
+ flex-direction:row!important;
+ align-items:center!important;
+ gap:6px!important;
+ margin:0!important;
 }
 .top-left-hud>#painelHistorico .bolinha-rodada{
- width:10px!important;height:10px!important;flex:0 0 10px!important;
+ width:10px!important;
+ height:10px!important;
+ flex:0 0 10px!important;
 }
 body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
  position:fixed!important;
  top:18px!important;
- left:270px!important;
+ left:265px!important;
  right:auto!important;
  bottom:auto!important;
  transform:none!important;
- z-index:81!important;
-}
-body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
- top:50%!important;
- left:44px!important;
- right:auto!important;
- transform:translateY(-50%)!important;
-}
-@media(max-width:700px){
- .top-left-hud{top:14px!important;left:18px!important;gap:8px!important}
- .top-left-hud>.match-brand-logo{width:min(230px,54vw)!important;max-width:min(230px,54vw)!important}
- body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
-  top:18px!important;left:auto!important;right:8px!important;
- }
+ z-index:61!important;
 }
