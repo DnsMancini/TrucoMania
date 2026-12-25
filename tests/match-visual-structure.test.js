@@ -52,7 +52,7 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
 
 test('costas dos bots usam um único verso padronizado sem rotação embutida', () => {
   const css = read('client/match-card-standard.css');
-  assert.match(css, /\.carta\.virada\{[\s\S]*carta_costas_individual\.png[\s\S]*background-size:100% 100%!important/);
+  assert.match(css, /\.carta\.virada\{[\s\S]*fundo\.png[\s\S]*background-size:100% 100%!important/);
   assert.match(css, /aspect-ratio:var\(--tm-card-ratio\)!important/);
   assert.match(css, /#hand1[\s\S]*#hand2[\s\S]*#hand3/);
   assert.doesNotMatch(css, /rotate\(90deg\)/);
@@ -98,7 +98,7 @@ test('todas as faces usam componente procedural e descartam recortes inconsisten
  assert.match(css,/--tm-card-paper:#fbf8ef/);
  assert.match(css,/--tm-card-red:#bd202b/);
  assert.match(css,/--tm-card-black:#151515/);
- assert.match(css,/carta_costas_individual\.png/);
+ assert.match(css,/fundo\.png/);
 });
 
 test('camada de palco não oculta mais os elementos da partida', () => {
@@ -315,4 +315,21 @@ test('logo fica alinhado ao código da sala e painel de rodada reaparece abaixo 
  assert.match(html,/id="painelHistorico"[\s\S]*id="infoRodada"[\s\S]*id="historicoRodadas"[\s\S]*bolinha-rodada[\s\S]*bolinha-rodada[\s\S]*bolinha-rodada/);
  assert.match(style,/match-card-standard\.css\?v=29/);
  assert.match(html,/style\.css\?v=54/);
+});
+
+
+test('verso oficial docs/fundo.png é usado em bots e cartas ocultas com proporção idêntica às cartas da mesa',()=>{
+ const standard=read('client/match-card-standard.css'),stage=read('client/card-stage.css'),scene=read('client/match-scene.css'),style=read('client/style.css'),html=read('client/index.html'),game=read('client/game.js'),table=read('client/game/table.js');
+ assert.match(standard,/background-image:url\("\/docs\/fundo\.png\?v=1"\)!important/);
+ assert.match(standard,/aspect-ratio:111\/158!important/);
+ assert.match(standard,/width:var\(--tm-table-card-w\)!important/);
+ assert.match(standard,/height:var\(--tm-table-card-h\)!important/);
+ assert.match(standard,/border-radius:8px!important/);
+ assert.match(standard,/overflow:hidden!important/);
+ for(const id of ['#hand1','#hand2','#hand3']) assert.ok(standard.includes(id));
+ assert.match(game,/function renderOpponentHand\(el,count\)/);
+ assert.match(table,/new Set|classList/);
+ assert.doesNotMatch(stage+scene+standard,/carta_costas_individual\.png|carta-copag-vermelha\.png/);
+ assert.match(style,/match-card-standard\.css\?v=30/);
+ assert.match(html,/style\.css\?v=55/);
 });
