@@ -839,7 +839,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) .game-button-correr{right:calc(50% - clamp(220px,18vw,300px))!important;left:auto!important;bottom:calc(var(--tm-safe-b) + 112px)!important;top:auto!important;transform:translateX(50%)!important;z-index:45!important;}
  #gameWrapper:not(.game-hidden) #painelEventosPartida{left:auto!important;right:16px!important;top:calc(12px + 150px)!important;bottom:auto!important;width:clamp(260px,20vw,320px)!important;max-width:320px!important;max-height:24vh!important;z-index:38!important;}
  #gameWrapper:not(.game-hidden) #painelEventosPartida.eventos-abertos{max-height:38vh!important;}
- #gameWrapper:not(.game-hidden) #p0{left:50%!important;right:auto!important;bottom:calc(var(--tm-safe-b) + 205px)!important;top:auto!important;transform:translateX(-50%)!important;}
+ #gameWrapper:not(.game-hidden) #p0{display:none!important;}
  #gameWrapper:not(.game-hidden) #mao{left:50%!important;right:auto!important;bottom:calc(var(--tm-safe-b) + 10px)!important;top:auto!important;transform:translateX(-50%)!important;gap:clamp(8px,1vw,18px)!important;}
  #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(88px,7vw,120px)!important;height:calc(clamp(88px,7vw,120px)*88/63)!important;}
  #gameWrapper:not(.game-hidden) #myTurnBadge{position:absolute;left:50%;bottom:calc(var(--tm-safe-b) + 205px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:53;pointer-events:none;color:#fff;font-weight:800;text-shadow:0 2px 4px #000;}
