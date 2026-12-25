@@ -271,6 +271,7 @@
     const card = cardFrom(event.target);
     if (!card) return;
     if (gesture?.timer) clearTimeout(gesture.timer);
+    try { card.setPointerCapture(event.pointerId); } catch (_) {}
     gesture = {
       card,
       startX: event.clientX,
@@ -290,7 +291,7 @@
     if (Math.abs(event.clientX - gesture.startX) > 12 || Math.abs(event.clientY - gesture.startY) > 12) {
       gesture.moved = true;
       clearTimeout(gesture.timer);
-      if (gesture.card.classList.contains('carta-selecionada') && playerCanPlay()) {
+      if (playerCanPlay()) {
         dragCard = gesture.card;
         dragCard.classList.add('carta-arrastando');
       }
