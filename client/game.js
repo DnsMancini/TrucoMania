@@ -84,7 +84,18 @@ function cartaValida(card){return Boolean(card&&typeof card==='object'&&!Array.i
 function assertCartaValida(card,source='renderer'){if(!cartaValida(card)){const error=new TypeError('[TrucoMania] Carta inválida antes da renderização ('+source+'): '+JSON.stringify(card));console.error(error.message,{source,card,rank:card?.rank,naipe:card?.suit});throw error;}return card;}
 function CartaProcedural(card,opts={}){
  assertCartaValida(card,'CartaProcedural');const rank=card.rank,suit=card.suit;const corClasse=(suit==='copas'||suit==='ouros')?'naipe-vermelho':'naipe-preto';const suitArt=suitArtwork(suit),court=courtCardIllustration(rank);if(!suitArt||!suitArt.includes('<svg')||(!suitArt.includes('<path')&&!suitArt.includes('<circle')))throw new Error('[TrucoMania] Arte SVG ausente para naipe '+suit);if(['Q','J','K'].includes(rank)&&(!court||!court.includes('<svg')))throw new Error('[TrucoMania] Arte de figura ausente para rank '+rank);const center=court?'<div class="carta-court-art">'+court+'</div>':'<div class="carta-center-suit">'+suitArt+'</div>';const extraClass=opts.className?' '+String(opts.className):'';const symbol={paus:'♣',copas:'♥',espadas:'♠',ouros:'♦'}[suit];return '<div class="carta-face '+corClasse+extraClass+'"><div class="carta-corner top-left"><span class="carta-rank">'+rank+'</span><span class="carta-corner-suit">'+suitArt+'</span><span class="carta-corner-symbol">'+symbol+'</span></div>'+center+'</div>';}
-function createCardHTML(card){return CartaProcedural(assertCartaValida(card,'createCardHTML'));}
+function CartaSprite(card){
+ assertCartaValida(card,'CartaSprite');
+ const sheet=window.TRUCOMANIA_ASSETS?.CARD_SPRITE;
+ if(!sheet)throw new Error('[TrucoMania] Sprite sheet do baralho não carregado.');
+ const col=TRUCOMANIA_ASSETS.DECK_RANKS.indexOf(card.rank);
+ const row=sheet.suitRows[card.suit];
+ if(col<0||!Number.isInteger(row))throw new TypeError('[TrucoMania] Posição de sprite inválida: '+card.rank+'/'+card.suit);
+ const x=((sheet.originX+sheet.columnStep*col)/(sheet.width-sheet.cardWidth))*100;
+ const y=((sheet.originY+sheet.rowStep*row)/(sheet.height-sheet.cardHeight))*100;
+ return '<div class="carta-face carta-sprite" role="img" aria-label="'+card.rank+' de '+card.suit+'" style="--sprite-x:'+x.toFixed(4)+'%;--sprite-y:'+y.toFixed(4)+'%"></div>';
+}
+function createCardHTML(card){return CartaSprite(assertCartaValida(card,'createCardHTML'));}
 createBtn.onclick=()=>{const name=getPlayerName();const options={visibility:roomVisibilityEl?.value||'public',fillWithBots:roomFillBotsEl?roomFillBotsEl.checked:true};socket.emit('createRoom',{playerName:name,options},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});};
 function joinRoomFromList(code){const name=getPlayerName();socket.emit('joinRoom',{roomCode:code,playerName:name},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});}
 if(joinCodeBtn)joinCodeBtn.onclick=()=>{const code=roomCodeInput?.value.trim().toUpperCase();if(!code)return alert('Informe o código da sala.');joinRoomFromList(code);};
