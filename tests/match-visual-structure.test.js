@@ -50,13 +50,22 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) #mao\s*\{/);
 });
 
-test('costas dos bots usam um único verso padronizado sem rotação embutida', () => {
+test('verso padronizado dos bots mantém as rotações de leque medidas para cada posição', () => {
   const css = read('client/match-card-standard.css');
   assert.match(css, /\.carta\.virada\{[\s\S]*fundo\.png[\s\S]*background-size:100% 100%!important/);
   assert.match(css, /aspect-ratio:var\(--tm-card-ratio\)!important/);
   assert.match(css, /#hand1[\s\S]*#hand2[\s\S]*#hand3/);
-  assert.doesNotMatch(css, /rotate\(90deg\)/);
-  assert.match(css, /nth-child\(3\)[\s\S]*rotate\(3deg\)/);
+  assert.match(css, /#hand1 \.carta:nth-child\(1\)[\s\S]*rotate\(78deg\)/);
+  assert.match(css, /#hand1 \.carta:nth-child\(2\)[\s\S]*rotate\(90deg\)/);
+  assert.match(css, /#hand1 \.carta:nth-child\(3\)[\s\S]*rotate\(102deg\)/);
+  assert.match(css, /#hand3 \.carta:nth-child\(1\)[\s\S]*rotate\(-78deg\)/);
+  assert.match(css, /#hand3 \.carta:nth-child\(2\)[\s\S]*rotate\(-90deg\)/);
+  assert.match(css, /#hand3 \.carta:nth-child\(3\)[\s\S]*rotate\(-102deg\)/);
+  assert.match(css, /#hand2 \.carta:nth-child\(1\)[\s\S]*rotate\(-10deg\)/);
+  assert.match(css, /#hand2 \.carta:nth-child\(3\)[\s\S]*rotate\(10deg\)/);
+  assert.match(css, /#p2\{top:2\.2vh!important;left:50vw!important/);
+  assert.match(css, /#hand2\{[\s\S]*top:15\.8vh!important/);
+  assert.match(css, /@media \(max-width:700px\)[\s\S]*#hand1\{left:18vw!important\}[\s\S]*#hand3\{right:18vw!important\}[\s\S]*margin-top:-20px!important/);
 });
 
 test('layout reposiciona os elementos em faixas distintas nas duas orientações', () => {
