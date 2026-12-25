@@ -993,8 +993,8 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  overflow:hidden!important;border-radius:8px!important;
 }
 
-/* Baralho oficial 4x10: recorte do sprite sheet docs/cartas baralho.png (1280x752).
-   A posição é calculada em CartaSprite conforme a linha do naipe e a coluna do valor. */
+/* Baralho oficial 4x10: sprite sheet medido em 1376x768; células 111x158.
+   CartaSprite calcula a posição usando OFFSET_X/Y e STEP_X/Y medidos. */
 #gameWrapper:not(.game-hidden) .carta-face.carta-sprite{
  position:absolute!important;inset:0!important;display:block!important;
  width:auto!important;height:auto!important;box-sizing:border-box!important;
@@ -1002,16 +1002,15 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  background-color:transparent!important;
  background-image:url("/docs/cartas%20baralho.png?v=1")!important;
  background-repeat:no-repeat!important;
- /* Zoom uniforme de 5% (1280x752 -> 1200% x 493.5%); o cálculo JS
-    reposiciona o centro da célula para preservar o alinhamento horizontal e vertical. */
- background-size:1142.857143% 470%!important;
+ /* Escala exata do sprite sheet em relação à célula de 111x158. */
+ background-size:calc(100% * 1376 / 111) calc(100% * 768 / 158)!important;
  background-position:var(--sprite-x) var(--sprite-y)!important;
  background-origin:border-box!important;background-clip:border-box!important;
  color:transparent!important;
 }
 #gameWrapper:not(.game-hidden) #vira .carta-face.carta-sprite{inset:0!important;border-radius:5px!important}
 #gameWrapper:not(.game-hidden) .cartaMesa .carta-face.carta-sprite{inset:0!important;border-radius:5px!important}
-#gameWrapper:not(.game-hidden) #mao .playerCard{aspect-ratio:112/160!important}
+#gameWrapper:not(.game-hidden) #mao .playerCard{aspect-ratio:111/158!important}
 #gameWrapper:not(.game-hidden) .cartaMesa{aspect-ratio:112/160!important}
 #gameWrapper:not(.game-hidden) #vira{aspect-ratio:112/160!important}
 
