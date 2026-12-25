@@ -988,19 +988,21 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 /* Baralho oficial 4x10: recorte do sprite sheet docs/cartas baralho.png (1360x756).
    A posição é calculada em CartaSprite conforme a linha do naipe e a coluna do valor. */
 #gameWrapper:not(.game-hidden) .carta-face.carta-sprite{
- position:absolute!important;inset:1.5px!important;display:block!important;
+ position:absolute!important;inset:0!important;display:block!important;
  width:auto!important;height:auto!important;box-sizing:border-box!important;
- overflow:hidden!important;border:0!important;border-radius:7px!important;
+ overflow:hidden!important;border:0!important;border-radius:6px!important;
  background-color:transparent!important;
  background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png")!important;
  background-repeat:no-repeat!important;
- background-size:1214.285714% 472.5%!important;
+ /* Escala uniforme: 1360px da folha para 112px da célula. A altura fica automática
+    para preservar a proporção nativa e impedir deriva entre X e Y. */
+ background-size:1214.285714% auto!important;
  background-position:var(--sprite-x) var(--sprite-y)!important;
  background-origin:border-box!important;background-clip:border-box!important;
  color:transparent!important;
 }
-#gameWrapper:not(.game-hidden) #vira .carta-face.carta-sprite{inset:3px!important;border-radius:6px!important}
-#gameWrapper:not(.game-hidden) .cartaMesa .carta-face.carta-sprite{inset:1.5px!important;border-radius:6px!important}
+#gameWrapper:not(.game-hidden) #vira .carta-face.carta-sprite{inset:0!important;border-radius:5px!important}
+#gameWrapper:not(.game-hidden) .cartaMesa .carta-face.carta-sprite{inset:0!important;border-radius:5px!important}
 #gameWrapper:not(.game-hidden) #mao .playerCard{aspect-ratio:112/160!important}
 #gameWrapper:not(.game-hidden) .cartaMesa{aspect-ratio:112/160!important}
 #gameWrapper:not(.game-hidden) #vira{aspect-ratio:112/160!important}
