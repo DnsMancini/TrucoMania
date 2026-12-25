@@ -1004,7 +1004,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  background-repeat:no-repeat!important;
  /* Zoom uniforme de 5% (1280x752 -> 1200% x 493.5%); o cálculo JS
     reposiciona o centro da célula para preservar o alinhamento horizontal e vertical. */
- background-size:1200% 493.5%!important;
+ background-size:1142.857143% 470%!important;
  background-position:var(--sprite-x) var(--sprite-y)!important;
  background-origin:border-box!important;background-clip:border-box!important;
  color:transparent!important;
@@ -1077,7 +1077,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   position:fixed!important;
   left:calc(var(--tm-safe-l, 0px) + 16px)!important;
   top:calc(var(--tm-safe-t, 0px) + 10px)!important;
-  width:clamp(128px, 13vw, 190px)!important;
+  width:clamp(190px, 18vw, 260px)!important;
   max-width:34vw!important;
   height:auto!important;
   margin:0!important;
@@ -1111,17 +1111,17 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   #gameWrapper:not(.game-hidden) .match-brand{
     left:calc(var(--tm-safe-l, 0px) + 8px)!important;
     top:calc(var(--tm-safe-t, 0px) + 5px)!important;
-    width:clamp(104px, 27vw, 132px)!important;
+    width:clamp(180px, 42vw, 205px)!important;
     max-width:38vw!important;
   }
-  #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:48px!important}
+  #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:64px!important}
 }
 
 
 #gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:112/160!important;}
 /* Composição do topo e etiqueta independente da Vira: última camada responsiva. */
 #gameWrapper:not(.game-hidden) .match-brand{
- width:clamp(220px,17vw,250px)!important;max-width:30vw!important;
+ width:clamp(240px,19vw,280px)!important;max-width:42vw!important;
 }
 #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:98px!important}
 #gameWrapper:not(.game-hidden) #painelHistorico{z-index:42!important}
@@ -1154,8 +1154,8 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 }
 #gameWrapper:not(.game-hidden) #viraLabel.oculto{display:none!important}
 @media(max-width:700px){
- #gameWrapper:not(.game-hidden) .match-brand{width:clamp(104px,27vw,132px)!important;max-width:38vw!important}
- #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:48px!important}
+ #gameWrapper:not(.game-hidden) .match-brand{width:clamp(180px,42vw,205px)!important;max-width:46vw!important}
+ #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:64px!important}
  body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
   left:auto!important;right:calc(var(--tm-safe-r) + 8px)!important;
   top:calc(var(--tm-safe-t) + 6px)!important;
