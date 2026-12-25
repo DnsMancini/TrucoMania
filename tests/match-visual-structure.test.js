@@ -249,7 +249,7 @@ test('sprite sheet usa células reais com margens e gaps calibrados e escala uni
  assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);
  assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);
  assert.doesNotMatch(game,/const zoom=/); assert.match(game,/sheet\.width-sheet\.cardWidth/);
- assert.match(game,/sheet\.cardHeight\+sheet\.rowGap\)\*row\+\(sheet\.cardHeight-visibleHeight\)\/2/);
+  assert.match(game,/sheet\\.height-sheet\\.cardHeight/);
  assert.match(css,/background-size:1142.857143% 470%!important/);
  assert.match(css,/\.carta-face\.carta-sprite\{[\s\S]*inset:0!important/);
  assert.match(css,/#vira \.carta-face\.carta-sprite\{inset:0!important/);
