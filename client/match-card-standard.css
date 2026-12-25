@@ -1705,3 +1705,50 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   width:30px!important;height:30px!important;flex:0 0 30px!important;
  }
 }
+
+/* Posicionamento medido pixel a pixel das mãos dos bots e avatar parceiro. */
+@media (min-width: 701px) {
+ #gameWrapper:not(.game-hidden) #hand1 {
+  position:fixed!important;left:14.3vw!important;right:auto!important;top:50vh!important;
+  transform:translate(-50%,-50%)!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;z-index:42!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand3 {
+  position:fixed!important;right:14.3vw!important;left:auto!important;top:50vh!important;
+  transform:translate(50%,-50%)!important;display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;z-index:42!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand1 .carta,
+ #gameWrapper:not(.game-hidden) #hand3 .carta {
+  width:clamp(46px,4.1vw,66px)!important;height:auto!important;aspect-ratio:111/158!important;
+  margin:0!important;margin-top:-28px!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand1 .carta:first-child,
+ #gameWrapper:not(.game-hidden) #hand3 .carta:first-child{margin-top:0!important}
+ #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(1){transform:rotate(78deg)!important;transform-origin:center center!important}
+ #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(2){transform:rotate(90deg)!important;transform-origin:center center!important}
+ #gameWrapper:not(.game-hidden) #hand1 .carta:nth-child(3){transform:rotate(102deg)!important;transform-origin:center center!important}
+ #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(1){transform:rotate(-78deg)!important;transform-origin:center center!important}
+ #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(2){transform:rotate(-90deg)!important;transform-origin:center center!important}
+ #gameWrapper:not(.game-hidden) #hand3 .carta:nth-child(3){transform:rotate(-102deg)!important;transform-origin:center center!important}
+ #gameWrapper:not(.game-hidden) #p2{top:2.2vh!important;left:50vw!important;right:auto!important;transform:translateX(-50%)!important;z-index:48!important}
+ #gameWrapper:not(.game-hidden) #hand2 {
+  position:fixed!important;left:50vw!important;right:auto!important;top:15.8vh!important;
+  transform:translate(-50%,-50%)!important;display:flex!important;flex-direction:row!important;
+  align-items:center!important;justify-content:center!important;z-index:42!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand2 .carta {
+  width:clamp(46px,4.1vw,66px)!important;height:auto!important;aspect-ratio:111/158!important;
+  margin:0!important;margin-left:-16px!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand2 .carta:first-child{margin-left:0!important}
+ #gameWrapper:not(.game-hidden) #hand2 .carta:nth-child(1){transform:rotate(-10deg) translateY(3px)!important}
+ #gameWrapper:not(.game-hidden) #hand2 .carta:nth-child(2){transform:rotate(0deg)!important}
+ #gameWrapper:not(.game-hidden) #hand2 .carta:nth-child(3){transform:rotate(10deg) translateY(3px)!important}
+}
+@media (max-width:700px) {
+ #gameWrapper:not(.game-hidden) #hand1{left:18vw!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:18vw!important}
+ #gameWrapper:not(.game-hidden) #hand1 .carta,
+ #gameWrapper:not(.game-hidden) #hand3 .carta{margin-top:-20px!important}
+}
