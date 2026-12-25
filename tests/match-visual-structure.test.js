@@ -194,14 +194,14 @@ test('renderer procedural inclui arte para todos os naipes e rank de truco',()=>
 test('badge TRUCO e timer recebem faixa HUD e estilo integrado',()=>{
  const css=read('client/match-card-standard.css');
  assert.match(css,/#betResponsePanel[\s\S]*top:calc\(var\(--tm-safe-t\) \+ 105px\)/);
- assert.match(css,/#cronometro[\s\S]*background:rgba\(5,15,10,.86\)!important/);
+ assert.match(css,/#cronometro[\s\S]*background:radial-gradient\(circle at 35% 25%,#3a403d,#080b09 72%\)!important/);
  assert.match(css,/#p2 \.name\{transform:translateY\(-10px\)!important\}/);
 });
 
 test('renderer da mesa rejeita HTML sem rank e naipe e usa verso',()=>{const table=read('client/game/table.js');assert.match(table,/face\.includes\('carta-sprite'\)/);assert.match(table,/face\.includes\('--sprite-x:'\)/);assert.match(table,/face\.includes\('--sprite-y:'\)/);assert.match(table,/FACE AUSENTE/);});
 test('baralho de 40 cartas lista dez ranks e quatro naipes no catálogo',()=>{const assets=read('client/card-assets.js');assert.match(assets,/DECK_RANKS=Object\.freeze\(\['4','5','6','7','Q','J','K','A','2','3'\]\)/);assert.match(assets,/CARD_ASSETS=Object\.freeze/);});
 test('mãos dos bots são renderizadas a partir da contagem restante',()=>{const game=read('client/game.js');assert.match(game,/opponentCardsRemaining=\[3,3,3,3\]/);assert.match(game,/function renderOpponentHand\(el,count\)/);assert.match(game,/opponentCardsRemaining\[player\]=Math\.max\(0,/);assert.match(game,/renderOpponentHand\(handEl,opponentCardsRemaining\[player\]\)/);});
-test('timer mobile fica no HUD acima da mesa',()=>{const css=read('client/match-card-standard.css'),mobile=read('client/match-responsive-mobile.css');assert.match(css,/#cronometro[\s\S]*96px/);assert.match(mobile,/#cronometro[\s\S]*96px/);});
+test('timer mobile fica no HUD acima da mesa',()=>{const css=read('client/match-card-standard.css'),mobile=read('client/match-responsive-mobile.css');assert.match(css,/#cronometro[\s\S]*width:clamp\(72px,7vw,112px\)!important/);assert.match(mobile,/#cronometro[\s\S]*width:30px!important;height:30px!important/);});
 
 test('renderer real valida 40 faces com rank, naipe e SVG visível',()=>{const vm=require('node:vm'),game=read('client/game.js');const between=(a,b)=>game.slice(game.indexOf(a),game.indexOf(b,game.indexOf(a)));const valid=between('const TRUCO_RANKS=','function CartaProcedural');const suit=between('function suitArtwork','const TRUCO_RANKS=');const court=between('function courtCardIllustration','function suitArtwork');const render=between('function CartaProcedural','function createCardHTML');assert.ok(valid&&suit&&court&&render);const ctx={console,Object,String,TypeError,Error};vm.createContext(ctx);vm.runInContext(valid+'\n'+suit+'\n'+court+'\n'+render,ctx);const ranks=['4','5','6','7','Q','J','K','A','2','3'],suits=['paus','copas','espadas','ouros'];let count=0;for(const rank of ranks)for(const suit of suits){const html=ctx.CartaProcedural({rank,suit});assert.ok(html.includes('>'+rank+'</span>'));assert.match(html,/carta-corner-suit/);assert.match(html,/carta-corner-symbol/);assert.match(html,/<svg/);assert.match(html,/(<path|<circle)/);assert.ok(!html.includes('INDISP.'));count++;}assert.equal(count,40);assert.throws(()=>ctx.CartaProcedural({rank:null,suit:'copas'}),/Carta inválida/);assert.throws(()=>ctx.CartaProcedural({rank:'4',suit:undefined}),/Carta inválida/);});
 test('carta inválida na mão não é convertida silenciosamente em verso',()=>{const game=read('client/game.js');assert.match(game,/assertCartaValida\(c,'mão do jogador'\)/);assert.match(game,/carta-render-error/);assert.doesNotMatch(game,/assertCartaValida\\(c,'mão do jogador'\\)/);});
@@ -213,7 +213,7 @@ test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas três �
  assert.match(assets,/width:1360,height:756,cardWidth:112,cardHeight:160/);
  assert.match(assets,/suitRows:Object\.freeze\(\{ouros:0,espadas:1,copas:2,paus:3\}\)/);
  assert.match(game,/function CartaSprite\(card\)/);
- assert.match(game,/background-position/);
+ assert.match(game,/--sprite-x:/);assert.match(game,/--sprite-y:/);
  assert.match(game,/function createCardHTML\(card\)\{return CartaSprite/);
  assert.match(css,/background-size:1214\.285714% 472\.5%!important/);
  assert.match(css,/background-position:var\(--sprite-x\) var\(--sprite-y\)!important/);
@@ -229,7 +229,7 @@ test('sprite sheet mapeia os 40 pares na coluna e linha corretas',()=>{
  const valid=between('const TRUCO_RANKS=','function CartaProcedural');
  const sprite=between('function CartaSprite','function createCardHTML');
  vm.createContext(ctx);vm.runInContext(valid+'\n'+sprite,ctx);
- for(const [row,suit] of Object.entries(rows)) for(let col=0;col<ranks.length;col++){
+ for(const [suit,row] of Object.entries(rows)) for(let col=0;col<ranks.length;col++){
   const html=ctx.CartaSprite({rank:ranks[col],suit});
   assert.ok(html.includes('aria-label="'+ranks[col]+' de '+suit+'"'));
   assert.ok(html.includes('--sprite-x:'));
