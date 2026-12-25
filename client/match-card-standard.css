@@ -1596,3 +1596,69 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa:has(>.carta.virada){
  border:none!important;padding:0!important;outline:none!important;background:transparent!important;box-shadow:none!important;
 }
+
+
+/* Correção definitiva: verso com contorno vetorial e padrão ampliado internamente. */
+#gameWrapper:not(.game-hidden) .carta.virada,
+#gameWrapper:not(.game-hidden) #mao > .playerCard.virada,
+#gameWrapper:not(.game-hidden) #hand1 .carta,
+#gameWrapper:not(.game-hidden) #hand2 .carta,
+#gameWrapper:not(.game-hidden) #hand3 .carta,
+#gameWrapper:not(.game-hidden) #mesaCartas .carta.virada {
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 2.5px solid #f7f3e8 !important;
+  outline: none !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background-color: #9e1922 !important;
+  background-image: url("/docs/fundo.png?v=4") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 112% 112% !important;
+}
+
+/* Um único contorno externo nos wrappers compostos da mão e da mesa. */
+#gameWrapper:not(.game-hidden) #mao > .playerCard.virada > .carta.virada {
+  border: 0 !important;
+  border-radius: 6px !important;
+  background-color: #9e1922 !important;
+  background-image: url("/docs/fundo.png?v=4") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 112% 112% !important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa > .carta.virada {
+  border: 2.5px solid #f7f3e8 !important;
+  background-color: #9e1922 !important;
+  background-image: url("/docs/fundo.png?v=4") !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: 112% 112% !important;
+}
+
+/* Marca e rodada em elementos independentes: sobrescreve também regras responsivas antigas. */
+#gameWrapper:not(.game-hidden) .match-brand {
+  position: fixed !important;
+  top: 12px !important;
+  left: 18px !important;
+  width: 240px !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  z-index: 65 !important;
+}
+#gameWrapper:not(.game-hidden) #painelHistorico {
+  position: fixed !important;
+  top: 125px !important;
+  left: 18px !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: max-content !important;
+  max-width: min(275px, 55vw) !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 66 !important;
+}
