@@ -322,7 +322,7 @@ test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas
  assert.match(finalCss,/background-size:\s*112% 112%\s*!important/);
  assert.match(finalCss,/background-color:\s*#9e1922\s*!important/);
  assert.match(finalCss,/#mao > \.playerCard\.virada > \.carta\.virada\s*\{[\s\S]*border:\s*0\s*!important/);
- assert.match(finalCss,/#mesaCartas > \.cartaMesa > \.carta\.virada\{[\s\S]*border:\s*2\.5px solid #f7f3e8\s*!important/);
+ assert.match(finalCss,/#gameWrapper:not\(\.game-hidden\) #mesaCartas > \.cartaMesa > \.carta\.virada\s*\{[\s\S]*border:\s*2\.5px solid #f7f3e8\s*!important/);
 });
 test('seleção inicial não depende do turno e segundo clique só envia se o estado confirmar a vez',()=>{
  const events=read('client/game-events.js');
