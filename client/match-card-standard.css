@@ -905,3 +905,82 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  }
  #gameWrapper:not(.game-hidden) #painelHistorico{z-index:54!important}
 }
+
+
+/* LAYOUT FULLSCREEN — mesa 16:9 em cover, HUD ancorado ao viewport. */
+#gameWrapper:not(.game-hidden){
+ position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+ background-color:#102719!important;
+ background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/mesa.jpg")!important;
+ background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
+}
+#gameWrapper:not(.game-hidden)>.mesa{
+ display:none!important;
+}
+#gameWrapper:not(.game-hidden)::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:1!important;pointer-events:none!important;
+ background:linear-gradient(180deg,rgba(0,0,0,.12),transparent 22%,transparent 78%,rgba(0,0,0,.18))!important;
+}
+#gameWrapper:not(.game-hidden) #game{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:visible!important;z-index:10!important}
+#gameWrapper:not(.game-hidden) .match-brand,
+#gameWrapper:not(.game-hidden) #placar,
+#gameWrapper:not(.game-hidden) #painelHistorico,
+#gameWrapper:not(.game-hidden) #painelEventosPartida,
+#gameWrapper:not(.game-hidden) .player,
+#gameWrapper:not(.game-hidden) #mao,
+#gameWrapper:not(.game-hidden) .game-button,
+#gameWrapper:not(.game-hidden) #myTurnBadge{position:absolute!important}
+#gameWrapper:not(.game-hidden) #p0{display:none!important}
+#gameWrapper:not(.game-hidden) #myTurnBadge{
+ display:flex!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:clamp(150px,22vh,230px)!important;transform:translateX(-50%)!important;
+ flex-direction:column!important;align-items:center!important;gap:4px!important;
+ z-index:53!important;pointer-events:none!important;
+}
+#gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-avatar{display:grid!important;order:0!important}
+#gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-label{display:block!important;order:1!important}
+#gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{display:none!important;order:2!important}
+#gameWrapper:not(.game-hidden) #myTurnBadge.is-my-turn .my-turn-active{display:block!important}
+#gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:4vh!important;bottom:auto!important;transform:translateX(-50%)!important}
+#gameWrapper:not(.game-hidden) #p1{left:3vw!important;right:auto!important;top:43vh!important;bottom:auto!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #p3{right:3vw!important;left:auto!important;top:43vh!important;bottom:auto!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:13vh!important;bottom:auto!important;transform:translateX(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand1{left:14vw!important;right:auto!important;top:45vh!important;bottom:auto!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand3{right:14vw!important;left:auto!important;top:45vh!important;bottom:auto!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #mesaCartas{left:50%!important;top:48vh!important;transform:translate(-50%,-50%)!important;width:min(38vw,520px)!important;height:min(32vh,300px)!important;max-width:none!important;max-height:none!important;overflow:visible!important}
+#gameWrapper:not(.game-hidden) #vira{left:69vw!important;top:45vh!important}
+#gameWrapper:not(.game-hidden) #mao{
+ left:50%!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 1.5vh)!important;
+ transform:translateX(-50%)!important;max-width:94vw!important;width:max-content!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+}
+#gameWrapper:not(.game-hidden) .game-button-truco{
+ left:3vw!important;right:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 2vh)!important;
+ transform:none!important;
+}
+#gameWrapper:not(.game-hidden) .game-button-correr{
+ right:3vw!important;left:auto!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 2vh)!important;
+ transform:none!important;
+}
+@media (orientation:portrait) and (max-width:700px){
+ #gameWrapper:not(.game-hidden) #p2{top:17vh!important}
+ #gameWrapper:not(.game-hidden) #p1,#gameWrapper:not(.game-hidden) #p3{top:35vh!important}
+ #gameWrapper:not(.game-hidden) #hand2{top:23vh!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:17vw!important;top:43vh!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:17vw!important;top:43vh!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas{top:51vh!important;width:46vw!important;height:20vh!important}
+ #gameWrapper:not(.game-hidden) #vira{left:80vw!important;top:50vh!important}
+ #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 155px)!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:calc(env(safe-area-inset-bottom,0px) + 76px)!important;max-width:94vw!important}
+ #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(54px,17vw,72px)!important;height:auto!important;aspect-ratio:154/209!important}
+ #gameWrapper:not(.game-hidden) .game-button-truco{left:4vw!important;bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important;width:42vw!important;max-width:156px!important;height:44px!important;min-height:44px!important}
+ #gameWrapper:not(.game-hidden) .game-button-correr{right:4vw!important;bottom:calc(env(safe-area-inset-bottom,0px) + 7px)!important;width:42vw!important;max-width:156px!important;height:44px!important;min-height:44px!important}
+}
+@media (orientation:landscape) and (max-width:700px){
+ #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 17vh)!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:calc(env(safe-area-inset-bottom,0px) + 1vh)!important;max-width:48vw!important}
+ #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(44px,8vh,68px)!important;height:auto!important;aspect-ratio:154/209!important}
+ #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{bottom:calc(env(safe-area-inset-bottom,0px) + 1vh)!important;width:clamp(90px,18vw,130px)!important;min-height:44px!important}
+}
