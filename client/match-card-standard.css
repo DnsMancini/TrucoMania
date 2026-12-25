@@ -1078,7 +1078,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   left:calc(var(--tm-safe-l, 0px) + 16px)!important;
   top:calc(var(--tm-safe-t, 0px) + 10px)!important;
   width:clamp(190px, 18vw, 260px)!important;
-  max-width:34vw!important;
+  max-width:42vw!important;
   height:auto!important;
   margin:0!important;
   padding:0!important;
@@ -1112,7 +1112,7 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
     left:calc(var(--tm-safe-l, 0px) + 8px)!important;
     top:calc(var(--tm-safe-t, 0px) + 5px)!important;
     width:clamp(180px, 42vw, 205px)!important;
-    max-width:38vw!important;
+    max-width:46vw!important;
   }
   #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:64px!important}
 }
