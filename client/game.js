@@ -36,6 +36,8 @@ const textoFinal = document.getElementById('textoFinal');
 const resumoFinal = document.getElementById('resumoFinal');
 const cronometroEl = document.getElementById('cronometro');
 const cronometroNum = document.getElementById('cronometroNum');
+// O cronômetro fica fora do painel de rodada para ter posicionamento independente.
+if (cronometroEl && gameWrapper && cronometroEl.parentElement !== gameWrapper) gameWrapper.appendChild(cronometroEl);
 
 const audioTruco = document.getElementById('audioTruco');
 const audioCarta = document.getElementById('audioCarta');
