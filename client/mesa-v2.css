@@ -90,6 +90,45 @@
 #gameWrapper:not(.game-hidden) .game-button:hover{filter:brightness(1.1)!important;transform:translateY(-2px)!important}#gameWrapper:not(.game-hidden) .game-button:active{filter:brightness(.94)!important;transform:translateY(1px)!important}
 #gameWrapper:not(.game-hidden) #betResponsePanel{position:absolute!important;left:50%!important;bottom:202px!important;top:auto!important;transform:translateX(-50%)!important;z-index:65!important;width:min(92vw,430px)!important;max-width:92vw!important}#gameWrapper:not(.game-hidden) #betResponsePanel button{min-height:44px!important}
 #gameWrapper:not(.game-hidden) #toast{z-index:100!important;max-width:min(90vw,600px)!important}#gameWrapper:not(.game-hidden) #anuncioTruco{z-index:90!important}#gameWrapper:not(.game-hidden) #telaFinal{z-index:110!important}
+/* Desktop landscape — composição fiel à referência 16:9 */
+@media (min-width: 701px) and (orientation: landscape){
+ #gameWrapper:not(.game-hidden) #telaFinal:not(.show){display:none!important}
+ #gameWrapper:not(.game-hidden) #painelHistorico{top:156px!important;left:18px!important;padding:12px 18px!important;border-radius:14px!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+ #gameWrapper:not(.game-hidden) #infoRodada{font-size:18px!important;font-weight:800!important}
+ #gameWrapper:not(.game-hidden) #historicoRodadas{display:flex!important;flex-direction:row!important;gap:10px!important}
+ #gameWrapper:not(.game-hidden) .bolinha-rodada{width:26px!important;height:26px!important;flex-basis:26px!important}
+ #gameWrapper:not(.game-hidden) #p2{top:18px!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;flex-direction:row!important;align-items:center!important;gap:10px!important}
+ #gameWrapper:not(.game-hidden) #hand2{top:98px!important;left:48.5%!important;right:auto!important;transform:translateX(-50%)!important;flex-direction:row!important;gap:4px!important}
+ #gameWrapper:not(.game-hidden) #hand2>.carta{margin:0!important;transform:none!important}
+ #gameWrapper:not(.game-hidden) #p1{left:2.2vw!important;right:auto!important;top:50vh!important;transform:translateY(-50%)!important;flex-direction:column!important;align-items:center!important}
+ #gameWrapper:not(.game-hidden) #p3{right:2.2vw!important;left:auto!important;top:50vh!important;transform:translateY(-50%)!important;flex-direction:column!important;align-items:center!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:13.5vw!important;right:auto!important;top:50vh!important;transform:translateY(-50%)!important;flex-direction:column!important;gap:0!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:13.5vw!important;left:auto!important;top:50vh!important;transform:translateY(-50%)!important;flex-direction:column!important;gap:0!important}
+ #gameWrapper:not(.game-hidden) #hand1>.carta,#gameWrapper:not(.game-hidden) #hand3>.carta{margin-top:-50px!important}
+ #gameWrapper:not(.game-hidden) #hand1>.carta:first-child,#gameWrapper:not(.game-hidden) #hand3>.carta:first-child{margin-top:0!important}
+ #gameWrapper:not(.game-hidden) #hand1>.carta:nth-child(1){transform:rotate(78deg)!important}
+ #gameWrapper:not(.game-hidden) #hand1>.carta:nth-child(2){transform:rotate(90deg)!important}
+ #gameWrapper:not(.game-hidden) #hand1>.carta:nth-child(3){transform:rotate(102deg)!important}
+ #gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(1){transform:rotate(-78deg)!important}
+ #gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(2){transform:rotate(-90deg)!important}
+ #gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(3){transform:rotate(-102deg)!important}
+ #gameWrapper:not(.game-hidden) #vira{left:68.5vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(-5deg)!important;border:2.5px solid #e4b52d!important;box-shadow:0 0 14px rgba(255,215,90,.45),0 9px 20px rgba(0,0,0,.55)!important}
+ #gameWrapper:not(.game-hidden) .vira-label{left:68.5vw!important;top:calc(47.5vh - 4.2vw)!important}
+ #gameWrapper:not(.game-hidden) #p0{bottom:164px!important}
+ #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:164px!important}
+ #gameWrapper:not(.game-hidden) .game-button{bottom:168px!important;width:195px!important;min-width:195px!important;height:54px!important;min-height:54px!important;border-radius:27px!important}
+ #gameWrapper:not(.game-hidden) .game-button-truco{left:calc(50% - 235px)!important;right:auto!important}
+ #gameWrapper:not(.game-hidden) .game-button-correr{right:calc(50% - 235px)!important;left:auto!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:-10px!important;left:50%!important;transform:translateX(-50%)!important;z-index:40!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard{width:clamp(98px,8vw,126px)!important;aspect-ratio:111/158!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard:first-child{transform:rotate(-5deg)!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(2){transform:rotate(0deg)!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(3){transform:rotate(5deg)!important}
+ #painelEventosPartida{top:158px!important;right:18px!important;left:auto!important;width:clamp(270px,20vw,320px)!important;min-height:118px!important;max-height:none!important}
+ #painelEventosPartida .eventos-partida-lista{display:flex!important;max-height:140px!important;opacity:1!important}
+ #painelEventosPartida .eventos-toggle{display:none!important}
+}
+
 /* Landscape curto */
 @media (orientation:landscape) and (max-height:500px){
  #gameWrapper:not(.game-hidden) .match-brand{top:-18px!important;left:8px!important;width:clamp(150px,18vw,210px)!important}
