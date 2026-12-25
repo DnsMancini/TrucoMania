@@ -76,8 +76,8 @@ test('status de turno não acumula texto repetido após atualizações sucessiva
   assert.match(source, /function atualizarInfoLive\(\)/);
   assert.match(source, /myTurnBadge/);
   assert.match(source, /is-my-turn/);
-  assert.match(source, /class="turn-status turn-status--mine"/);
-  assert.match(source, /class="turn-status turn-status--waiting"/);
+  assert.doesNotMatch(source, /class="turn-status turn-status--mine"/);
+  assert.doesNotMatch(source, /class="turn-status turn-status--waiting"/);
 });
 
 test('estrutura funcional da partida mantém IDs consumidos pelo motor', () => {
@@ -287,3 +287,6 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
 
 
 test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=1'/);assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=1"\)/);assert.match(css,/background-size:1200% 493\.5%!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(220px,17vw,250px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=26/);});
+
+
+test('sprite sheet usa escala nativa e não duplica o badge de turno',()=>{const game=read('client/game.js'),css=read('client/match-card-standard.css');assert.doesNotMatch(game,/const zoom=/);assert.match(game,/sheet\.width-sheet\.cardWidth/);assert.match(game,/sheet\.height-sheet\.cardHeight/);assert.match(css,/background-size:1142\.857143% 470%!important/);assert.doesNotMatch(game,/class="turn-status turn-status--mine"/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);});
