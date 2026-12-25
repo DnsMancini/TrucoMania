@@ -358,3 +358,6 @@ test('seleção inicial não depende do turno e segundo clique só envia se o es
  assert.match(events,/else \{\s*clearSelection\(card\);\s*card\.classList\.add\('carta-selecionada'\)/);
  assert.match(events,/if \(!playerCanPlay\(\)\) return;/);
 });
+
+
+test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do logo",()=>{const css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");const tail=css.slice(css.lastIndexOf("/* Correção da referência:"));assert.match(tail,/#hand1[\s\S]*left:11\.8vw!important[\s\S]*top:50vh!important/);assert.match(tail,/#hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);for(const deg of ["78","90","102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));for(const deg of ["-78","-90","-102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));assert.match(tail,/#hand3[\s\S]*right:11\.8vw!important/);assert.match(tail,/#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);assert.match(tail,/@media\(max-width:700px\)[\s\S]*top:112px!important/);assert.match(style,/match-card-standard\.css\?v=40/);assert.match(html,/style\.css\?v=65/);});
