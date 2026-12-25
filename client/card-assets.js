@@ -23,5 +23,11 @@
   'K:copas':ASSETS.handKingHearts,
  });
  const DECK_RANKS=Object.freeze(['4','5','6','7','Q','J','K','A','2','3']);
- global.TRUCOMANIA_ASSETS=Object.freeze({ASSETS,CARD_ASSETS,DECK_RANKS});
+ const CARD_SPRITE=Object.freeze({
+  image:'https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png',
+  width:1360,height:756,cardWidth:112,cardHeight:160,
+  originX:41,originY:34,columnStep:128,rowStep:176,
+  suitRows:Object.freeze({ouros:0,espadas:1,copas:2,paus:3})
+ });
+ global.TRUCOMANIA_ASSETS=Object.freeze({ASSETS,CARD_ASSETS,DECK_RANKS,CARD_SPRITE});
 })(window);
