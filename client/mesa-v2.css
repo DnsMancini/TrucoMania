@@ -93,7 +93,7 @@
 /* Desktop landscape — composição fiel à referência 16:9 */
 @media (min-width: 701px) and (orientation: landscape){
  #gameWrapper:not(.game-hidden) #telaFinal:not(.show){display:none!important}
- #gameWrapper:not(.game-hidden) #painelHistorico{top:148px!important;left:18px!important;padding:12px 18px!important;border-radius:14px!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+ #gameWrapper:not(.game-hidden) #painelHistorico{top:152px!important;left:18px!important;padding:12px 18px!important;border-radius:14px!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
  #gameWrapper:not(.game-hidden) #infoRodada{font-size:18px!important;font-weight:800!important}
  #gameWrapper:not(.game-hidden) #historicoRodadas{display:flex!important;flex-direction:row!important;gap:10px!important}
  #gameWrapper:not(.game-hidden) .bolinha-rodada{width:26px!important;height:26px!important;flex-basis:26px!important}
