@@ -1535,3 +1535,64 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  right:auto!important;
  transform:translateY(-50%)!important;
 }
+
+/* Correção final solicitada: marca e rodada em posições fixas independentes. */
+#gameWrapper:not(.game-hidden) .match-brand{
+ position:fixed!important;
+ left:calc(var(--tm-safe-l, 0px) + 18px)!important;
+ top:calc(var(--tm-safe-t, 0px) + 12px)!important;
+ width:clamp(230px,18.5vw,275px)!important;
+ max-width:42vw!important;
+ height:auto!important;
+ display:block!important;
+ margin:0!important;
+ padding:0!important;
+ z-index:65!important;
+ pointer-events:none!important;
+}
+#gameWrapper:not(.game-hidden) .match-brand-logo{
+ display:block!important;position:static!important;width:100%!important;
+ height:auto!important;max-height:none!important;margin:0!important;
+ transform:none!important;object-fit:contain!important;
+}
+#gameWrapper:not(.game-hidden) #painelHistorico{
+ position:fixed!important;
+ left:calc(var(--tm-safe-l, 0px) + 18px)!important;
+ top:calc(var(--tm-safe-t, 0px) + 118px)!important;
+ right:auto!important;bottom:auto!important;transform:none!important;
+ width:max-content!important;min-width:195px!important;max-width:min(275px,55vw)!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:8px!important;padding:10px 14px!important;z-index:64!important;
+}
+@media(max-width:700px){
+ #gameWrapper:not(.game-hidden) .match-brand{
+  width:175px!important;top:8px!important;left:10px!important;max-width:55vw!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelHistorico{
+  top:76px!important;left:10px!important;right:auto!important;
+  flex-direction:row!important;align-items:center!important;gap:8px!important;
+ }
+}
+/* Verso oficial: nenhuma moldura CSS adicional em cartas e wrappers. */
+#gameWrapper:not(.game-hidden) .carta.virada,
+#gameWrapper:not(.game-hidden) #mao>.playerCard.virada,
+#gameWrapper:not(.game-hidden) #hand1 .carta,
+#gameWrapper:not(.game-hidden) #hand2 .carta,
+#gameWrapper:not(.game-hidden) #hand3 .carta,
+#gameWrapper:not(.game-hidden) #mesaCartas .carta.virada{
+ box-sizing:border-box!important;padding:0!important;border:none!important;outline:none!important;
+ border-radius:8px!important;overflow:hidden!important;background-color:transparent!important;
+ background-image:url("/docs/fundo.png?v=3")!important;
+ background-position:center center!important;background-repeat:no-repeat!important;
+ background-size:100% 100%!important;box-shadow:none!important;aspect-ratio:111/158!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard.virada>.carta,
+#gameWrapper:not(.game-hidden) #mao>.playerCard.virada>.carta.virada{
+ width:100%!important;height:100%!important;padding:0!important;border:none!important;outline:none!important;
+ background-color:transparent!important;background-image:url("/docs/fundo.png?v=3")!important;
+ background-position:center center!important;background-repeat:no-repeat!important;
+ background-size:100% 100%!important;border-radius:8px!important;overflow:hidden!important;box-shadow:none!important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa:has(>.carta.virada){
+ border:none!important;padding:0!important;outline:none!important;background:transparent!important;box-shadow:none!important;
+}
