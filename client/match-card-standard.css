@@ -21,7 +21,7 @@
  left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
  width:min(96vw,176dvh)!important;height:auto!important;aspect-ratio:1440/700!important;
  border:0!important;border-radius:0!important;background-size:100% 100%!important;
- background-position:center!important;box-shadow:none!important;filter:none!important;
+ background-position:center 62% !important;box-shadow:none!important;filter:none!important;
 }
 #gameWrapper:not(.game-hidden) #game{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;overflow:visible!important;pointer-events:none!important}
 #gameWrapper:not(.game-hidden) #game>*{box-sizing:border-box}
@@ -1669,4 +1669,39 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   #gameWrapper:not(.game-hidden) #painelHistorico {
     top: 112px !important;
   }
+}
+
+
+/* Composição desktop 16:9: mesa recuada e HUD alinhado à referência. */
+@media (min-width: 701px) {
+ #gameWrapper:not(.game-hidden)>.mesa{background-position:center 62% !important;}
+ #gameWrapper:not(.game-hidden) .match-brand{
+  position:fixed!important;top:6px!important;left:10px!important;
+  width:clamp(290px,21vw,350px)!important;max-width:none!important;
+  z-index:65!important;
+ }
+ #gameWrapper:not(.game-hidden) .match-brand-logo{
+  transform:scale(1.12)!important;transform-origin:top left!important;
+ }
+ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+  position:fixed!important;left:clamp(320px,23vw,380px)!important;
+  top:18px!important;right:auto!important;bottom:auto!important;
+  transform:none!important;z-index:81!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelHistorico{
+  position:fixed!important;top:152px!important;left:16px!important;
+  right:auto!important;bottom:auto!important;transform:none!important;
+  width:clamp(220px,16vw,260px)!important;min-width:0!important;
+  max-width:none!important;padding:12px 16px!important;
+  z-index:66!important;box-sizing:border-box!important;
+ }
+ #gameWrapper:not(.game-hidden) #infoRodada{
+  font-size:20px!important;font-weight:900!important;
+ }
+ #gameWrapper:not(.game-hidden) #historicoRodadas{
+  display:flex!important;flex-direction:row!important;gap:18px!important;
+ }
+ #gameWrapper:not(.game-hidden) .bolinha-rodada{
+  width:30px!important;height:30px!important;flex:0 0 30px!important;
+ }
 }
