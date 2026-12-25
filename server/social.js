@@ -130,11 +130,8 @@ function attachSocialHandlers(io) {
       try { await emitFriendList(socket); } catch (error) { console.error('[social] friends list:', error.message); }
     };
 
-    // O core autentica o token no mesmo evento. O pequeno atraso permite que
-    // socket.user seja preenchido antes de registrarmos a presença.
-    socket.on('authenticate', () => {
-      setTimeout(refreshPresence, 100);
-    });
+    // O core sinaliza somente depois de concluir a autenticação e preencher socket.user.
+    socket.on('userAuthenticated', refreshPresence);
 
     socket.on('getFriends', async (callback) => {
       if (!requireSocialAccess(socket, 'getFriends', callback)) return;
