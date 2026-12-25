@@ -309,10 +309,17 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
  assert.match(html,/style\.css\?v=61/);
  assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=36");'));
- const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
- assert.match(finalCss,/\.match-brand\s*\{[\s\S]*top:\s*12px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*width:\s*240px\s*!important[\s\S]*z-index:\s*65\s*!important/);
- assert.match(finalCss,/#painelHistorico\s*\{[\s\S]*top:\s*168px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*z-index:\s*66\s*!important/);
- assert.match(finalCss,/@media\s*\(max-width:\s*700px\)[\s\S]*#painelHistorico\s*\{[\s\S]*top:\s*112px\s*!important/);
+ const finalCss=css.slice(css.lastIndexOf('/* Composição desktop 16:9'));
+ assert.match(finalCss,/@media \\(min-width: 701px)\\/);
+ assert.match(finalCss,/\\.match-brand\\{[\\s\\S]*top:6px!important[\\s\\S]*left:10px!important[\\s\\S]*width:clamp\\(290px,21vw,350px\\)!important[\\s\\S]*z-index:65!important/);
+ assert.match(finalCss,/\\.match-brand-logo\\{[\\s\\S]*transform:scale\\(1\\.12\\)!important[\\s\\S]*transform-origin:top left!important/);
+ assert.match(finalCss,/#compartilharSala\\{[\\s\\S]*left:clamp\\(320px,23vw,380px\\)!important[\\s\\S]*top:18px!important[\\s\\S]*z-index:81!important/);
+ assert.match(finalCss,/#painelHistorico\\{[\\s\\S]*top:152px!important[\\s\\S]*left:16px!important[\\s\\S]*width:clamp\\(220px,16vw,260px\\)!important[\\s\\S]*padding:12px 16px!important/);
+ assert.match(finalCss,/#infoRodada\\{[\\s\\S]*font-size:20px!important[\\s\\S]*font-weight:900!important/);
+ assert.match(finalCss,/\\.bolinha-rodada\\{[\\s\\S]*width:30px!important[\\s\\S]*height:30px!important/);
+ assert.match(finalCss,/background-position:center 62% !important/);
+ assert.match(style,/match-card-standard\\.css\\?v=37/);
+ assert.match(html,/style\\.css\\?v=62/);
 });
 test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas',()=>{
  const css=read('client/match-card-standard.css');
