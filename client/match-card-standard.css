@@ -1940,3 +1940,25 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
     left: 64vw !important;
   }
 }
+
+
+/* Entrada suave da carta jogada, sem alterar as coordenadas finais c0-c3. */
+#gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa {
+  transition:
+    opacity .5s cubic-bezier(0.22, 1, 0.36, 1),
+    translate .5s cubic-bezier(0.22, 1, 0.36, 1),
+    scale .5s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.cartaMesa-entrando {
+  animation: tm-table-card-entry .5s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+  animation-duration: .5s !important;
+}
+@keyframes tm-table-card-entry {
+  from { opacity: 0; translate: 0 24px; scale: .88; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #gameWrapper:not(.game-hidden) #mesaCartas > .cartaMesa.cartaMesa-entrando {
+    animation-duration: .01ms !important;
+  }
+}
