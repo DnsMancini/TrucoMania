@@ -378,8 +378,8 @@ test("addTableCard mapeia cada posição visual às classes CSS reais",()=>{
   assert.ok(rule.includes("rotate("+angle+")!important"),cls+" ângulo incorreto");
  }
  assert.match(tail,/@media\(max-width:700px\)[\s\S]*#mesaCartas\{position:fixed!important;inset:0!important/);
- assert.match(tail,/ > .cartaMesa.c3{left:36vw!important/);
- assert.match(tail,/ > .cartaMesa.c1{left:64vw!important/);
+ assert.match(tail,/> \\.cartaMesa\\.c3\\s*\\{\\s*left:\\s*36vw\\s*!important/);
+ assert.match(tail,/> \\.cartaMesa\\.c1\\s*\\{\\s*left:\\s*64vw\\s*!important/);
  assert.match(style,/match-card-standard\.css\?v=42/);
  assert.match(html,/style\.css\?v=67/);
 });
