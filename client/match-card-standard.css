@@ -1650,3 +1650,30 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
     animation-duration: .01ms !important;
   }
 }
+
+
+/* Correção final: botão de saída fora da área do logo e HUD lateral sem sobreposição. */
+@media (max-width:700px), (orientation:portrait) {
+ body:has(#gameWrapper:not(.game-hidden)) #btnSairSala {
+  top:env(safe-area-inset-top,0px)!important;
+  left:auto!important;
+  right:max(8px,env(safe-area-inset-right,0px))!important;
+  width:68px!important;
+  height:30px!important;
+  z-index:10000!important;
+ }
+}
+@media (min-width:701px) and (orientation:landscape) {
+ #gameWrapper:not(.game-hidden) #painelHistorico {
+  position:fixed!important;top:175px!important;left:18px!important;
+  right:auto!important;bottom:auto!important;transform:none!important;z-index:66!important;
+ }
+ #gameWrapper:not(.game-hidden) #p1,
+ #gameWrapper:not(.game-hidden) #p3 {
+  top:52vh!important;
+ }
+ #gameWrapper:not(.game-hidden) #game #hand1,
+ #gameWrapper:not(.game-hidden) #game #hand3 {
+  top:56vh!important;
+ }
+}

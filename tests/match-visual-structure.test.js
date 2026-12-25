@@ -65,7 +65,7 @@ test('verso padronizado dos bots mantém as rotações finais e o painel atualiz
   assert.match(css, /#game #hand2 > \.carta \+ \.carta\{margin-left:-14px!important\}/);
   assert.match(css, /#game #hand2 > \.carta:nth-child\(1\)\{transform:rotate\(-10deg\) translateY\(3px\)!important/);
   assert.match(css, /#game #hand2 > \.carta:nth-child\(3\)\{transform:rotate\(10deg\) translateY\(3px\)!important/);
-  assert.match(css, /#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);
+  assert.match(css, /#painelHistorico\\{position:fixed!important;top:175px!important;left:18px!important;z-index:66!important\\}/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*#painelHistorico\{top:112px!important\}/);
 });
 
@@ -381,7 +381,7 @@ test('seleção inicial não depende do turno e segundo clique só envia se o es
 });
 
 
-test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do logo",()=>{const css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");const tail=css.slice(css.lastIndexOf("/* Correção da referência:"));assert.match(tail,/#hand1[\s\S]*left:11\.8vw!important[\s\S]*top:50vh!important/);assert.match(tail,/#hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);for(const deg of ["78","90","102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));for(const deg of ["-78","-90","-102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));assert.match(tail,/#hand3[\s\S]*right:11\.8vw!important/);assert.match(tail,/#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);assert.match(tail,/@media\(max-width:700px\)[\s\S]*top:112px!important/);assert.match(style,/match-card-standard\.css\?v=45/);assert.match(html,/style\.css\?v=70/);});
+test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do logo",()=>{const css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");const tail=css.slice(css.lastIndexOf("/* Correção da referência:"));assert.match(tail,/#hand1[\s\S]*left:11\.8vw!important[\s\S]*top:50vh!important/);assert.match(tail,/#hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);for(const deg of ["78","90","102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));for(const deg of ["-78","-90","-102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));assert.match(tail,/#hand3[\s\S]*right:11\.8vw!important/);assert.match(tail,/#painelHistorico\\{position:fixed!important;top:175px!important;left:18px!important;z-index:66!important\\}/);assert.match(tail,/@media\(max-width:700px\)[\s\S]*top:112px!important/);assert.match(style,/match-card-standard\.css\?v=45/);assert.match(html,/style\.css\?v=70/);});
 
 
 test("addTableCard mapeia cada posição visual às classes CSS reais e ancora as cartas na viewport",()=>{
@@ -436,4 +436,24 @@ test("favicon usa o logo oficial e não existem referências aos três PNGs remo
   assert.ok(!base.includes(obsolete),"referência antiga no style-base.css: "+obsolete);
  }
  assert.match(base,/\.carta\.virada\s*\{[^}]*background-color:#fff/);
+});
+
+
+test('botão de saída não invade o canto do logo durante a partida',()=>{
+ const leave=read('client/leave-room.js'),css=read('client/match-card-standard.css'),html=read('client/index.html');
+ assert.match(leave,/button\.style\.cssText[\s\S]*top:12px;left:12px;[\s\S]*document\.body\.appendChild\(button\)/);
+ assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"/);
+ const finalCss=css.slice(css.lastIndexOf('/* Correção final: botão de saída fora da área do logo'));
+ assert.match(finalCss,/@media \(max-width:700px\), \(orientation:portrait\)/);
+ assert.match(finalCss,/#btnSairSala\s*\{[\s\S]*top:env\(safe-area-inset-top,0px\)!important;[\s\S]*left:auto!important;[\s\S]*right:max\(8px,env\(safe-area-inset-right,0px\)\)!important/);
+ assert.match(finalCss,/#btnSairSala\s*\{[\s\S]*width:68px!important;[\s\S]*height:30px!important/);
+});
+
+test('layout desktop separa painel de rodada dos avatares laterais e mãos dos bots',()=>{
+ const css=read('client/match-card-standard.css');
+ const finalCss=css.slice(css.lastIndexOf('/* Correção final: botão de saída fora da área do logo'));
+ assert.match(finalCss,/@media \(min-width:701px\) and \(orientation:landscape\)/);
+ assert.match(finalCss,/#gameWrapper:not\(\.game-hidden\) #painelHistorico\s*\{[\s\S]*top:175px!important;left:18px!important/);
+ assert.match(finalCss,/#gameWrapper:not\(\.game-hidden\) #p1,[\s\S]*#gameWrapper:not\(\.game-hidden\) #p3\s*\{[\s\S]*top:52vh!important/);
+ assert.match(finalCss,/#gameWrapper:not\(\.game-hidden\) #game #hand1,[\s\S]*#gameWrapper:not\(\.game-hidden\) #game #hand3\s*\{[\s\S]*top:56vh!important/);
 });
