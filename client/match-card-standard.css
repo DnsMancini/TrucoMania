@@ -1006,3 +1006,53 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #mao .playerCard{aspect-ratio:112/160!important}
 #gameWrapper:not(.game-hidden) .cartaMesa{aspect-ratio:112/160!important}
 #gameWrapper:not(.game-hidden) #vira{aspect-ratio:112/160!important}
+
+
+/* Correção definitiva da faixa inferior: mão apoiada na borda da mesa,
+   badges acima dela e botões laterais sempre dentro do viewport. */
+#gameWrapper:not(.game-hidden) #mao{
+  bottom:calc(env(safe-area-inset-bottom,0px) + 4px)!important;
+  z-index:58!important;
+  max-width:calc(100vw - 24px)!important;
+  overflow:visible!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard{position:relative!important;z-index:1!important}
+#gameWrapper:not(.game-hidden) #mao>.playerCard:nth-child(2){z-index:2!important}
+#gameWrapper:not(.game-hidden) #mao>.playerCard.carta-selecionada{z-index:3!important}
+#gameWrapper:not(.game-hidden) #p0,
+#gameWrapper:not(.game-hidden) #myTurnBadge{z-index:52!important}
+#gameWrapper:not(.game-hidden) .game-button-truco,
+#gameWrapper:not(.game-hidden) .game-button-correr{
+  position:absolute!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important;
+  width:clamp(104px,13vw,176px)!important;max-width:42vw!important;
+  min-width:44px!important;min-height:44px!important;height:clamp(44px,5.5vh,62px)!important;
+  box-sizing:border-box!important;z-index:62!important;transform:none!important;
+}
+#gameWrapper:not(.game-hidden) .game-button-truco{left:calc(env(safe-area-inset-left,0px) + 12px)!important;right:auto!important}
+#gameWrapper:not(.game-hidden) .game-button-correr{right:calc(env(safe-area-inset-right,0px) + 12px)!important;left:auto!important}
+
+@media (orientation:portrait){
+  #gameWrapper:not(.game-hidden) #p0{bottom:calc(env(safe-area-inset-bottom,0px) + 126px)!important}
+  #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 126px)!important}
+}
+@media (orientation:landscape){
+  #gameWrapper:not(.game-hidden) #p0{bottom:calc(env(safe-area-inset-bottom,0px) + 168px)!important}
+  #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 168px)!important}
+  #gameWrapper:not(.game-hidden) .game-button-truco{left:calc(env(safe-area-inset-left,0px) + 14px)!important}
+  #gameWrapper:not(.game-hidden) .game-button-correr{right:calc(env(safe-area-inset-right,0px) + 14px)!important}
+}
+@media (max-width:700px) and (orientation:landscape){
+  #gameWrapper:not(.game-hidden) #mao{max-width:48vw!important}
+  #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 112px)!important}
+  #gameWrapper:not(.game-hidden) #p0{bottom:calc(env(safe-area-inset-bottom,0px) + 112px)!important}
+  #gameWrapper:not(.game-hidden) .game-button-truco,
+  #gameWrapper:not(.game-hidden) .game-button-correr{width:clamp(88px,17vw,124px)!important}
+}
+@media (max-width:700px) and (orientation:portrait){
+  #gameWrapper:not(.game-hidden) #mao{max-width:94vw!important}
+  #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(54px,17vw,72px)!important;height:auto!important;aspect-ratio:112/160!important}
+  #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:calc(env(safe-area-inset-bottom,0px) + 122px)!important}
+  #gameWrapper:not(.game-hidden) #p0{bottom:calc(env(safe-area-inset-bottom,0px) + 122px)!important}
+  #gameWrapper:not(.game-hidden) .game-button-truco,
+  #gameWrapper:not(.game-hidden) .game-button-correr{width:42vw!important;max-width:156px!important}
+}
