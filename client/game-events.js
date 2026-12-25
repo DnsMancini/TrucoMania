@@ -233,12 +233,14 @@
   if (!mao || mao.dataset.safeCardInteraction === '1') return;
   mao.dataset.safeCardInteraction = '1';
   let gesture = null;
+  let dragCard = null;
   const cards = () => [...mao.querySelectorAll('.playerCard')];
   const cardFrom = target => target?.closest?.('#mao .playerCard');
   const clearSelection = except => cards().forEach(card => { if (card !== except) card.classList.remove('carta-selecionada'); });
   const playerCanPlay = () => {
     const info = document.getElementById('infoRodada')?.textContent || '';
-    return info.includes('Sua vez!') && !info.includes('Decida a Mão de 11');
+    const badge=document.getElementById('myTurnBadge');
+    return Boolean(badge?.classList.contains('is-my-turn')) && !badge.classList.contains('is-decision');
   };
   const emitCard = card => {
     if (!playerCanPlay()) return;
@@ -288,14 +290,27 @@
     if (Math.abs(event.clientX - gesture.startX) > 12 || Math.abs(event.clientY - gesture.startY) > 12) {
       gesture.moved = true;
       clearTimeout(gesture.timer);
+      if (gesture.card.classList.contains('carta-selecionada') && playerCanPlay()) {
+        dragCard = gesture.card;
+        dragCard.classList.add('carta-arrastando');
+      }
     }
   }, true);
   mao.addEventListener('pointerup', event => {
     const current = gesture;
-    if (!current || current.card !== cardFrom(event.target)) return;
+    if (!current) return;
     clearTimeout(current.timer);
     gesture = null;
-    if (current.moved || current.long) return;
+    if (current.moved) {
+      const dropTarget=document.elementFromPoint(event.clientX,event.clientY);
+      const droppedOnTable=Boolean(dropTarget?.closest?.('#mesaCartas,.mesa'));
+      const dragged=dragCard;
+      dragCard=null;
+      dragged?.classList.remove('carta-arrastando');
+      if (droppedOnTable && dragged) emitCard(dragged);
+      return;
+    }
+    if (current.card !== cardFrom(event.target) || current.long) return;
     const card = current.card;
     if (current.wasSelected) {
       emitCard(card);
@@ -309,6 +324,8 @@
   mao.addEventListener('pointercancel', () => {
     if (gesture?.timer) clearTimeout(gesture.timer);
     gesture = null;
+    dragCard?.classList.remove('carta-arrastando');
+    dragCard=null;
   }, true);
   // The game.js card click is intentionally suppressed: pointerup above is now the single source of truth.
   mao.addEventListener('click', event => {
