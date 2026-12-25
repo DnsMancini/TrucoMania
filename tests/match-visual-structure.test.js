@@ -12,6 +12,10 @@ test('mesa de partida mantém os elementos visuais exigidos pela interface', () 
   }
   assert.equal((html.match(/id="infoRodada"/g) || []).length, 1);
   assert.match(html, /class="match-brand"/);
+  assert.match(html, /class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"/);
+  assert.doesNotMatch(html, /class="match-brand-word"/);
+  assert.match(fs.readFileSync(path.join(clientDir, 'match-card-standard.css'), 'utf8'), /\.match-brand-logo[\s\S]*?pointer-events:none!important/);
+  assert.match(fs.readFileSync(path.join(rootDir, 'server/app.js'), 'utf8'), /app\.use\('\/docs', express\.static\(path\.join\(__dirname, '\.\.', 'docs'\)/);
   assert.match(html, /id="infoRodada"[^>]*>Rodada 1 de 3/);
 });
 
