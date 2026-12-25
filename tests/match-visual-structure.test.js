@@ -268,3 +268,14 @@ test('mão do jogador fica apoiada na borda inferior sem conflito com badges e b
  assert.match(style,/match-card-standard\.css\?v=22/);
  assert.match(html,/style\.css\?v=51/);
 });
+
+
+test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
+ const css=read('client/match-card-standard.css'),style=read('client/style.css'),html=read('client/index.html');
+ const tail=css.slice(css.lastIndexOf('/* Ajuste físico solicitado'));
+ assert.match(tail,/#mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
+ assert.doesNotMatch(tail,/#mao>\.playerCard/);
+ assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 65px\)!important\}/);
+ assert.match(style,/match-card-standard\.css\?v=23/);
+ assert.match(html,/style\.css\?v=52/);
+});
