@@ -55,17 +55,22 @@ test('verso padronizado dos bots mantém as rotações de leque medidas para cad
   assert.match(css, /\.carta\.virada\{[\s\S]*fundo\.png[\s\S]*background-size:100% 100%!important/);
   assert.match(css, /aspect-ratio:var\(--tm-card-ratio\)!important/);
   assert.match(css, /#hand1[\s\S]*#hand2[\s\S]*#hand3/);
-  assert.match(css, /#hand1 \.carta:nth-child\(1\)[\s\S]*rotate\(78deg\)/);
-  assert.match(css, /#hand1 \.carta:nth-child\(2\)[\s\S]*rotate\(90deg\)/);
-  assert.match(css, /#hand1 \.carta:nth-child\(3\)[\s\S]*rotate\(102deg\)/);
-  assert.match(css, /#hand3 \.carta:nth-child\(1\)[\s\S]*rotate\(-78deg\)/);
-  assert.match(css, /#hand3 \.carta:nth-child\(2\)[\s\S]*rotate\(-90deg\)/);
-  assert.match(css, /#hand3 \.carta:nth-child\(3\)[\s\S]*rotate\(-102deg\)/);
-  assert.match(css, /#hand2 \.carta:nth-child\(1\)[\s\S]*rotate\(-10deg\)/);
-  assert.match(css, /#hand2 \.carta:nth-child\(3\)[\s\S]*rotate\(10deg\)/);
-  assert.match(css, /#p2\{top:2\.2vh!important;left:50vw!important/);
-  assert.match(css, /#hand2\{[\s\S]*top:15\.8vh!important/);
-  assert.match(css, /@media \(max-width:700px\)[\s\S]*#hand1\{left:18vw!important\}[\s\S]*#hand3\{right:18vw!important\}[\s\S]*margin-top:-20px!important/);
+  assert.match(css, /#game #hand1 > \.carta,[\s\S]*width:clamp\(42px,3\.4vw,56px\)!important/);
+  assert.match(css, /#game #hand1 \{[\s\S]*left:14\.5vw!important;top:50vh!important/);
+  assert.match(css, /#game #hand1 > \.carta \+ \.carta\{margin-top:-54%!important\}/);
+  assert.match(css, /#game #hand1 > \.carta:nth-child\(1\)\{transform:rotate\(-16deg\) translateX\(-4px\)!important/);
+  assert.match(css, /#game #hand1 > \.carta:nth-child\(2\)\{transform:rotate\(-6deg\) translateX\(2px\)!important/);
+  assert.match(css, /#game #hand1 > \.carta:nth-child\(3\)\{transform:rotate\(6deg\) translateX\(6px\)!important/);
+  assert.match(css, /#game #hand3 \{[\s\S]*right:14\.5vw!important/);
+  assert.match(css, /#game #hand3 > \.carta:nth-child\(1\)\{transform:rotate\(16deg\) translateX\(4px\)!important/);
+  assert.match(css, /#game #hand3 > \.carta:nth-child\(2\)\{transform:rotate\(6deg\) translateX\(-2px\)!important/);
+  assert.match(css, /#game #hand3 > \.carta:nth-child\(3\)\{transform:rotate\(-6deg\) translateX\(-6px\)!important/);
+  assert.match(css, /#game #hand2 \{[\s\S]*top:15vh!important/);
+  assert.match(css, /#game #hand2 > \.carta \+ \.carta\{margin-left:-14px!important\}/);
+  assert.match(css, /#game #hand2 > \.carta:nth-child\(1\)\{transform:rotate\(-10deg\) translateY\(3px\)!important/);
+  assert.match(css, /#game #hand2 > \.carta:nth-child\(3\)\{transform:rotate\(10deg\) translateY\(3px\)!important/);
+  assert.match(css, /#painelHistorico\{[\s\S]*top:168px!important;left:18px!important;z-index:66!important/);
+  assert.match(css, /@media\(max-width:700px\)[\s\S]*#painelHistorico\{top:112px!important\}/);
 });
 
 test('layout reposiciona os elementos em faixas distintas nas duas orientações', () => {
