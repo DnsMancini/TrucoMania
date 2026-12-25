@@ -1752,3 +1752,44 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #hand1 .carta,
  #gameWrapper:not(.game-hidden) #hand3 .carta{margin-top:-20px!important}
 }
+
+/* Ajuste definitivo conforme nova medição: mãos compactas em leque e painel abaixo da marca. */
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta,
+#gameWrapper:not(.game-hidden) #game #hand2 > .carta,
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta {
+ width:clamp(42px,3.4vw,56px)!important;height:auto!important;aspect-ratio:111/158!important;
+ min-width:0!important;min-height:0!important;position:relative!important;flex:0 0 auto!important;
+}
+#gameWrapper:not(.game-hidden) #game #hand1 {
+ position:fixed!important;left:14.5vw!important;top:50vh!important;transform:translate(-50%,-50%)!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ width:auto!important;height:auto!important;gap:0!important;z-index:42!important;
+}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta + .carta{margin-top:-54%!important}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta:nth-child(1){transform:rotate(-16deg) translateX(-4px)!important;z-index:1}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta:nth-child(2){transform:rotate(-6deg) translateX(2px)!important;z-index:2}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta:nth-child(3){transform:rotate(6deg) translateX(6px)!important;z-index:3}
+#gameWrapper:not(.game-hidden) #game #hand3 {
+ position:fixed!important;right:14.5vw!important;left:auto!important;top:50vh!important;transform:translate(50%,-50%)!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ width:auto!important;height:auto!important;gap:0!important;z-index:42!important;
+}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta + .carta{margin-top:-54%!important}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta:nth-child(1){transform:rotate(16deg) translateX(4px)!important;z-index:1}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta:nth-child(2){transform:rotate(6deg) translateX(-2px)!important;z-index:2}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta:nth-child(3){transform:rotate(-6deg) translateX(-6px)!important;z-index:3}
+#gameWrapper:not(.game-hidden) #game #hand2 {
+ position:fixed!important;left:50vw!important;top:15vh!important;transform:translate(-50%,-50%)!important;
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ width:auto!important;height:auto!important;gap:0!important;z-index:42!important;
+}
+#gameWrapper:not(.game-hidden) #game #hand2 > .carta + .carta{margin-left:-14px!important}
+#gameWrapper:not(.game-hidden) #game #hand2 > .carta:nth-child(1){transform:rotate(-10deg) translateY(3px)!important}
+#gameWrapper:not(.game-hidden) #game #hand2 > .carta:nth-child(2){transform:rotate(0deg)!important}
+#gameWrapper:not(.game-hidden) #game #hand2 > .carta:nth-child(3){transform:rotate(10deg) translateY(3px)!important}
+#gameWrapper:not(.game-hidden) #painelHistorico{
+ position:fixed!important;top:168px!important;left:18px!important;z-index:66!important;
+}
+@media(max-width:700px){
+ #gameWrapper:not(.game-hidden) #painelHistorico{top:112px!important}
+}
