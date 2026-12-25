@@ -369,14 +369,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 
 
 /* Dimensões determinísticas: nenhuma carta depende de altura automática/intrínseca. */
-#gameWrapper:not(.game-hidden){
- --tm-hand-card-w:clamp(52px,14vw,58px);
- --tm-hand-card-h:clamp(72.6px,19.56vw,81px);
- --tm-table-card-w:clamp(42px,11vw,46px);
- --tm-table-card-h:clamp(58.7px,15.365vw,64.25px);
- --tm-back-card-w:clamp(30px,8vw,36px);
- --tm-back-card-h:clamp(41.9px,11.17vw,50.3px);
-}
 #gameWrapper:not(.game-hidden) #mao{
  position:absolute!important;left:50%!important;right:auto!important;top:auto!important;
  bottom:calc(var(--tm-safe-b) + 61px)!important;transform:translateX(-50%)!important;
@@ -512,6 +504,155 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 }
 
 
+/* Tamanhos compactos e regras fixas das cartas somente no portrait mobile. */
+@media (orientation:portrait) and (max-width:700px){
+#gameWrapper:not(.game-hidden){
+ --tm-hand-card-w:clamp(52px,14vw,58px);
+ --tm-hand-card-h:clamp(72.6px,19.56vw,81px);
+ --tm-table-card-w:clamp(42px,11vw,46px);
+ --tm-table-card-h:clamp(58.7px,15.365vw,64.25px);
+ --tm-back-card-w:clamp(30px,8vw,36px);
+ --tm-back-card-h:clamp(41.9px,11.17vw,50.3px);
+}
+
+/* Dimensões determinísticas: nenhuma carta depende de altura automática/intrínseca. */
+#gameWrapper:not(.game-hidden) #mao{
+ position:absolute!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(var(--tm-safe-b) + 61px)!important;transform:translateX(-50%)!important;
+ display:flex!important;align-items:flex-end!important;justify-content:center!important;
+ width:max-content!important;max-width:calc(100vw - 12px)!important;gap:0!important;
+ z-index:48!important;overflow:visible!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard{
+ position:relative!important;display:block!important;
+ width:var(--tm-hand-card-w)!important;height:var(--tm-hand-card-h)!important;
+ min-width:var(--tm-hand-card-w)!important;min-height:var(--tm-hand-card-h)!important;
+ max-width:var(--tm-hand-card-w)!important;max-height:var(--tm-hand-card-h)!important;
+ flex:0 0 var(--tm-hand-card-w)!important;box-sizing:border-box!important;
+ aspect-ratio:63/88!important;overflow:hidden!important;padding:0!important;
+ margin-left:-13px!important;border:1.5px solid var(--tm-card-edge)!important;
+ border-radius:7px!important;background:var(--tm-card-paper)!important;
+ box-shadow:var(--tm-card-shadow)!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard:first-child{margin-left:0!important;z-index:1!important;transform:rotate(-4deg) translateY(3px)!important}
+#gameWrapper:not(.game-hidden) #mao>.playerCard:nth-child(2){z-index:2!important;transform:translateY(-3px)!important}
+#gameWrapper:not(.game-hidden) #mao>.playerCard:nth-child(3){z-index:3!important;transform:rotate(4deg) translateY(3px)!important}
+#gameWrapper:not(.game-hidden) #mao>.playerCard>.carta-face{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ min-width:0!important;min-height:0!important;display:block!important;
+}
+#gameWrapper:not(.game-hidden) #mao>.playerCard.virada{
+ background:#a81723 url("/assets/mesa-truco/carta_costas_individual.png") center/100% 100% no-repeat!important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas{
+ position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;width:58vw!important;
+ height:22dvh!important;max-width:260px!important;max-height:190px!important;
+ min-width:0!important;min-height:0!important;overflow:visible!important;z-index:30!important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{
+ position:absolute!important;display:block!important;
+ width:var(--tm-table-card-w)!important;height:var(--tm-table-card-h)!important;
+ min-width:var(--tm-table-card-w)!important;min-height:var(--tm-table-card-h)!important;
+ max-width:var(--tm-table-card-w)!important;max-height:var(--tm-table-card-h)!important;
+ box-sizing:border-box!important;aspect-ratio:63/88!important;overflow:hidden!important;
+ padding:0!important;border:1.5px solid var(--tm-card-edge)!important;
+ border-radius:7px!important;background:var(--tm-card-paper)!important;
+ box-shadow:var(--tm-card-shadow)!important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa>.carta-face,
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa>.carta.virada{
+ position:absolute!important;inset:0!important;display:block!important;
+ width:100%!important;height:100%!important;min-width:0!important;min-height:0!important;
+ margin:0!important;box-sizing:border-box!important;border-radius:inherit!important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa>.carta.virada{
+ background:#a81723 url("/assets/mesa-truco/carta_costas_individual.png") center/100% 100% no-repeat!important;
+}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa.c0{left:50%!important;top:76%!important;transform:translate(-50%,-50%) rotate(2deg)!important}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa.c1{left:25%!important;top:50%!important;transform:translate(-50%,-50%) rotate(-3deg)!important}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa.c2{left:50%!important;top:24%!important;transform:translate(-50%,-50%) rotate(1deg)!important}
+#gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa.c3{left:75%!important;top:50%!important;transform:translate(-50%,-50%) rotate(3deg)!important}
+#gameWrapper:not(.game-hidden) #vira{
+ position:absolute!important;left:79%!important;top:50%!important;
+ width:var(--tm-table-card-w)!important;height:var(--tm-table-card-h)!important;
+ min-width:var(--tm-table-card-w)!important;min-height:var(--tm-table-card-h)!important;
+ max-width:var(--tm-table-card-w)!important;max-height:var(--tm-table-card-h)!important;
+ box-sizing:border-box!important;aspect-ratio:63/88!important;overflow:hidden!important;
+ border:3px solid #e4b52d!important;border-radius:8px!important;
+ background:var(--tm-card-paper)!important;box-shadow:0 0 0 1px rgba(255,235,153,.65),var(--tm-card-shadow)!important;
+ z-index:34!important;transform:translate(-50%,-50%) rotate(-4deg)!important;
+}
+#gameWrapper:not(.game-hidden) #vira>.carta-face{position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+#gameWrapper:not(.game-hidden) #hand1,
+#gameWrapper:not(.game-hidden) #hand2,
+#gameWrapper:not(.game-hidden) #hand3{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:0!important;overflow:visible!important;z-index:24!important;
+}
+#gameWrapper:not(.game-hidden) #hand1>.carta,
+#gameWrapper:not(.game-hidden) #hand2>.carta,
+#gameWrapper:not(.game-hidden) #hand3>.carta{
+ position:relative!important;display:block!important;
+ width:var(--tm-back-card-w)!important;height:var(--tm-back-card-h)!important;
+ min-width:var(--tm-back-card-w)!important;min-height:var(--tm-back-card-h)!important;
+ max-width:var(--tm-back-card-w)!important;max-height:var(--tm-back-card-h)!important;
+ flex:0 0 var(--tm-back-card-w)!important;aspect-ratio:63/88!important;
+ box-sizing:border-box!important;overflow:hidden!important;padding:0!important;
+ margin-left:-10px!important;border:1.5px solid #f6e9d7!important;border-radius:5px!important;
+ background:#a81723 url("/assets/mesa-truco/carta_costas_individual.png") center/100% 100% no-repeat!important;
+ box-shadow:0 3px 7px rgba(0,0,0,.42)!important;
+}
+#gameWrapper:not(.game-hidden) #hand1>.carta:first-child,
+#gameWrapper:not(.game-hidden) #hand2>.carta:first-child,
+#gameWrapper:not(.game-hidden) #hand3>.carta:first-child{margin-left:0!important}
+#gameWrapper:not(.game-hidden) #hand1>.carta:nth-child(1),
+#gameWrapper:not(.game-hidden) #hand2>.carta:nth-child(1),
+#gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(1){z-index:1!important;transform:rotate(-4deg) translateY(2px)!important}
+#gameWrapper:not(.game-hidden) #hand1>.carta:nth-child(2),
+#gameWrapper:not(.game-hidden) #hand2>.carta:nth-child(2),
+#gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(2){z-index:2!important;transform:translateY(-2px)!important}
+#gameWrapper:not(.game-hidden) #hand1>.carta:nth-child(3),
+#gameWrapper:not(.game-hidden) #hand2>.carta:nth-child(3),
+#gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(3){z-index:3!important;transform:rotate(4deg) translateY(2px)!important}
+#gameWrapper:not(.game-hidden) #p0{
+ z-index:50!important;left:50%!important;right:auto!important;top:auto!important;
+ bottom:calc(var(--tm-safe-b) + 150px)!important;transform:translateX(-50%)!important;
+}
+#gameWrapper:not(.game-hidden) #p0 .avatar{position:relative!important;z-index:52!important}
+#gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:18%!important;transform:translateX(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:27%!important;transform:translateX(-50%)!important}
+#gameWrapper:not(.game-hidden) #cronometro,
+#gameWrapper:not(.game-hidden) .cronometro{
+ left:calc(50% + 58px)!important;right:auto!important;top:19%!important;
+ width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+ transform:translate(-50%,-50%)!important;z-index:36!important;
+}
+#gameWrapper:not(.game-hidden) #hand1{left:4%!important;top:53%!important;transform:translateY(-50%)!important}
+#gameWrapper:not(.game-hidden) #hand3{right:4%!important;top:53%!important;transform:translateY(-50%)!important}
+@media(orientation:portrait) and (max-width:380px){
+ #gameWrapper:not(.game-hidden){--tm-hand-card-w:clamp(49px,14vw,53px);--tm-hand-card-h:clamp(68.5px,18.75vw,74px);--tm-table-card-w:clamp(39px,10.8vw,42px);--tm-table-card-h:clamp(54.5px,15.1vw,58.7px);--tm-back-card-w:clamp(29px,8vw,31px);--tm-back-card-h:clamp(40.5px,11.2vw,43.3px)}
+ #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 57px)!important}
+ #gameWrapper:not(.game-hidden) #p0{bottom:calc(var(--tm-safe-b) + 136px)!important}
+ #gameWrapper:not(.game-hidden) #mesaCartas{width:60vw!important;height:21dvh!important;top:50%!important}
+ #gameWrapper:not(.game-hidden) #vira{left:81%!important}
+ #gameWrapper:not(.game-hidden) #hand1{left:2%!important;top:54%!important}
+ #gameWrapper:not(.game-hidden) #hand3{right:2%!important;top:54%!important}
+ #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 54px)!important;top:19%!important}
+}
+@media(orientation:landscape) and (max-width:700px){
+ #gameWrapper:not(.game-hidden){--tm-hand-card-w:clamp(48px,8vh,56px);--tm-hand-card-h:clamp(67px,11.24vh,78.2px);--tm-table-card-w:clamp(38px,7vh,48px);--tm-table-card-h:clamp(53px,9.78vh,67px);--tm-back-card-w:clamp(28px,5vh,34px);--tm-back-card-h:clamp(39px,7vh,47.5px)}
+ #gameWrapper:not(.game-hidden) #mesaCartas{width:38vw!important;height:36dvh!important;max-width:360px!important;max-height:240px!important;top:48%!important}
+ #gameWrapper:not(.game-hidden) #p0{bottom:calc(var(--tm-safe-b) + 120px)!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 54px)!important}
+ #gameWrapper:not(.game-hidden) #p2{top:12%!important}
+ #gameWrapper:not(.game-hidden) #hand2{top:22%!important}
+ #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 60px)!important;top:13%!important}
+}
+
+
+
+}
 /* Correção de raiz: cartas inválidas/sem face nunca deixam o papel branco vazio. */
 #gameWrapper:not(.game-hidden) #mao .playerCard.virada{
  background-color:#a81723!important;
@@ -619,4 +760,71 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:has(#betResponsePanel.visible) #anuncioTruco{opacity:0!important;visibility:hidden!important}
 @media (orientation:portrait) and (max-width:700px){
  #anuncioTruco{top:36%!important}
+}
+
+/* Desktop/landscape: composição e dimensões independentes do portrait. */
+@media (min-width:701px) and (orientation:landscape){
+ #gameWrapper:not(.game-hidden){
+  --tm-hand-card-w:clamp(94px,7.6vw,132px);
+  --tm-hand-card-h:calc(var(--tm-hand-card-w) * 88 / 63);
+  --tm-table-card-w:clamp(64px,6vw,94px);
+  --tm-table-card-h:calc(var(--tm-table-card-w) * 88 / 63);
+  --tm-back-card-w:clamp(48px,5vw,78px);
+  --tm-back-card-h:calc(var(--tm-back-card-w) * 88 / 63);
+ }
+ #gameWrapper:not(.game-hidden) #mao>.playerCard{
+  width:var(--tm-hand-card-w)!important;height:var(--tm-hand-card-h)!important;
+  min-width:var(--tm-hand-card-w)!important;min-height:var(--tm-hand-card-h)!important;
+  max-width:var(--tm-hand-card-w)!important;max-height:var(--tm-hand-card-h)!important;
+  flex:0 0 var(--tm-hand-card-w)!important;
+ }
+ #gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{
+  width:var(--tm-table-card-w)!important;height:var(--tm-table-card-h)!important;
+  min-width:var(--tm-table-card-w)!important;min-height:var(--tm-table-card-h)!important;
+  max-width:var(--tm-table-card-w)!important;max-height:var(--tm-table-card-h)!important;
+ }
+ #gameWrapper:not(.game-hidden) #vira{
+  left:64.5%!important;top:44.5%!important;
+  width:var(--tm-table-card-w)!important;height:var(--tm-table-card-h)!important;
+  min-width:var(--tm-table-card-w)!important;min-height:var(--tm-table-card-h)!important;
+  max-width:var(--tm-table-card-w)!important;max-height:var(--tm-table-card-h)!important;
+ }
+ #gameWrapper:not(.game-hidden) #hand1>.carta,
+ #gameWrapper:not(.game-hidden) #hand2>.carta,
+ #gameWrapper:not(.game-hidden) #hand3>.carta{
+  width:var(--tm-back-card-w)!important;height:var(--tm-back-card-h)!important;
+  min-width:var(--tm-back-card-w)!important;min-height:var(--tm-back-card-h)!important;
+  max-width:var(--tm-back-card-w)!important;max-height:var(--tm-back-card-h)!important;
+  flex:0 0 var(--tm-back-card-w)!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelHistorico{
+  left:18px!important;right:auto!important;top:110px!important;bottom:auto!important;transform:none!important;
+  width:clamp(220px,17vw,285px)!important;
+ }
+ #gameWrapper:not(.game-hidden) #infoRodada{
+  position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
+ }
+ #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{
+  left:23%!important;right:auto!important;top:42%!important;
+  width:clamp(58px,5.2vw,82px)!important;height:clamp(58px,5.2vw,82px)!important;
+  min-width:clamp(58px,5.2vw,82px)!important;min-height:clamp(58px,5.2vw,82px)!important;
+  transform:translate(-50%,-50%)!important;z-index:37!important;
+ }
+ #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:13%!important;transform:translateX(-50%)!important}
+ #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:22%!important;transform:translateX(-50%)!important}
+ #gameWrapper:not(.game-hidden) #betResponsePanel{
+  left:50%!important;top:46%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+  max-width:min(94vw,460px)!important;background:rgba(3,8,6,.99)!important;
+ }
+ #gameWrapper:not(.game-hidden) #betResponsePanel.visible{opacity:1!important;visibility:visible!important;z-index:100!important}
+ #gameWrapper:not(.game-hidden) #placar{
+  right:16px!important;left:auto!important;top:12px!important;bottom:auto!important;width:clamp(270px,20vw,320px)!important;max-width:320px!important;
+ }
+ #compartilharSala{left:18px!important;right:auto!important;top:12px!important;bottom:auto!important}
+ #codigoSalaHint{white-space:nowrap!important}
+ #btnSairSala{left:auto!important;right:calc(clamp(270px,20vw,320px) + 32px)!important;top:12px!important;bottom:auto!important}
+ #painelEventosPartida{
+  left:18px!important;right:auto!important;top:auto!important;bottom:18px!important;width:clamp(190px,16vw,260px)!important;
+  max-height:25vh!important;z-index:39!important;
+ }
 }
