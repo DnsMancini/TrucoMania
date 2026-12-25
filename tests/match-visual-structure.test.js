@@ -365,11 +365,12 @@ test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do log
 
 test("addTableCard mapeia cada posição visual às classes CSS reais",()=>{
  const table=read("client/game/table.js"),css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");
- assert.match(table,/const posicoes = \['c0', 'c3', 'c2', 'c1'\]/);
+ assert.match(table,/const posicoes = \['c0', 'c1', 'c2', 'c3'\]/);
  assert.match(table,/cartaDiv\.dataset\.cardPlayer = String\(player\)/);
  assert.match(table,/cartaDiv\.dataset\.cardRound = String\(round\)/);
  const tail=css.slice(css.lastIndexOf("/* Composição precisa das cartas jogadas"));
- for(const [cls,left,top,angle] of [["c0","49.8vw","59.5vh","-4deg"],["c3","57.6vw","48.2vh","14deg"],["c2","49.6vw","36.8vh","3deg"],["c1","41.3vw","47.5vh","-13deg"]]){
+ assert.match(tail,/#gameWrapper:not\(\.game-hidden\) #mesaCartas\s*\{[\s\S]*inset:\s*0!important;[\s\S]*width:\s*100vw!important;[\s\S]*height:\s*100vh!important;[\s\S]*transform:\s*none!important/);
+ for(const [cls,left,top,angle] of [["c0","49.8vw","59.5vh","-4deg"],["c1","57.6vw","48.2vh","14deg"],["c2","49.6vw","36.8vh","3deg"],["c3","41.3vw","47.5vh","-13deg"]]){
   const start=tail.indexOf("> .cartaMesa."+cls);assert.ok(start>=0,"classe ausente: "+cls);
   const rule=tail.slice(start,tail.indexOf("}",start));
   assert.ok(rule.includes("left:"+left+"!important"),cls+" esquerda incorreta");
@@ -377,8 +378,8 @@ test("addTableCard mapeia cada posição visual às classes CSS reais",()=>{
   assert.ok(rule.includes("rotate("+angle+")!important"),cls+" ângulo incorreto");
  }
  assert.match(tail,/@media\(max-width:700px\)[\s\S]*#mesaCartas\{position:fixed!important;inset:0!important/);
- assert.match(tail,/> \.cartaMesa\.c3\{left:64vw!important/);
- assert.match(tail,/> \.cartaMesa\.c1\{left:36vw!important/);
+ assert.match(tail,/ > .cartaMesa.c3{left:36vw!important/);
+ assert.match(tail,/ > .cartaMesa.c1{left:64vw!important/);
  assert.match(style,/match-card-standard\.css\?v=42/);
  assert.match(html,/style\.css\?v=67/);
 });
