@@ -131,7 +131,7 @@ function attachSocialHandlers(io) {
     };
 
     // O core sinaliza somente depois de concluir a autenticação e preencher socket.user.
-    socket.on('userAuthenticated', refreshPresence);
+    socket.onUserAuthenticated = refreshPresence;
 
     socket.on('getFriends', async (callback) => {
       if (!requireSocialAccess(socket, 'getFriends', callback)) return;
