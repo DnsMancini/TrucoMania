@@ -5,10 +5,15 @@ function hiddenHand(hand) {
   return Array.from({ length: Array.isArray(hand) ? hand.length : 0 }, () => ({ hidden: true }));
 }
 
-function hiddenRoundCards(roundCards) {
+function hiddenRoundCards(roundCards, maoDeFerro = false) {
   if (!Array.isArray(roundCards)) return [];
   return roundCards.map(round => Array.isArray(round)
-    ? round.map(card => card ? { hidden: true } : null)
+    ? round.map(card => {
+      if (!card) return null;
+      // Na mão de ferro todas as cartas são privadas; fora dela, somente
+      // cartas encobertas são mascaradas durante a restauração da partida.
+      return maoDeFerro || card.covered ? { hidden: true } : card;
+    })
     : round
   );
 }
@@ -37,7 +42,7 @@ function buildGameState(room, playerIndex = null) {
     maoDe11DecisionMade: game.maoDe11DecisionMade,
     maoDeFerro: game.maoDeFerro,
     currentRound: game.currentRound,
-    roundCards: game.maoDeFerro ? hiddenRoundCards(game.roundCards) : game.roundCards,
+    roundCards: hiddenRoundCards(game.roundCards, game.maoDeFerro),
     playersInRound: game.playersInRound,
     roundStarter: game.roundStarter,
     turnStage: game.turnStage,
