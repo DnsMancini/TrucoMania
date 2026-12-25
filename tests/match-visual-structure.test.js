@@ -365,11 +365,11 @@ test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do log
 
 test("addTableCard mapeia cada posição visual às classes CSS reais e ancora as cartas na viewport",()=>{
  const table=read("client/game/table.js"),css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");
- assert.match(table,/const posicoes = \\['c0', 'c1', 'c2', 'c3'\\]/);
- assert.match(table,/cartaDiv\\.dataset\\.cardPlayer = String\\(player\\)/);
- assert.match(table,/cartaDiv\\.dataset\\.cardRound = String\\(round\\)/);
+ assert.match(table,/const posicoes = \['c0', 'c1', 'c2', 'c3'\]/);
+ assert.match(table,/cartaDiv\.dataset\.cardPlayer = String\(player\)/);
+ assert.match(table,/cartaDiv\.dataset\.cardRound = String\(round\)/);
  const tail=css.slice(css.lastIndexOf("/* Composição precisa das cartas jogadas"));
- assert.match(tail,/#gameWrapper:not\\(\\.game-hidden\\) #mesaCartas\\s*\\{[\\s\\S]*position:\\s*fixed\\s*!important;[\\s\\S]*inset:\\s*0\\s*!important;[\\s\\S]*left:\\s*0\\s*!important;[\\s\\S]*top:\\s*0\\s*!important;[\\s\\S]*width:\\s*100vw\\s*!important;[\\s\\S]*height:\\s*100vh\\s*!important;[\\s\\S]*transform:\\s*none\\s*!important/);
+ assert.match(tail,/#gameWrapper:not\(\.game-hidden\) #mesaCartas\s*\{[\s\S]*position:\s*fixed\s*!important;[\s\S]*inset:\s*0\s*!important;[\s\S]*left:\s*0\s*!important;[\s\S]*top:\s*0\s*!important;[\s\S]*width:\s*100vw\s*!important;[\s\S]*height:\s*100vh\s*!important;[\s\S]*transform:\s*none\s*!important/);
  for(const [cls,left,top,angle] of [["c0","49.8vw","59.5vh","-4deg"],["c1","57.6vw","48.2vh","14deg"],["c2","49.6vw","36.8vh","3deg"],["c3","41.3vw","47.5vh","-13deg"]]){
   const start=tail.indexOf("> .cartaMesa."+cls);assert.ok(start>=0,"classe ausente: "+cls);
   const rule=tail.slice(start,tail.indexOf("}",start));
@@ -377,9 +377,9 @@ test("addTableCard mapeia cada posição visual às classes CSS reais e ancora a
   assert.ok(rule.includes("top: "+top+" !important"),cls+" topo incorreto");
   assert.ok(rule.includes("rotate("+angle+")"),cls+" ângulo incorreto");
  }
- assert.match(tail,/@media\\s*\\(max-width:\\s*700px\\)[\\s\\S]*#mesaCartas\\s*\\{[\\s\\S]*position:\\s*fixed\\s*!important;[\\s\\S]*inset:\\s*0\\s*!important/);
- assert.match(tail,/> \\.cartaMesa\\.c3\\s*\\{\\s*left:\\s*36vw\\s*!important/);
- assert.match(tail,/> \\.cartaMesa\\.c1\\s*\\{\\s*left:\\s*64vw\\s*!important/);
- assert.match(style,/match-card-standard\\.css\\?v=43/);
- assert.match(html,/style\\.css\\?v=68/);
+ assert.match(tail,/@media\s*\(max-width:\s*700px\)[\s\S]*#mesaCartas\s*\{[\s\S]*position:\s*fixed\s*!important;[\s\S]*inset:\s*0\s*!important/);
+ assert.match(tail,/> \.cartaMesa\.c3\s*\{\s*left:\s*36vw\s*!important/);
+ assert.match(tail,/> \.cartaMesa\.c1\s*\{\s*left:\s*64vw\s*!important/);
+ assert.match(style,/match-card-standard\.css\?v=43/);
+ assert.match(html,/style\.css\?v=68/);
 });
