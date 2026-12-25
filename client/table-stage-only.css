@@ -1,19 +1,17 @@
-/* Mesa principal: imagem 16:9 de docs/mesa.jpg, servida pelo repositório público. */
+/* Fundo da partida: viewport completo, sem distorcer a imagem 16:9. */
 #gameWrapper:not(.game-hidden){
- position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
- display:block!important;overflow:hidden!important;isolation:isolate!important;
- background:radial-gradient(ellipse at 50% 48%,#28180e 0%,#170d07 58%,#080503 100%)!important;
+ position:fixed!important;inset:0!important;width:100vw!important;
+ height:100vh!important;height:100svh!important;height:100dvh!important;
+ min-width:0!important;min-height:0!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;overflow:hidden!important;box-sizing:border-box!important;
+ background-color:#080503!important;
+ background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/mesa.jpg")!important;
+ background-repeat:no-repeat!important;background-position:center center!important;background-size:cover!important;
 }
 #gameWrapper:not(.game-hidden)>.mesa{
- position:absolute!important;z-index:2!important;display:block!important;
- left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
- width:min(100vw,177.7778dvh)!important;height:min(100dvh,56.25vw)!important;
- aspect-ratio:16/9!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
- border:0!important;border-radius:0!important;background-color:transparent!important;
- background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/mesa.jpg")!important;background-position:center!important;
- background-repeat:no-repeat!important;background-size:contain!important;
- box-shadow:none!important;filter:none!important;overflow:visible!important;
-}
-@media(max-height:620px) and (min-width:701px){
- #gameWrapper:not(.game-hidden)>.mesa{width:min(100vw,177.7778dvh)!important;height:min(100dvh,56.25vw)!important}
+ position:absolute!important;inset:0!important;left:0!important;top:0!important;transform:none!important;
+ width:100vw!important;height:100vh!important;height:100svh!important;height:100dvh!important;
+ max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;filter:none!important;overflow:visible!important;pointer-events:none!important;
 }
