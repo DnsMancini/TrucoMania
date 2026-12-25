@@ -253,3 +253,18 @@ test('sprite sheet usa células reais com margens e gaps calibrados e escala uni
  assert.match(css,/\.cartaMesa\{aspect-ratio:112\/160!important/);
  assert.match(css,/#vira\{aspect-ratio:112\/160!important/);
 });
+
+
+test('mão do jogador fica apoiada na borda inferior sem conflito com badges e botões',()=>{
+ const css=read('client/match-card-standard.css'),style=read('client/style.css'),html=read('client/index.html');
+ const tail=css.slice(css.lastIndexOf('/* Correção definitiva da faixa inferior'));
+ assert.match(tail,/#mao\{[\s\S]*bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 4px\)!important;[\s\S]*z-index:58!important/);
+ assert.match(tail,/#p0,[\s\S]*#myTurnBadge\{z-index:52!important/);
+ assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{[\s\S]*z-index:62!important/);
+ assert.match(tail,/\.game-button-truco\{left:calc\(env\(safe-area-inset-left,0px\) \+ 12px\)!important/);
+ assert.match(tail,/\.game-button-correr\{right:calc\(env\(safe-area-inset-right,0px\) \+ 12px\)!important/);
+ assert.match(tail,/@media \(max-width:700px\) and \(orientation:portrait\)/);
+ assert.match(tail,/@media \(max-width:700px\) and \(orientation:landscape\)/);
+ assert.match(style,/match-card-standard\.css\?v=22/);
+ assert.match(html,/style\.css\?v=51/);
+});
