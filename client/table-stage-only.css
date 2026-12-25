@@ -1,6 +1,4 @@
-/* Mesa TrucoMania — arte vetorial em curvas Bézier, traçado pela referência 1536x1024.
-   A arte da mesa permanece como fundo; todos os elementos funcionais e visuais da partida
-   voltam a ser exibidos pelas camadas próprias, respeitando estados ocultos temporários. */
+/* Mesa principal: imagem 16:9 de docs/mesa.jpg, servida pelo repositório público. */
 #gameWrapper:not(.game-hidden){
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;
  display:block!important;overflow:hidden!important;isolation:isolate!important;
@@ -8,17 +6,14 @@
 }
 #gameWrapper:not(.game-hidden)>.mesa{
  position:absolute!important;z-index:2!important;display:block!important;
- left:50%!important;top:46%!important;transform:translate(-50%,-50%)!important;
- width:min(94vw,1560px)!important;height:auto!important;aspect-ratio:1440/700!important;
- max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
+ left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;
+ width:min(100vw,177.7778dvh)!important;height:min(100dvh,56.25vw)!important;
+ aspect-ratio:16/9!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;
  border:0!important;border-radius:0!important;background-color:transparent!important;
- background-image:url("/img/mesa-stage.svg?v=1")!important;background-position:center!important;
- background-repeat:no-repeat!important;background-size:100% 100%!important;
+ background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/mesa.jpg")!important;background-position:center!important;
+ background-repeat:no-repeat!important;background-size:contain!important;
  box-shadow:none!important;filter:none!important;overflow:visible!important;
 }
-@media(max-width:700px){
- #gameWrapper:not(.game-hidden)>.mesa{width:158vw!important;top:46%!important}
-}
 @media(max-height:620px) and (min-width:701px){
- #gameWrapper:not(.game-hidden)>.mesa{width:min(88vw,1560px)!important}
+ #gameWrapper:not(.game-hidden)>.mesa{width:min(100vw,177.7778dvh)!important;height:min(100dvh,56.25vw)!important}
 }
