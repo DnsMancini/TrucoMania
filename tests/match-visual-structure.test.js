@@ -343,7 +343,7 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
  assert.match(html,/style\.css\?v=71/);
- assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=45");'));
+ assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=46");'));
  const finalCss=css.slice(css.lastIndexOf('/* Composição desktop 16:9'));
  assert.ok(finalCss.includes('@media (min-width: 701px)'));
  assert.ok(finalCss.includes('top:6px!important;left:10px!important;'));
