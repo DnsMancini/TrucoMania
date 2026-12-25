@@ -993,18 +993,18 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  overflow:hidden!important;border-radius:8px!important;
 }
 
-/* Baralho oficial 4x10: recorte do sprite sheet docs/cartas baralho.png (1360x756).
+/* Baralho oficial 4x10: recorte do sprite sheet docs/cartas baralho.png (1280x752).
    A posição é calculada em CartaSprite conforme a linha do naipe e a coluna do valor. */
 #gameWrapper:not(.game-hidden) .carta-face.carta-sprite{
  position:absolute!important;inset:0!important;display:block!important;
  width:auto!important;height:auto!important;box-sizing:border-box!important;
  overflow:hidden!important;border:0!important;border-radius:6px!important;
  background-color:transparent!important;
- background-image:url("https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png")!important;
+ background-image:url("/docs/cartas%20baralho.png?v=1")!important;
  background-repeat:no-repeat!important;
- /* Zoom uniforme de 5% (1360x756 -> 1275% x 496.125%); o cálculo JS
+ /* Zoom uniforme de 5% (1280x752 -> 1200% x 493.5%); o cálculo JS
     reposiciona o centro da célula para preservar o alinhamento horizontal e vertical. */
- background-size:1275% 496.125%!important;
+ background-size:1200% 493.5%!important;
  background-position:var(--sprite-x) var(--sprite-y)!important;
  background-origin:border-box!important;background-clip:border-box!important;
  color:transparent!important;
@@ -1115,4 +1115,62 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
     max-width:38vw!important;
   }
   #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:48px!important}
+}
+
+
+/* Composição do topo e etiqueta independente da Vira: última camada responsiva. */
+#gameWrapper:not(.game-hidden) .match-brand{
+ width:clamp(220px,17vw,250px)!important;max-width:30vw!important;
+}
+#gameWrapper:not(.game-hidden) .match-brand-logo{max-height:98px!important}
+#gameWrapper:not(.game-hidden) #painelHistorico{z-index:42!important}
+#gameWrapper:not(.game-hidden) #placar{right:16px!important;left:auto!important;z-index:44!important}
+body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+ left:clamp(270px,19vw,350px)!important;right:auto!important;
+ top:calc(var(--tm-safe-t) + 16px)!important;z-index:81!important;
+}
+body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
+ left:44px!important;right:auto!important;top:50%!important;
+ max-width:min(34vw,360px)!important;white-space:nowrap!important;
+}
+#gameWrapper:not(.game-hidden) #vira{overflow:hidden!important;border-radius:8px!important}
+#gameWrapper:not(.game-hidden) #vira::before{content:none!important}
+#gameWrapper:not(.game-hidden) #vira .carta-face.carta-sprite{overflow:hidden!important;border-radius:8px!important}
+#gameWrapper:not(.game-hidden) .cartaMesa,
+#gameWrapper:not(.game-hidden) .cartaMesa .carta-face.carta-sprite,
+#gameWrapper:not(.game-hidden) #mao .playerCard,
+#gameWrapper:not(.game-hidden) #mao .playerCard .carta-face.carta-sprite{
+ overflow:hidden!important;border-radius:8px!important;
+}
+#gameWrapper:not(.game-hidden) #viraLabel{
+ position:fixed!important;display:block!important;left:50%;top:0;
+ transform:translate(-50%,-100%)!important;z-index:72!important;
+ padding:4px 13px!important;border:1px solid rgba(224,178,92,.9)!important;
+ border-radius:999px!important;background:rgba(7,12,9,.96)!important;
+ color:#ffe7a0!important;font-size:clamp(11px,1vw,15px)!important;
+ font-weight:900!important;line-height:1!important;white-space:nowrap!important;
+ box-shadow:0 3px 9px #000b!important;pointer-events:none!important;
+}
+#gameWrapper:not(.game-hidden) #viraLabel.oculto{display:none!important}
+@media(max-width:700px){
+ #gameWrapper:not(.game-hidden) .match-brand{width:clamp(104px,27vw,132px)!important;max-width:38vw!important}
+ #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:48px!important}
+ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
+  left:auto!important;right:calc(var(--tm-safe-r) + 8px)!important;
+  top:calc(var(--tm-safe-t) + 6px)!important;
+ }
+ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
+  left:auto!important;right:42px!important;top:50%!important;
+  max-width:calc(100vw - 180px)!important;white-space:normal!important;
+ }
+}
+@media(min-width:701px) and (orientation:landscape){
+ #gameWrapper:not(.game-hidden) #painelHistorico{
+  left:18px!important;right:auto!important;top:140px!important;
+  transform:none!important;
+ }
+ #gameWrapper:not(.game-hidden) #placar{
+  left:auto!important;right:16px!important;top:12px!important;
+  width:clamp(270px,20vw,320px)!important;
+ }
 }
