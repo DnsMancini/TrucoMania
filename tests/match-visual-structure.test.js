@@ -300,27 +300,29 @@ test('seleção de cartas usa indicador de turno separado e permite arrastar à 
  assert.match(css,/transform:translateY\(-22px\) scale\(1\.05\)!important/);
  assert.match(css,/transition:transform \.2s ease/);
 });
-test('logo e painel de rodada ficam fixos no topo esquerdo em posições independentes',()=>{
+test('logo e painel de rodada são irmãos e permanecem em posições independentes em qualquer orientação',()=>{
  const html=read('client/index.html'),css=read('client/match-card-standard.css'),style=read('client/style.css');
- const wrapper=html.indexOf('id="gameWrapper"'),brand=html.indexOf('class="match-brand"'),panel=html.indexOf('id="painelHistorico"');
- assert.ok(brand>wrapper&&panel>wrapper,'logo e painel devem pertencer à estrutura da partida');
+ const brand=html.indexOf('class="match-brand"'),logo=html.indexOf('class="match-brand-logo"'),panel=html.indexOf('id="painelHistorico"');
+ assert.ok(brand>=0&&logo>brand&&panel>logo,'logo e painel devem pertencer à estrutura da partida');
  assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
- assert.match(html,/class="match-brand"[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"/);
- const finalCss=css.slice(css.lastIndexOf('/* Correção final solicitada: marca e rodada'));
- assert.match(finalCss,/#gameWrapper:not\(\.game-hidden\) \.match-brand\{[\s\S]*position:fixed!important[\s\S]*left:calc\(var\(--tm-safe-l, 0px\) \+ 18px\)!important[\s\S]*top:calc\(var\(--tm-safe-t, 0px\) \+ 12px\)!important[\s\S]*width:clamp\(230px,18\.5vw,275px\)!important[\s\S]*z-index:65!important/);
- assert.match(finalCss,/#gameWrapper:not\(\.game-hidden\) #painelHistorico\{[\s\S]*position:fixed!important[\s\S]*top:calc\(var\(--tm-safe-t, 0px\) \+ 118px\)!important[\s\S]*min-width:195px!important[\s\S]*z-index:64!important/);
- assert.match(finalCss,/@media\(max-width:700px\)[\s\S]*\.match-brand\{[\s\S]*width:175px!important[\s\S]*top:8px!important[\s\S]*left:10px!important[\s\S]*#gameWrapper:not\(\.game-hidden\) #painelHistorico\{[\s\S]*top:76px!important[\s\S]*left:10px!important[\s\S]*flex-direction:row!important/);
- assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=34");'));
- assert.match(html,/style\.css\?v=59/);
+ assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\\/docs\\/Logo\\.png\\?v=1"[^>]*><\\/div><div id="painelHistorico"/);
+ assert.match(html,/style\\.css\\?v=60/);
+ assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=35");'));
+ const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
+ assert.match(finalCss,/\.match-brand\{[\s\S]*top:12px!important[\s\S]*left:18px!important[\s\S]*width:240px!important[\s\S]*z-index:65!important/);
+ assert.match(finalCss,/#painelHistorico\{[\s\S]*top:125px!important[\s\S]*left:18px!important[\s\S]*z-index:66!important/);
 });
-test('verso das cartas usa docs/fundo.png sem moldura externa em bots, mão e mesa',()=>{
- const css=read('client/match-card-standard.css'),finalCss=css.slice(css.lastIndexOf('/* Correção final solicitada: marca e rodada'));
- assert.match(finalCss,/\.carta\.virada[\s\S]*#mao>\.playerCard\.virada[\s\S]*#hand1 \.carta[\s\S]*#hand2 \.carta[\s\S]*#hand3 \.carta[\s\S]*#mesaCartas \.carta\.virada/);
- assert.match(finalCss,/background-image:url\("\/docs\/fundo\.png\?v=3"\)!important/);
- assert.match(finalCss,/padding:0!important;[\s\S]*border:none!important;[\s\S]*outline:none!important;[\s\S]*background-color:transparent!important;[\s\S]*background-size:100% 100%!important;[\s\S]*box-shadow:none!important/);
- assert.match(finalCss,/aspect-ratio:111\/158!important/);
- assert.match(finalCss,/#mesaCartas>\.cartaMesa:has\(>\.carta\.virada\)\{[\s\S]*border:none!important[\s\S]*background:transparent!important/);
+test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas',()=>{
+ const css=read('client/match-card-standard.css');
+ const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
+ for(const selector of ['.carta.virada','#mao > .playerCard.virada','#hand1 .carta','#hand2 .carta','#hand3 .carta','#mesaCartas .carta.virada']) assert.ok(finalCss.includes(selector),'seletor ausente: '+selector);
+ assert.match(finalCss,/border:2\.5px solid #f7f3e8!important/);
+ assert.match(finalCss,/background-image:url\("\/docs\/fundo\.png\?v=4"\)!important/);
+ assert.match(finalCss,/background-size:112% 112%!important/);
+ assert.match(finalCss,/background-color:#9e1922!important/);
+ assert.match(finalCss,/#mao > \.playerCard\.virada > \.carta\.virada\{[\s\S]*border:0!important/);
+ assert.match(finalCss,/#mesaCartas > \.cartaMesa > \.carta\.virada\{[\s\S]*border:2\.5px solid #f7f3e8!important/);
 });
 test('seleção inicial não depende do turno e segundo clique só envia se o estado confirmar a vez',()=>{
  const events=read('client/game-events.js');
