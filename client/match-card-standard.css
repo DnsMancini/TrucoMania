@@ -1062,3 +1062,49 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #mao{bottom:env(safe-area-inset-bottom,0px)!important;z-index:30!important}
 #gameWrapper:not(.game-hidden) .game-button-truco,
 #gameWrapper:not(.game-hidden) .game-button-correr{bottom:calc(env(safe-area-inset-bottom,0px) + 65px)!important}
+
+
+/* Logo oficial da partida: canto superior esquerdo, sem superfície clicável. */
+#gameWrapper:not(.game-hidden) .match-brand{
+  position:fixed!important;
+  left:calc(var(--tm-safe-l, 0px) + 16px)!important;
+  top:calc(var(--tm-safe-t, 0px) + 10px)!important;
+  width:clamp(128px, 13vw, 190px)!important;
+  max-width:34vw!important;
+  height:auto!important;
+  margin:0!important;
+  padding:0!important;
+  display:block!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  filter:none!important;
+  pointer-events:none!important;
+  z-index:48!important;
+}
+#gameWrapper:not(.game-hidden) .match-brand-logo{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  height:auto!important;
+  max-height:clamp(48px, 8vh, 92px)!important;
+  object-fit:contain!important;
+  object-position:left top!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  pointer-events:none!important;
+}
+@media(orientation:portrait) and (max-width:700px){
+  #gameWrapper:not(.game-hidden) .match-brand{
+    left:calc(var(--tm-safe-l, 0px) + 8px)!important;
+    top:calc(var(--tm-safe-t, 0px) + 5px)!important;
+    width:clamp(104px, 27vw, 132px)!important;
+    max-width:38vw!important;
+  }
+  #gameWrapper:not(.game-hidden) .match-brand-logo{max-height:48px!important}
+}
