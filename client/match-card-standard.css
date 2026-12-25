@@ -828,3 +828,28 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   max-height:25vh!important;z-index:39!important;
  }
 }
+
+/* Composição desktop landscape alinhada à referência; regras portrait permanecem intactas. */
+@media (min-width:701px) and (orientation:landscape){
+ #gameWrapper:not(.game-hidden) #mesaCartas{width:min(38vw,520px)!important;height:min(32vh,300px)!important;max-width:none!important;max-height:none!important;left:50%!important;top:47%!important;transform:translate(-50%,-50%)!important;}
+ #gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{width:clamp(64px,6vw,94px)!important;height:calc(clamp(64px,6vw,94px)*88/63)!important;}
+ #gameWrapper:not(.game-hidden) #vira{left:66%!important;top:44%!important;z-index:35!important;}
+ #gameWrapper:not(.game-hidden) #vira::before{content:"Vira";position:absolute;left:50%;top:-40px;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;min-width:70px;height:30px;padding:0 12px;border:2px solid #c99b42;border-radius:18px;background:rgba(12,17,13,.94);color:#ffe08a;font-size:clamp(14px,1.4vw,20px);font-weight:800;line-height:1;box-shadow:0 2px 8px #0009;white-space:nowrap;z-index:5;}
+ #gameWrapper:not(.game-hidden) .game-button-truco{left:calc(50% - clamp(220px,18vw,300px))!important;right:auto!important;bottom:calc(var(--tm-safe-b) + 112px)!important;top:auto!important;transform:translateX(-50%)!important;z-index:45!important;}
+ #gameWrapper:not(.game-hidden) .game-button-correr{right:calc(50% - clamp(220px,18vw,300px))!important;left:auto!important;bottom:calc(var(--tm-safe-b) + 112px)!important;top:auto!important;transform:translateX(50%)!important;z-index:45!important;}
+ #gameWrapper:not(.game-hidden) #painelEventosPartida{left:auto!important;right:16px!important;top:calc(12px + 150px)!important;bottom:auto!important;width:clamp(260px,20vw,320px)!important;max-width:320px!important;max-height:24vh!important;z-index:38!important;}
+ #gameWrapper:not(.game-hidden) #painelEventosPartida.eventos-abertos{max-height:38vh!important;}
+ #gameWrapper:not(.game-hidden) #p0{left:50%!important;right:auto!important;bottom:calc(var(--tm-safe-b) + 205px)!important;top:auto!important;transform:translateX(-50%)!important;}
+ #gameWrapper:not(.game-hidden) #mao{left:50%!important;right:auto!important;bottom:calc(var(--tm-safe-b) + 10px)!important;top:auto!important;transform:translateX(-50%)!important;gap:clamp(8px,1vw,18px)!important;}
+ #gameWrapper:not(.game-hidden) #mao>.playerCard{width:clamp(88px,7vw,120px)!important;height:calc(clamp(88px,7vw,120px)*88/63)!important;}
+ #gameWrapper:not(.game-hidden) #myTurnBadge{position:absolute;left:50%;bottom:calc(var(--tm-safe-b) + 205px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:53;pointer-events:none;color:#fff;font-weight:800;text-shadow:0 2px 4px #000;}
+ #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-avatar{width:clamp(52px,5vw,76px);height:clamp(52px,5vw,76px);border:3px solid #d7a64c;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#15314a,#07111e);font-size:30px;color:#e8f3ff;box-shadow:0 2px 8px #0009;}
+ #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-label,#gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{min-width:120px;text-align:center;padding:5px 14px;border:1px solid #b68a3d;border-radius:18px;background:rgba(7,10,8,.94);font-size:clamp(13px,1.3vw,18px);line-height:1.1;}
+ #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{display:none;background:#087b2c;border-color:#45b75d;}
+ #gameWrapper:not(.game-hidden) #myTurnBadge.is-my-turn .my-turn-active{display:block;}
+ #gameWrapper:not(.game-hidden) #painelHistorico{left:18px!important;top:140px!important;}
+ #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:22%!important;top:44%!important;}
+ #gameWrapper:not(.game-hidden) #placar{right:16px!important;top:12px!important;width:clamp(270px,20vw,320px)!important;z-index:42!important;}
+ #compartilharSala{left:clamp(350px,24vw,460px)!important;right:auto!important;top:18px!important;z-index:41!important;}
+ #codigoSalaHint{left:clamp(350px,24vw,460px)!important;right:auto!important;top:65px!important;white-space:nowrap!important;z-index:41!important;}
+}
