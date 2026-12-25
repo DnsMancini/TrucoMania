@@ -214,12 +214,12 @@ test('engine e catálogo usam ranks idênticos do baralho de 40 cartas',()=>{con
 test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas três áreas',()=>{
  const assets=read('client/card-assets.js'),game=read('client/game.js'),css=read('client/match-card-standard.css'),table=read('client/game/table.js');
  assert.match(assets,/cartas%20baralho\.png/);
- assert.match(assets,/width:1360,height:756,cardWidth:112,cardHeight:160/);
+ assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);
  assert.match(assets,/suitRows:Object\.freeze\(\{ouros:0,espadas:1,copas:2,paus:3\}\)/);
  assert.match(game,/function CartaSprite\(card\)/);
  assert.match(game,/--sprite-x:/);assert.match(game,/--sprite-y:/);
  assert.match(game,/function createCardHTML\(card\)\{return CartaSprite/);
- assert.match(css,/background-size:1275% 496\.125%!important/);
+ assert.match(css,/background-size:1200% 493\.5%!important/);
  assert.match(css,/#gameWrapper:not\(\.game-hidden\) #mao \.playerCard,[\s\S]*overflow:hidden!important;border-radius:8px!important/);
  assert.match(css,/background-position:var\(--sprite-x\) var\(--sprite-y\)!important/);
  assert.match(css,/aspect-ratio:112\/160!important/);
@@ -228,7 +228,7 @@ test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas três �
 test('sprite sheet mapeia os 40 pares na coluna e linha corretas',()=>{
  const vm=require('node:vm'),assets=read('client/card-assets.js'),game=read('client/game.js');
  const ranks=['4','5','6','7','Q','J','K','A','2','3'],rows={ouros:0,espadas:1,copas:2,paus:3};
- const sheet={image:'https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png',width:1360,height:756,cardWidth:112,cardHeight:160,originX:41,originY:34,columnStep:128,rowStep:176,suitRows:rows};
+ const sheet={image:'https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png',width:1280,height:752,cardWidth:112,cardHeight:160,originX:41,originY:34,columnStep:128,rowStep:176,suitRows:rows};
  const ctx={console,Object,String,TypeError,Error,window:{TRUCOMANIA_ASSETS:{CARD_SPRITE:sheet,DECK_RANKS:ranks}},TRUCOMANIA_ASSETS:{CARD_SPRITE:sheet,DECK_RANKS:ranks}};
  const between=(a,b)=>game.slice(game.indexOf(a),game.indexOf(b,game.indexOf(a)));
  const valid=between('const TRUCO_RANKS=','function CartaProcedural');
@@ -246,11 +246,11 @@ test('sprite sheet mapeia os 40 pares na coluna e linha corretas',()=>{
 
 test('sprite sheet usa células reais com margens e gaps calibrados e escala uniforme',()=>{
  const assets=read('client/card-assets.js'),game=read('client/game.js'),css=read('client/match-card-standard.css');
- assert.match(assets,/width:1360,height:756,cardWidth:112,cardHeight:160/);
- assert.match(assets,/originX:41,originY:34,columnGap:16,rowGap:16,marginRight:55,marginBottom:34/);
+ assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);
+ assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);
  assert.match(game,/const zoom=1\.05/); assert.match(game,/sheet\.cardWidth\+sheet\.columnGap\)\*col\+\(sheet\.cardWidth-visibleWidth\)\/2/);
  assert.match(game,/sheet\.cardHeight\+sheet\.rowGap\)\*row\+\(sheet\.cardHeight-visibleHeight\)\/2/);
- assert.match(css,/background-size:1275% 496\.125%!important/);
+ assert.match(css,/background-size:1200% 493\.5%!important/);
  assert.match(css,/\.carta-face\.carta-sprite\{[\s\S]*inset:0!important/);
  assert.match(css,/#vira \.carta-face\.carta-sprite\{inset:0!important/);
  assert.match(css,/\.cartaMesa \.carta-face\.carta-sprite\{inset:0!important/);
@@ -270,8 +270,8 @@ test('mão do jogador fica apoiada na borda inferior sem conflito com badges e b
  assert.match(tail,/\.game-button-correr\{right:calc\(env\(safe-area-inset-right,0px\) \+ 12px\)!important/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:portrait\)/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:landscape\)/);
- assert.match(style,/match-card-standard\.css\?v=23/);
- assert.match(html,/style\.css\?v=52/);
+ assert.match(style,/match-card-standard\.css\?v=26/);
+ assert.match(html,/style\.css\?v=53/);
 });
 
 
@@ -281,6 +281,9 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
  assert.match(tail,/#mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.doesNotMatch(tail,/#mao>\.playerCard/);
  assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 65px\)!important\}/);
- assert.match(style,/match-card-standard\.css\?v=23/);
- assert.match(html,/style\.css\?v=52/);
+ assert.match(style,/match-card-standard\.css\?v=26/);
+ assert.match(html,/style\.css\?v=53/);
 });
+
+
+test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=1'/);assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=1"\)/);assert.match(css,/background-size:1200% 493\.5%!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(220px,17vw,250px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=26/);});
