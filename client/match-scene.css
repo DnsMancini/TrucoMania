@@ -60,7 +60,7 @@
 #hand1 .carta,#hand2 .carta,#hand3 .carta{
   width:clamp(58px,5.6vw,88px);height:clamp(86px,8.1vw,128px);
   margin-left:clamp(-24px,-1.3vw,-12px);border:2px solid rgba(255,255,255,.9);
-  border-radius:9px;background:#fff url("/img/carta-copag-vermelha.png") center/cover no-repeat;
+  border-radius:9px;background:#fff url("/docs/fundo.png?v=1") center/cover no-repeat;
   box-shadow:0 8px 15px rgba(0,0,0,.52),inset 0 0 0 2px rgba(255,255,255,.4);
 }
 #hand1 .carta:first-child,#hand2 .carta:first-child,#hand3 .carta:first-child{margin-left:0}
@@ -86,7 +86,7 @@
 #mao .playerCard:nth-child(3){transform:rotate(8deg) translateY(8px)}
 #mao .playerCard:hover,#mao .playerCard.carta-selecionada{z-index:4;transform:translateY(-22px) rotate(0) scale(1.04);filter:brightness(1.04)}
 .carta{position:relative;box-sizing:border-box;display:flex;align-items:center;justify-content:center;overflow:hidden;user-select:none}
-.carta.virada{background:#fff url("/img/carta-copag-vermelha.png") center/cover no-repeat!important;border:2px solid #fff}
+.carta.virada{background:#fff url("/docs/fundo.png?v=1") center/cover no-repeat!important;border:2px solid #fff}
 .carta.playerCard{background:linear-gradient(145deg,#fff 0%,#faf9f5 70%,#dedbd2 100%);color:#111}
 .carta-corner{position:absolute;font-family:Georgia,serif;font-weight:900;line-height:.9;font-size:clamp(13px,1.15vw,18px)}
 .top-left{top:7px;left:8px}.bottom-right{right:8px;bottom:7px;transform:rotate(180deg)}
