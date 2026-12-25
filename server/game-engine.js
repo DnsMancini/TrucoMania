@@ -101,15 +101,18 @@ class Game4P {
     if (!this.roundCards[this.currentRound]) this.roundCards[this.currentRound] = new Array(NUM_PLAYERS).fill(null);
     if (this.roundCards[this.currentRound][playerIndex]) return false;
     const played = hand.splice(cardIndex, 1)[0];
-    // A visibilidade é determinada exclusivamente pelo estado da partida; nunca pelo payload do cliente.
-    const hideCard = this.maoDeFerro;
+    // A mão de ferro oculta a identidade, mas mantém a força real da carta.
+    // Uma carta encoberta pelo jogador também fica oculta, porém não participa
+    // da comparação de força. Essa decisão é validada e armazenada no servidor.
+    const hideCard = this.maoDeFerro || (!this.maoDeFerro && card.hidden === true);
+    const coveredCard = !this.maoDeFerro && card.hidden === true;
+    const storedCard = coveredCard ? { ...played, covered: true } : played;
     const publicCard = hideCard ? { hidden: true } : played;
     if (this.offlineActionTimer) { clearTimeout(this.offlineActionTimer); this.offlineActionTimer = null; }
     if (this.playersInRound === 0) this.roundStarter = playerIndex;
 
-    // O servidor mantém a carta real para calcular a rodada. A ocultação
-    // acontece somente no evento público enviado aos clientes.
-    this.roundCards[this.currentRound][playerIndex] = played;
+    // A carta real permanece privada no estado do servidor.
+    this.roundCards[this.currentRound][playerIndex] = storedCard;
     this.playersInRound++;
     this.emit('cardPlayed', { player: playerIndex, card: publicCard, hidden: hideCard, round: this.currentRound }, 'all');
     if (this.playersInRound === NUM_PLAYERS) this.resolveRound();
@@ -119,9 +122,9 @@ class Game4P {
 
   resolveRound() {
     const round = this.roundCards[this.currentRound] || []; let maxStrength = -Infinity;
-    for (const card of round) if (card && !card.hidden) maxStrength = Math.max(maxStrength, cardStrength(card, this.vira.rank));
+    for (const card of round) if (card && !card.covered) maxStrength = Math.max(maxStrength, cardStrength(card, this.vira.rank));
     const strongestPlayers = [];
-    for (let i = 0; i < NUM_PLAYERS; i++) { const card = round[i]; if (card && !card.hidden && cardStrength(card, this.vira.rank) === maxStrength) strongestPlayers.push(i); }
+    for (let i = 0; i < NUM_PLAYERS; i++) { const card = round[i]; if (card && !card.covered && cardStrength(card, this.vira.rank) === maxStrength) strongestPlayers.push(i); }
     const strongestTeams = [...new Set(strongestPlayers.map(i => i % 2))];
     let winnerPlayer = -1;
     if (strongestTeams.length === 1) {
