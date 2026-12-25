@@ -1793,3 +1793,26 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 @media(max-width:700px){
  #gameWrapper:not(.game-hidden) #painelHistorico{top:112px!important}
 }
+
+
+/* Correção da referência: mãos laterais deitadas e painel abaixo do logo. */
+#gameWrapper:not(.game-hidden) #game #hand1 {
+ position:fixed!important;left:11.8vw!important;right:auto!important;top:50vh!important;
+ transform:translate(-50%,-50%)!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;width:auto!important;height:auto!important;gap:0!important;z-index:42!important;
+}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta + .carta{margin-top:-78%!important}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta:nth-child(1){transform:rotate(78deg)!important;z-index:1}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta:nth-child(2){transform:rotate(90deg)!important;z-index:2}
+#gameWrapper:not(.game-hidden) #game #hand1 > .carta:nth-child(3){transform:rotate(102deg)!important;z-index:3}
+#gameWrapper:not(.game-hidden) #game #hand3 {
+ position:fixed!important;right:11.8vw!important;left:auto!important;top:50vh!important;
+ transform:translate(50%,-50%)!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;width:auto!important;height:auto!important;gap:0!important;z-index:42!important;
+}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta + .carta{margin-top:-78%!important}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta:nth-child(1){transform:rotate(-78deg)!important;z-index:1}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta:nth-child(2){transform:rotate(-90deg)!important;z-index:2}
+#gameWrapper:not(.game-hidden) #game #hand3 > .carta:nth-child(3){transform:rotate(-102deg)!important;z-index:3}
+#gameWrapper:not(.game-hidden) #painelHistorico{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important}
+@media(max-width:700px){#gameWrapper:not(.game-hidden) #painelHistorico{top:112px!important}}
