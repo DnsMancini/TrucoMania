@@ -306,7 +306,7 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.ok(brand>=0&&logo>brand&&panel>logo,'logo e painel devem pertencer à estrutura da partida');
  assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
- assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\\/docs\\/Logo\\.png\\?v=1"[^>]*><\\/div><div id="painelHistorico"/);
+ assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
  assert.match(html,/style\\.css\\?v=60/);
  assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=35");'));
  const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
