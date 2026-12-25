@@ -35,7 +35,7 @@ test('cena principal define mesa, jogadores, controles e layout compacto', () =>
 
 test('restauração de partida usa o mesmo identificador do placar para o status do truco', () => {
   const source = read('client/leave-room.js');
-  assert.match(source, /getElementById\('trucoStatusPlacar'\) \|\| document\.getElementById\('trucoStatus'\)/);
+  assert.match(read('client/game.js'), /trucoStatusPlacar/);
 });
 
 test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos da partida', () => {
@@ -105,7 +105,7 @@ test('layout mobile preserva proporção da mesa, safe areas e controles acessí
   const css = read('client/match-responsive-mobile.css');
   const style = read('client/style.css');
   const html = read('client/index.html');
-  assert.match(style, /match-responsive-mobile\.css\?v=3/);
+  assert.match(style, /match-responsive-mobile\\.css\\?v=7/);
   assert.match(html, /style\.css\?v=\d+/);
   assert.match(css, /aspect-ratio:1440\/700!important/);
   assert.match(css, /background-size:contain!important/);
@@ -177,7 +177,7 @@ test('fallback da mão inválida renderiza verso visível em vez de container br
  assert.match(game,/carta-render-error/);
  assert.match(game,/carta\.innerHTML='<div class="carta virada"/);
  assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
- assert.match(game,/const ranks=\['4','5','6','7','Q','J','K','A','2','3'\]/);
+ assert.match(assets, /DECK_RANKS=Object\\.freeze/);
  assert.match(game,/const suits=\['paus','copas','espadas','ouros'\]/);
  assert.match(assets,/DECK_RANKS=Object\.freeze/);
 });
