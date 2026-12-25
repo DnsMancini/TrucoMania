@@ -363,23 +363,23 @@ test('seleção inicial não depende do turno e segundo clique só envia se o es
 test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do logo",()=>{const css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");const tail=css.slice(css.lastIndexOf("/* Correção da referência:"));assert.match(tail,/#hand1[\s\S]*left:11\.8vw!important[\s\S]*top:50vh!important/);assert.match(tail,/#hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);for(const deg of ["78","90","102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));for(const deg of ["-78","-90","-102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));assert.match(tail,/#hand3[\s\S]*right:11\.8vw!important/);assert.match(tail,/#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);assert.match(tail,/@media\(max-width:700px\)[\s\S]*top:112px!important/);assert.match(style,/match-card-standard\.css\?v=43/);assert.match(html,/style\.css\?v=68/);});
 
 
-test("addTableCard mapeia cada posição visual às classes CSS reais",()=>{
+test("addTableCard mapeia cada posição visual às classes CSS reais e ancora as cartas na viewport",()=>{
  const table=read("client/game/table.js"),css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");
- assert.match(table,/const posicoes = \['c0', 'c1', 'c2', 'c3'\]/);
- assert.match(table,/cartaDiv\.dataset\.cardPlayer = String\(player\)/);
- assert.match(table,/cartaDiv\.dataset\.cardRound = String\(round\)/);
+ assert.match(table,/const posicoes = \\['c0', 'c1', 'c2', 'c3'\\]/);
+ assert.match(table,/cartaDiv\\.dataset\\.cardPlayer = String\\(player\\)/);
+ assert.match(table,/cartaDiv\\.dataset\\.cardRound = String\\(round\\)/);
  const tail=css.slice(css.lastIndexOf("/* Composição precisa das cartas jogadas"));
- assert.match(tail,/#gameWrapper:not\(\.game-hidden\) #mesaCartas\s*\{[\s\S]*inset:\s*0!important;[\s\S]*width:\s*100vw!important;[\s\S]*height:\s*100vh!important;[\s\S]*transform:\s*none!important/);
+ assert.match(tail,/#gameWrapper:not\\(\\.game-hidden\\) #mesaCartas\\s*\\{[\\s\\S]*position:\\s*fixed\\s*!important;[\\s\\S]*inset:\\s*0\\s*!important;[\\s\\S]*left:\\s*0\\s*!important;[\\s\\S]*top:\\s*0\\s*!important;[\\s\\S]*width:\\s*100vw\\s*!important;[\\s\\S]*height:\\s*100vh\\s*!important;[\\s\\S]*transform:\\s*none\\s*!important/);
  for(const [cls,left,top,angle] of [["c0","49.8vw","59.5vh","-4deg"],["c1","57.6vw","48.2vh","14deg"],["c2","49.6vw","36.8vh","3deg"],["c3","41.3vw","47.5vh","-13deg"]]){
   const start=tail.indexOf("> .cartaMesa."+cls);assert.ok(start>=0,"classe ausente: "+cls);
   const rule=tail.slice(start,tail.indexOf("}",start));
-  assert.ok(rule.includes("left:"+left+"!important"),cls+" esquerda incorreta");
-  assert.ok(rule.includes("top:"+top+"!important"),cls+" topo incorreto");
-  assert.ok(rule.includes("rotate("+angle+")!important"),cls+" ângulo incorreto");
+  assert.ok(rule.includes("left: "+left+" !important"),cls+" esquerda incorreta");
+  assert.ok(rule.includes("top: "+top+" !important"),cls+" topo incorreto");
+  assert.ok(rule.includes("rotate("+angle+")"),cls+" ângulo incorreto");
  }
- assert.match(tail,/@media\(max-width:700px\)[\s\S]*#mesaCartas\{position:fixed!important;inset:0!important/);
+ assert.match(tail,/@media\\s*\\(max-width:\\s*700px\\)[\\s\\S]*#mesaCartas\\s*\\{[\\s\\S]*position:\\s*fixed\\s*!important;[\\s\\S]*inset:\\s*0\\s*!important/);
  assert.match(tail,/> \\.cartaMesa\\.c3\\s*\\{\\s*left:\\s*36vw\\s*!important/);
  assert.match(tail,/> \\.cartaMesa\\.c1\\s*\\{\\s*left:\\s*64vw\\s*!important/);
- assert.match(style,/match-card-standard\.css\?v=43/);
- assert.match(html,/style\.css\?v=68/);
+ assert.match(style,/match-card-standard\\.css\\?v=43/);
+ assert.match(html,/style\\.css\\?v=68/);
 });
