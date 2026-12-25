@@ -71,7 +71,7 @@
 
 (() => {
   'use strict';
-  const labels = { truco: 'TRUCO!', retruco: 'TRUCO 6!', valenove: 'TRUCO 9!', valedoze: 'TRUCO 12!', '6': 'TRUCO 6!', '9': 'TRUCO 9!', '12': 'TRUCO 12!' };
+  const labels = { truco: 'TRUCO!', retruco: 'SEIS!', valenove: 'NOVE!', valedoze: 'DOZE!', '6': 'SEIS!', '9': 'NOVE!', '12': 'DOZE!' };
   window.mostrarAnuncioTruco = level => {
     const text = labels[level] || labels.truco;
     let el = document.getElementById('anuncioTruco');
