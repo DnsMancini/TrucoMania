@@ -237,3 +237,19 @@ test('sprite sheet mapeia os 40 pares na coluna e linha corretas',()=>{
  }
  assert.throws(()=>ctx.CartaSprite({rank:'10',suit:'ouros'}),/Carta inválida/);
 });
+
+
+test('sprite sheet usa células reais com margens e gaps calibrados e escala uniforme',()=>{
+ const assets=read('client/card-assets.js'),game=read('client/game.js'),css=read('client/match-card-standard.css');
+ assert.match(assets,/width:1360,height:756,cardWidth:112,cardHeight:160/);
+ assert.match(assets,/originX:41,originY:34,columnStep:128,rowStep:176/);
+ assert.match(game,/\(sheet\.originX\+sheet\.columnStep\*col\)\/\(sheet\.width-sheet\.cardWidth\)/);
+ assert.match(game,/\(sheet\.originY\+sheet\.rowStep\*row\)\/\(sheet\.height-sheet\.cardHeight\)/);
+ assert.match(css,/background-size:1214\.285714% auto!important/);
+ assert.match(css,/\.carta-face\.carta-sprite\{[\s\S]*inset:0!important/);
+ assert.match(css,/#vira \.carta-face\.carta-sprite\{inset:0!important/);
+ assert.match(css,/\.cartaMesa \.carta-face\.carta-sprite\{inset:0!important/);
+ assert.match(css,/#mao \.playerCard\{aspect-ratio:112\/160!important/);
+ assert.match(css,/\.cartaMesa\{aspect-ratio:112\/160!important/);
+ assert.match(css,/#vira\{aspect-ratio:112\/160!important/);
+});
