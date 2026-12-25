@@ -310,18 +310,18 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.match(html,/style\.css\?v=60/);
  assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=35");'));
  const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
- assert.match(finalCss,/\.match-brand\{[\s\S]*top:12px!important[\s\S]*left:18px!important[\s\S]*width:240px!important[\s\S]*z-index:65!important/);
- assert.match(finalCss,/#painelHistorico\{[\s\S]*top:125px!important[\s\S]*left:18px!important[\s\S]*z-index:66!important/);
+ assert.match(finalCss,/\.match-brand\s*\{[\s\S]*top:\s*12px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*width:\s*240px\s*!important[\s\S]*z-index:\s*65\s*!important/);
+ assert.match(finalCss,/#painelHistorico\s*\{[\s\S]*top:\s*125px\s*!important[\s\S]*left:\s*18px\s*!important[\s\S]*z-index:\s*66\s*!important/);
 });
 test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas',()=>{
  const css=read('client/match-card-standard.css');
  const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
  for(const selector of ['.carta.virada','#mao > .playerCard.virada','#hand1 .carta','#hand2 .carta','#hand3 .carta','#mesaCartas .carta.virada']) assert.ok(finalCss.includes(selector),'seletor ausente: '+selector);
  assert.match(finalCss,/border:\s*2\.5px solid #f7f3e8\s*!important/);
- assert.match(finalCss,/background-image:url\("\/docs\/fundo\.png\?v=4"\)!important/);
- assert.match(finalCss,/background-size:112% 112%!important/);
- assert.match(finalCss,/background-color:#9e1922!important/);
- assert.match(finalCss,/#mao > \.playerCard\.virada > \.carta\.virada\{[\s\S]*border:0!important/);
+ assert.match(finalCss,/background-image:\s*url\("\/docs\/fundo\.png\?v=4"\)\s*!important/);
+ assert.match(finalCss,/background-size:\s*112% 112%\s*!important/);
+ assert.match(finalCss,/background-color:\s*#9e1922\s*!important/);
+ assert.match(finalCss,/#mao > \.playerCard\.virada > \.carta\.virada\s*\{[\s\S]*border:\s*0\s*!important/);
  assert.match(finalCss,/#mesaCartas > \.cartaMesa > \.carta\.virada\{[\s\S]*border:\s*2\.5px solid #f7f3e8\s*!important/);
 });
 test('seleção inicial não depende do turno e segundo clique só envia se o estado confirmar a vez',()=>{
