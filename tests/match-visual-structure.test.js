@@ -138,7 +138,7 @@ test('baralho e layout final são importados depois das camadas antigas', () => 
 test('renderização de cartas inválidas nunca cria face branca sem conteúdo', () => {
  const game=read('client/game.js');
  assert.match(game,/function cartaValida\(card\)/);
- assert.match(game,//assertCartaValida\(c,'mão do jogador'\)//);
+ assert.match(game,/assertCartaValida\\(c,'mão do jogador'\\)/);
  assert.match(game,/carta\.className='carta playerCard'\+\(mostrarFace\?'':' virada'\)/);
  assert.match(game,/INDISP\./);
 });
@@ -161,7 +161,7 @@ test('três mãos dos bots usam cartas legíveis em proporção de baralho', () 
 test('cartas da mesa e da mão têm dimensões explícitas e fallback de verso', () => {
  const game=read('client/game.js'),table=read('client/game/table.js'),css=read('client/match-card-standard.css');
  assert.match(game,/cartas\.slice\(0,3\)/);
- assert.match(game,//assertCartaValida\(c,'mão do jogador'\)//);
+ assert.match(game,/assertCartaValida\\(c,'mão do jogador'\\)/);
  assert.match(table,/!validCard/);
  assert.match(table,/Carta inválida recebida na mesa; exibindo verso/);
  assert.match(css,/--tm-hand-card-w:clamp/);
@@ -174,7 +174,7 @@ test('cartas da mesa e da mão têm dimensões explícitas e fallback de verso',
 
 test('fallback da mão inválida renderiza verso visível em vez de container branco',()=>{
  const game=read('client/game.js'),assets=read('client/card-assets.js');
- assert.match(game,//carta-render-error//);
+ assert.match(game,/carta-render-error/);
  assert.match(game,/carta\.innerHTML='<div class="carta virada"/);
  assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
  assert.match(game,/const ranks=\['4','5','6','7','Q','J','K','A','2','3'\]/);
@@ -186,7 +186,7 @@ test('renderer procedural inclui arte para todos os naipes e rank de truco',()=>
  assert.match(game,/function suitArtwork\(suit\)/);
  for(const suit of ['espadas','copas','paus','ouros']) assert.ok(game.includes(suit+':'), 'arte ausente '+suit);
  for(const rank of ['4','5','6','7','Q','J','K','A','2','3']) assert.ok(game.includes(rank), 'rank ausente '+rank);
- assert.match(game,//Carta inválida antes da renderização//);
+ assert.match(game,/Carta inválida antes da renderização/);
  assert.match(game,/carta-invalida/);
 });
 test('badge TRUCO e timer recebem faixa HUD e estilo integrado',()=>{
