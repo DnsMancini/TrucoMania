@@ -1664,9 +1664,20 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  }
 }
 @media (min-width:701px) and (orientation:landscape) {
+ #btnSairSala {
+  left: auto !important;
+  right: clamp(310px, 23vw, 370px) !important;
+  top: 16px !important;
+ }
+ #gameWrapper:not(.game-hidden) .match-brand {
+  top: -34px !important;
+  left: 16px !important;
+  width: clamp(250px, 20vw, 310px) !important;
+  z-index: 48 !important;
+ }
  #gameWrapper:not(.game-hidden) #painelHistorico {
-  position:fixed!important;top:175px!important;left:18px!important;
-  right:auto!important;bottom:auto!important;transform:none!important;z-index:66!important;
+  position:fixed!important;top:158px!important;left:18px!important;
+  right:auto!important;bottom:auto!important;transform:none!important;z-index:49!important;
  }
  #gameWrapper:not(.game-hidden) #p1,
  #gameWrapper:not(.game-hidden) #p3 {
