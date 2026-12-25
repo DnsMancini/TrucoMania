@@ -284,8 +284,8 @@ test('mão do jogador fica apoiada na borda inferior sem conflito com badges e b
  assert.match(tail,/\.game-button-correr\{right:calc\(env\(safe-area-inset-right,0px\) \+ 12px\)!important/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:portrait\)/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:landscape\)/);
- assert.match(style,/match-card-standard\.css\?v=36/);
- assert.match(html,/style\.css\?v=61/);
+ assert.match(style,/match-card-standard\.css\?v=40/);
+ assert.match(html,/style\.css\?v=65/);
 });
 
 
@@ -295,12 +295,12 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
  assert.match(tail,/#mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.match(tail,/#gameWrapper:not\(\.game-hidden\) #mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 65px\)!important\}/);
- assert.match(style,/match-card-standard\.css\?v=36/);
- assert.match(html,/style\.css\?v=61/);
+ assert.match(style,/match-card-standard\.css\?v=40/);
+ assert.match(html,/style\.css\?v=65/);
 });
 
 
-test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=2'/);assert.match(assets,/width:1376,height:768,cardWidth:111,cardHeight:158/);assert.match(assets,/originX:44,originY:38,stepX:130.6,stepY:178/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=2"\)/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=36/);});
+test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=2'/);assert.match(assets,/width:1376,height:768,cardWidth:111,cardHeight:158/);assert.match(assets,/originX:44,originY:38,stepX:130.6,stepY:178/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=2"\)/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=40/);});
 
 
 test('sprite sheet usa escala nativa e não duplica o badge de turno',()=>{const game=read('client/game.js'),css=read('client/match-card-standard.css');assert.doesNotMatch(game,/const zoom=/);assert.match(game,/sheet\.width-sheet\.cardWidth/);assert.match(game,/sheet\.height-sheet\.cardHeight/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.doesNotMatch(game,/class="turn-status turn-status--mine"/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);});
@@ -321,7 +321,7 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
- assert.match(html,/style\.css\?v=61/);
+ assert.match(html,/style\.css\?v=65/);
  assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=36");'));
  const finalCss=css.slice(css.lastIndexOf('/* Composição desktop 16:9'));
  assert.ok(finalCss.includes('@media (min-width: 701px)'));
@@ -336,8 +336,8 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.ok(finalCss.includes('font-size:20px!important;font-weight:900!important;'));
  assert.ok(finalCss.includes('width:30px!important;height:30px!important;flex:0 0 30px!important;'));
  assert.match(finalCss,/background-position:center 62% !important/);
- assert.match(style,/match-card-standard\.css\?v=37/);
- assert.match(html,/style\.css\?v=62/);
+ assert.match(style,/match-card-standard\.css\?v=40/);
+ assert.match(html,/style\.css\?v=65/);
 });
 test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas',()=>{
  const css=read('client/match-card-standard.css');
