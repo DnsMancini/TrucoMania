@@ -228,7 +228,7 @@
 
 (() => {
   'use strict';
-  const HOLD_MS = 500;
+  const HOLD_MS = 900;
   const mao = document.getElementById('mao');
   if (!mao || mao.dataset.safeCardInteraction === '1') return;
   mao.dataset.safeCardInteraction = '1';
@@ -238,9 +238,14 @@
   const cardFrom = target => target?.closest?.('#mao .playerCard');
   const clearSelection = except => cards().forEach(card => { if (card !== except) card.classList.remove('carta-selecionada'); });
   const playerCanPlay = () => {
-    const info = document.getElementById('infoRodada')?.textContent || '';
-    const badge=document.getElementById('myTurnBadge');
-    return Boolean(badge?.classList.contains('is-my-turn')) && !badge.classList.contains('is-decision');
+    const badge = document.getElementById('myTurnBadge');
+    const badgeConfirmsTurn = Boolean(badge?.classList.contains('is-my-turn'));
+    // isMyTurn é estado global lexical do game.js; o badge pode atualizar um frame depois.
+    const gameStateConfirmsTurn = typeof isMyTurn !== 'undefined' && isMyTurn === true;
+    const decisionPending = Boolean(badge?.classList.contains('is-decision'))
+      || (typeof isMaoDe11Decision !== 'undefined' && isMaoDe11Decision === true)
+      || (typeof aguardandoResposta !== 'undefined' && aguardandoResposta === true);
+    return (badgeConfirmsTurn || gameStateConfirmsTurn) && !decisionPending;
   };
   const emitCard = card => {
     if (!playerCanPlay()) return;
