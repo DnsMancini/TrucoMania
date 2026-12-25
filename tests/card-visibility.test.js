@@ -30,7 +30,8 @@ function prepareGame(id, maoDeFerro = false) {
 }
 
 function playFour(game, hiddenByPlayer = {}) {
-  for (let player = 0; player < 4; player++) {
+  // A ordem de jogo segue o sentido anti-horário: 0, 3, 2, 1.
+  for (const player of [0, 3, 2, 1]) {
     const card = game.hands[player][0];
     const payload = game.maoDeFerro
       ? { blindIndex: 0 }
