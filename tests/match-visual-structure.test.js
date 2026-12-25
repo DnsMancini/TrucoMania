@@ -312,6 +312,7 @@ test('HUD único fica fixo no canto superior esquerdo e compartilha sala alinha 
  assert.match(finalCss,/\.top-left-hud>\.match-brand-logo\{[\s\S]*position:static!important[\s\S]*width:230px!important[\s\S]*height:auto!important[\s\S]*margin:0!important[\s\S]*transform:none!important/);
  assert.match(finalCss,/\.top-left-hud>#painelHistorico\{[\s\S]*position:static!important[\s\S]*margin:0!important[\s\S]*transform:none!important/);
  assert.match(finalCss,/#compartilharSala\{[\s\S]*top:18px!important[\s\S]*left:265px!important/);
+ assert.match(finalCss,/#codigoSalaHint\{[\s\S]*top:50%!important[\s\S]*left:44px!important[\s\S]*right:auto!important/);
  assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=33");'),'match-card-standard deve ser a última folha importada');
  assert.match(html,/style\.css\?v=58/);
 });
