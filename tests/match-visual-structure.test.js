@@ -50,26 +50,22 @@ test('etapa das cartas mantém mesa e mãos separadas e posiciona os elementos d
   assert.match(css, /#gameWrapper:not\(\.game-hidden\) #mao\s*\{/);
 });
 
-test('verso padronizado dos bots mantém as rotações de leque medidas para cada posição', () => {
+test('verso padronizado dos bots mantém as rotações finais e o painel atualizado', () => {
   const css = read('client/match-card-standard.css');
   assert.match(css, /\.carta\.virada\{[\s\S]*fundo\.png[\s\S]*background-size:100% 100%!important/);
   assert.match(css, /aspect-ratio:var\(--tm-card-ratio\)!important/);
   assert.match(css, /#hand1[\s\S]*#hand2[\s\S]*#hand3/);
   assert.match(css, /#game #hand1 > \.carta,[\s\S]*width:clamp\(42px,3\.4vw,56px\)!important/);
-  assert.match(css, /#game #hand1 \{[\s\S]*left:14\.5vw!important;top:50vh!important/);
-  assert.match(css, /#game #hand1 > \.carta \+ \.carta\{margin-top:-54%!important\}/);
-  assert.match(css, /#game #hand1 > \.carta:nth-child\(1\)\{transform:rotate\(-16deg\) translateX\(-4px\)!important/);
-  assert.match(css, /#game #hand1 > \.carta:nth-child\(2\)\{transform:rotate\(-6deg\) translateX\(2px\)!important/);
-  assert.match(css, /#game #hand1 > \.carta:nth-child\(3\)\{transform:rotate\(6deg\) translateX\(6px\)!important/);
-  assert.match(css, /#game #hand3 \{[\s\S]*right:14\.5vw!important/);
-  assert.match(css, /#game #hand3 > \.carta:nth-child\(1\)\{transform:rotate\(16deg\) translateX\(4px\)!important/);
-  assert.match(css, /#game #hand3 > \.carta:nth-child\(2\)\{transform:rotate\(6deg\) translateX\(-2px\)!important/);
-  assert.match(css, /#game #hand3 > \.carta:nth-child\(3\)\{transform:rotate\(-6deg\) translateX\(-6px\)!important/);
+  assert.match(css, /#game #hand1 \{[\s\S]*left:11\.8vw!important;right:auto!important;top:50vh!important/);
+  assert.match(css, /#game #hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);
+  for (const angle of ['78','90','102']) assert.ok(css.includes('rotate('+angle+'deg)!important'));
+  assert.match(css, /#game #hand3 \{[\s\S]*right:11\.8vw!important/);
+  for (const angle of ['-78','-90','-102']) assert.ok(css.includes('rotate('+angle+'deg)!important'));
   assert.match(css, /#game #hand2 \{[\s\S]*top:15vh!important/);
   assert.match(css, /#game #hand2 > \.carta \+ \.carta\{margin-left:-14px!important\}/);
   assert.match(css, /#game #hand2 > \.carta:nth-child\(1\)\{transform:rotate\(-10deg\) translateY\(3px\)!important/);
   assert.match(css, /#game #hand2 > \.carta:nth-child\(3\)\{transform:rotate\(10deg\) translateY\(3px\)!important/);
-  assert.match(css, /#painelHistorico\{[\s\S]*top:168px!important;left:18px!important;z-index:66!important/);
+  assert.match(css, /#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);
   assert.match(css, /@media\(max-width:700px\)[\s\S]*#painelHistorico\{top:112px!important\}/);
 });
 
@@ -309,8 +305,8 @@ test('mão do jogador fica apoiada na borda inferior sem conflito com badges e b
  assert.match(tail,/\.game-button-correr\{right:calc\(env\(safe-area-inset-right,0px\) \+ 12px\)!important/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:portrait\)/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:landscape\)/);
- assert.match(style,/match-card-standard\.css\?v=44/);
- assert.match(html,/style\.css\?v=69/);
+ assert.match(style,/match-card-standard\.css\?v=45/);
+ assert.match(html,/style\.css\?v=70/);
 });
 
 
@@ -320,12 +316,12 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
  assert.match(tail,/#mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.match(tail,/#gameWrapper:not\(\.game-hidden\) #mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 65px\)!important\}/);
- assert.match(style,/match-card-standard\.css\?v=44/);
- assert.match(html,/style\.css\?v=69/);
+ assert.match(style,/match-card-standard\.css\?v=45/);
+ assert.match(html,/style\.css\?v=70/);
 });
 
 
-test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=2'/);assert.match(assets,/width:1376,height:768,cardWidth:111,cardHeight:158/);assert.match(assets,/originX:44,originY:38,stepX:130.6,stepY:178/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=2"\)/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=44/);});
+test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=2'/);assert.match(assets,/width:1376,height:768,cardWidth:111,cardHeight:158/);assert.match(assets,/originX:44,originY:38,stepX:130.6,stepY:178/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=2"\)/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=45/);});
 
 
 test('sprite sheet usa escala nativa e não duplica o badge de turno',()=>{const game=read('client/game.js'),css=read('client/match-card-standard.css');assert.doesNotMatch(game,/const zoom=/);assert.match(game,/sheet\.width-sheet\.cardWidth/);assert.match(game,/sheet\.height-sheet\.cardHeight/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.doesNotMatch(game,/class="turn-status turn-status--mine"/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);});
@@ -346,8 +342,8 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
- assert.match(html,/style\.css\?v=69/);
- assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=44");'));
+ assert.match(html,/style\.css\?v=70/);
+ assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=45");'));
  const finalCss=css.slice(css.lastIndexOf('/* Composição desktop 16:9'));
  assert.ok(finalCss.includes('@media (min-width: 701px)'));
  assert.ok(finalCss.includes('top:6px!important;left:10px!important;'));
@@ -361,8 +357,8 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.ok(finalCss.includes('font-size:20px!important;font-weight:900!important;'));
  assert.ok(finalCss.includes('width:30px!important;height:30px!important;flex:0 0 30px!important;'));
  assert.match(finalCss,/background-position:center 62% !important/);
- assert.match(style,/match-card-standard\.css\?v=44/);
- assert.match(html,/style\.css\?v=69/);
+ assert.match(style,/match-card-standard\.css\?v=45/);
+ assert.match(html,/style\.css\?v=70/);
 });
 test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas',()=>{
  const css=read('client/match-card-standard.css');
@@ -385,7 +381,7 @@ test('seleção inicial não depende do turno e segundo clique só envia se o es
 });
 
 
-test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do logo",()=>{const css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");const tail=css.slice(css.lastIndexOf("/* Correção da referência:"));assert.match(tail,/#hand1[\s\S]*left:11\.8vw!important[\s\S]*top:50vh!important/);assert.match(tail,/#hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);for(const deg of ["78","90","102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));for(const deg of ["-78","-90","-102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));assert.match(tail,/#hand3[\s\S]*right:11\.8vw!important/);assert.match(tail,/#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);assert.match(tail,/@media\(max-width:700px\)[\s\S]*top:112px!important/);assert.match(style,/match-card-standard\.css\?v=44/);assert.match(html,/style\.css\?v=69/);});
+test("mãos laterais deitadas em pilha compacta e painel de rodada abaixo do logo",()=>{const css=read("client/match-card-standard.css"),style=read("client/style.css"),html=read("client/index.html");const tail=css.slice(css.lastIndexOf("/* Correção da referência:"));assert.match(tail,/#hand1[\s\S]*left:11\.8vw!important[\s\S]*top:50vh!important/);assert.match(tail,/#hand1 > \.carta \+ \.carta\{margin-top:-78%!important\}/);for(const deg of ["78","90","102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));for(const deg of ["-78","-90","-102"])assert.ok(tail.includes("rotate("+deg+"deg)!important"));assert.match(tail,/#hand3[\s\S]*right:11\.8vw!important/);assert.match(tail,/#painelHistorico\{position:fixed!important;top:235px!important;left:18px!important;z-index:66!important\}/);assert.match(tail,/@media\(max-width:700px\)[\s\S]*top:112px!important/);assert.match(style,/match-card-standard\.css\?v=45/);assert.match(html,/style\.css\?v=70/);});
 
 
 test("addTableCard mapeia cada posição visual às classes CSS reais e ancora as cartas na viewport",()=>{
@@ -405,8 +401,8 @@ test("addTableCard mapeia cada posição visual às classes CSS reais e ancora a
  assert.match(tail,/@media\s*\(max-width:\s*700px\)[\s\S]*#mesaCartas\s*\{[\s\S]*position:\s*fixed\s*!important;[\s\S]*inset:\s*0\s*!important/);
  assert.match(tail,/> \.cartaMesa\.c3\s*\{\s*left:\s*36vw\s*!important/);
  assert.match(tail,/> \.cartaMesa\.c1\s*\{\s*left:\s*64vw\s*!important/);
- assert.match(style,/match-card-standard\.css\?v=44/);
- assert.match(html,/style\.css\?v=69/);
+ assert.match(style,/match-card-standard\.css\?v=45/);
+ assert.match(html,/style\.css\?v=70/);
 });
 
 
@@ -424,11 +420,11 @@ test("animação de jogar carta e distribuição da mão têm ritmo suave e esca
  assert.match(cardStage,/animation-delay: var\(--deal-delay, 0ms\)/);
  assert.match(matchCss,/transition:[\s\S]*opacity \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)[\s\S]*translate \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)[\s\S]*scale \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
  assert.match(matchCss,/tm-table-card-entry \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
- assert.match(style,/card-stage\.css\?v=14/);
- assert.match(style,/match-card-standard\.css\?v=44/);
+ assert.match(style,/card-stage\.css\?v=15/);
+ assert.match(style,/match-card-standard\.css\?v=45/);
  assert.match(html,/game\/table\.js\?v=3/);
- assert.match(html,/game\.js\?v=14/);
- assert.match(html,/style\.css\?v=69/);
+ assert.match(html,/game\.js\?v=15/);
+ assert.match(html,/style\.css\?v=70/);
 });
 
 

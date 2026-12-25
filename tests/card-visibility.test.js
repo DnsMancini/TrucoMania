@@ -16,6 +16,7 @@ function prepareGame(id, maoDeFerro = false) {
   const events = [];
   const game = new Game4P(id, createPlayers(), (event, data) => events.push({ event, data }));
   game.maoDeFerro = maoDeFerro;
+  game.vira = { rank: 'A' };
   game.currentPlayer = 0;
   game.currentRound = 0;
   game.turnStage = 'play';
