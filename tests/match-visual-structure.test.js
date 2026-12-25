@@ -391,6 +391,8 @@ test("animação de jogar carta e distribuição da mão têm ritmo suave e esca
  assert.match(table,/event\.animationName !== 'tm-table-card-entry'/);
  assert.match(table,/cartaDiv\.style\.scale = '1'/);
  assert.match(game,/function animarDistribuicaoCartas\(\)/);
+ assert.match(game,/function renderizarMao\(hand,faceUp=true\)\{maoDiv\.classList\.remove\('cartas-distribuindo'\)/);
+ assert.match(game,/function renderOpponentHand\(el,count\)\{el\.classList\.remove\('cartas-distribuindo'\)/);
  assert.match(game,/sequence\*150/);
  assert.match(game,/animarDistribuicaoCartas\(\);/);
  assert.match(cardStage,/tm-card-deal-in \.5s cubic-bezier\(0\.22, 1, 0\.36, 1\)/);
