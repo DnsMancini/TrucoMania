@@ -290,3 +290,18 @@ test('novo sprite transparente e HUD da partida usam dimensões e posicionamento
 
 
 test('sprite sheet usa escala nativa e não duplica o badge de turno',()=>{const game=read('client/game.js'),css=read('client/match-card-standard.css');assert.doesNotMatch(game,/const zoom=/);assert.match(game,/sheet\.width-sheet\.cardWidth/);assert.match(game,/sheet\.height-sheet\.cardHeight/);assert.match(css,/background-size:calc\(100% \* 1376 \/ 111\) calc\(100% \* 768 \/ 158\)!important/);assert.doesNotMatch(game,/class="turn-status turn-status--mine"/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);});
+
+
+test('seleção de cartas usa indicador de turno separado e permite arrastar à mesa',()=>{
+ const events=read('client/game-events.js'),css=read('client/match-card-standard.css');
+ assert.match(events,/myTurnBadge[\s\S]*classList\.contains\('is-my-turn'\)/);
+ assert.match(events,/droppedOnTable[\s\S]*emitCard\(dragged\)/);
+ assert.match(events,/wasSelected[\s\S]*emitCard\(card\)/);
+ assert.match(css,/transform:translateY\(-22px\) scale\(1\.05\)!important/);
+ assert.match(css,/transition:transform \.2s ease/);
+});
+test('logo e código da sala ficam alinhados no cabeçalho desktop',()=>{
+ const css=read('client/match-card-standard.css');
+ assert.match(css,/left:20px!important;top:16px!important;width:clamp\(240px,19vw,280px\)!important/);
+ assert.match(css,/left:clamp\(300px,calc\(20px \+ 19vw\),320px\)!important;right:auto!important;top:16px!important/);
+});
