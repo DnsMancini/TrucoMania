@@ -333,3 +333,17 @@ test('verso oficial docs/fundo.png é usado em bots e cartas ocultas com propor�
  assert.match(style,/match-card-standard\.css\?v=30/);
  assert.match(html,/style\.css\?v=55/);
 });
+
+
+test('verso vermelho não recebe moldura externa e painel de rodada fica agrupado abaixo do logo',()=>{
+ const css=read('client/match-card-standard.css'),html=read('client/index.html'),style=read('client/style.css');
+ const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva:'));
+ assert.match(finalCss,/flex-direction:column!important[\s\S]*align-items:flex-start!important[\s\S]*gap:12px!important/);
+ assert.match(finalCss,/left:calc\(var\(--tm-safe-l\) \+ 20px\)!important[\s\S]*top:calc\(var\(--tm-safe-t\) \+ 16px\)!important/);
+ assert.match(finalCss,/\.carta\.virada[\s\S]*padding:0!important;border:0!important;outline:0!important/);
+ assert.match(finalCss,/background-color:transparent!important[\s\S]*background-size:100% 100%!important/);
+ assert.match(html,/class="match-brand"[\s\S]*match-brand-logo[\s\S]*id="painelHistorico"[\s\S]*id="infoRodada"[\s\S]*id="historicoRodadas"/);
+ assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
+ assert.match(style,/match-card-standard\.css\?v=31/);
+ assert.match(html,/style\.css\?v=56/);
+});
