@@ -265,8 +265,8 @@ test('mão do jogador fica apoiada na borda inferior sem conflito com badges e b
  assert.match(tail,/\.game-button-correr\{right:calc\(env\(safe-area-inset-right,0px\) \+ 12px\)!important/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:portrait\)/);
  assert.match(tail,/@media \(max-width:700px\) and \(orientation:landscape\)/);
- assert.match(style,/match-card-standard\.css\?v=22/);
- assert.match(html,/style\.css\?v=51/);
+ assert.match(style,/match-card-standard\.css\?v=23/);
+ assert.match(html,/style\.css\?v=52/);
 });
 
 
