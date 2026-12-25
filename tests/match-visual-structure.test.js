@@ -347,3 +347,21 @@ test('verso vermelho não recebe moldura externa e painel de rodada fica agrupad
  assert.match(style,/match-card-standard\.css\?v=31/);
  assert.match(html,/style\.css\?v=56/);
 });
+
+
+test('HUD usa container fixo fora do gameWrapper e versos ocultos sem moldura externa',()=>{
+ const html=read('client/index.html'),css=read('client/match-card-standard.css'),style=read('client/style.css');
+ const hud=html.indexOf('class="top-left-hud"'),wrapper=html.indexOf('id="gameWrapper"');
+ assert.ok(hud>=0&&hud<wrapper,'HUD deve ser irmão externo do gameWrapper');
+ assert.match(html,/class="top-left-hud"[\s\S]*match-brand-logo[\s\S]*id="painelHistorico"[\s\S]*id="infoRodada"[\s\S]*id="historicoRodadas"/);
+ assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
+ const finalCss=css.slice(css.lastIndexOf('/* Correção autoritativa'));
+ assert.match(finalCss,/\.carta\.virada[\s\S]*padding:0!important;[\s\S]*border:0!important;[\s\S]*outline:0!important;[\s\S]*background-color:transparent!important/);
+ assert.match(finalCss,/background-size:100% 100%!important[\s\S]*aspect-ratio:111\/158!important[\s\S]*border-radius:8px!important/);
+ assert.match(finalCss,/\.top-left-hud\{[\s\S]*position:fixed!important[\s\S]*top:14px!important[\s\S]*left:18px!important[\s\S]*z-index:50!important/);
+ assert.match(finalCss,/\.top-left-hud>\.match-brand-logo[\s\S]*width:230px!important[\s\S]*position:static!important/);
+ assert.match(finalCss,/\.top-left-hud>#painelHistorico[\s\S]*position:static!important[\s\S]*transform:none!important/);
+ assert.match(finalCss,/#compartilharSala[\s\S]*top:18px!important[\s\S]*left:270px!important/);
+ assert.match(style,/match-card-standard\.css\?v=32/);
+ assert.match(html,/style\.css\?v=57/);
+});
