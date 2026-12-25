@@ -91,8 +91,11 @@ function CartaSprite(card){
  const col=TRUCOMANIA_ASSETS.DECK_RANKS.indexOf(card.rank);
  const row=sheet.suitRows[card.suit];
  if(col<0||!Number.isInteger(row))throw new TypeError('[TrucoMania] Posição de sprite inválida: '+card.rank+'/'+card.suit);
- const x=((sheet.originX+(sheet.cardWidth+sheet.columnGap)*col)/(sheet.width-sheet.cardWidth))*100;
- const y=((sheet.originY+(sheet.cardHeight+sheet.rowGap)*row)/(sheet.height-sheet.cardHeight))*100;
+ const zoom=1.05;
+ const visibleWidth=sheet.cardWidth/zoom;
+ const visibleHeight=sheet.cardHeight/zoom;
+ const x=((sheet.originX+(sheet.cardWidth+sheet.columnGap)*col+(sheet.cardWidth-visibleWidth)/2)/(sheet.width-visibleWidth))*100;
+ const y=((sheet.originY+(sheet.cardHeight+sheet.rowGap)*row+(sheet.cardHeight-visibleHeight)/2)/(sheet.height-visibleHeight))*100;
  return '<div class="carta-face carta-sprite" role="img" aria-label="'+card.rank+' de '+card.suit+'" style="--sprite-x:'+x.toFixed(4)+'%;--sprite-y:'+y.toFixed(4)+'%"></div>';
 }
 function createCardHTML(card){return CartaSprite(assertCartaValida(card,'createCardHTML'));}
