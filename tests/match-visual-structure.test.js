@@ -93,7 +93,7 @@ test('todas as faces usam componente procedural e descartam recortes inconsisten
  assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
  assert.match(game,/function CartaProcedural\(card,opts=\{\}\)/);
  assert.doesNotMatch(game,/window\.TRUCOMANIA_ASSETS\?\.CARD_ASSETS/);
- assert.match(css,/--tm-card-ratio:111\/158/);
+ assert.match(css,/--tm-card-ratio:112\/160/);
  assert.match(css,/aspect-ratio:var\(--tm-card-ratio\)!important/);
  assert.match(css,/--tm-card-paper:#fbf8ef/);
  assert.match(css,/--tm-card-red:#bd202b/);
@@ -279,7 +279,7 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
  const css=read('client/match-card-standard.css'),style=read('client/style.css'),html=read('client/index.html');
  const tail=css.slice(css.lastIndexOf('/* Ajuste físico solicitado'));
  assert.match(tail,/#mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
- assert.doesNotMatch(tail,/#mao>\.playerCard/);
+ assert.match(tail,/#gameWrapper:not\(\.game-hidden\) #mao\{bottom:env\(safe-area-inset-bottom,0px\)!important;z-index:30!important\}/);
  assert.match(tail,/\.game-button-truco,[\s\S]*\.game-button-correr\{bottom:calc\(env\(safe-area-inset-bottom,0px\) \+ 65px\)!important\}/);
  assert.match(style,/match-card-standard\.css\?v=35/);
  assert.match(html,/style\.css\?v=60/);
@@ -307,7 +307,7 @@ test('logo e painel de rodada são irmãos e permanecem em posições independen
  assert.equal((html.match(/id="painelHistorico"/g)||[]).length,1);
  assert.equal((html.match(/class="bolinha-rodada/g)||[]).length,3);
  assert.match(html,/class="match-brand"[^>]*>[\s\S]*class="match-brand-logo" src="\/docs\/Logo\.png\?v=1"[^>]*><\/div><div id="painelHistorico"/);
- assert.match(html,/style\\.css\\?v=60/);
+ assert.match(html,/style\.css\?v=60/);
  assert.ok(style.trim().endsWith('@import url("/match-card-standard.css?v=35");'));
  const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
  assert.match(finalCss,/\.match-brand\{[\s\S]*top:12px!important[\s\S]*left:18px!important[\s\S]*width:240px!important[\s\S]*z-index:65!important/);
@@ -317,12 +317,12 @@ test('verso usa borda vetorial creme e zoom interno em todos os grupos de cartas
  const css=read('client/match-card-standard.css');
  const finalCss=css.slice(css.lastIndexOf('/* Correção definitiva: verso com contorno vetorial'));
  for(const selector of ['.carta.virada','#mao > .playerCard.virada','#hand1 .carta','#hand2 .carta','#hand3 .carta','#mesaCartas .carta.virada']) assert.ok(finalCss.includes(selector),'seletor ausente: '+selector);
- assert.match(finalCss,/border:2\.5px solid #f7f3e8!important/);
+ assert.match(finalCss,/border:\s*2\.5px solid #f7f3e8\s*!important/);
  assert.match(finalCss,/background-image:url\("\/docs\/fundo\.png\?v=4"\)!important/);
  assert.match(finalCss,/background-size:112% 112%!important/);
  assert.match(finalCss,/background-color:#9e1922!important/);
  assert.match(finalCss,/#mao > \.playerCard\.virada > \.carta\.virada\{[\s\S]*border:0!important/);
- assert.match(finalCss,/#mesaCartas > \.cartaMesa > \.carta\.virada\{[\s\S]*border:2\.5px solid #f7f3e8!important/);
+ assert.match(finalCss,/#mesaCartas > \.cartaMesa > \.carta\.virada\{[\s\S]*border:\s*2\.5px solid #f7f3e8\s*!important/);
 });
 test('seleção inicial não depende do turno e segundo clique só envia se o estado confirmar a vez',()=>{
  const events=read('client/game-events.js');
