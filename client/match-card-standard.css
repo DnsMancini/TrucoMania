@@ -1528,3 +1528,10 @@ body:has(#gameWrapper:not(.game-hidden)) #compartilharSala{
  transform:none!important;
  z-index:61!important;
 }
+body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
+ position:absolute!important;
+ top:50%!important;
+ left:44px!important;
+ right:auto!important;
+ transform:translateY(-50%)!important;
+}
