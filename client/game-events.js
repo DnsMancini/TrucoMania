@@ -263,8 +263,13 @@
     }
   };
   const toggleCover = card => {
-    if (!card) return;
-    if (!card.dataset.faceHtml && !card.classList.contains('virada')) card.dataset.faceHtml = card.innerHTML;
+    if (!card || typeof isMaoDeFerro !== 'undefined' && isMaoDeFerro) return;
+    // Cartas sem identidade são placeholders da mão de ferro; não podem ser
+    // alternadas para evitar que o conteúdo vazio substitua o verso da carta.
+    if (!card.dataset.cardKey || card.dataset.cardKey.startsWith('blind:')) return;
+    if (card.dataset.faceHtml == null && !card.classList.contains('virada')) {
+      card.dataset.faceHtml = card.innerHTML;
+    }
     const hidden = card.classList.toggle('virada');
     card.classList.remove('carta-selecionada');
     card.dataset.encoberta = hidden ? '1' : '0';
