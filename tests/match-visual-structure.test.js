@@ -219,7 +219,7 @@ test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas três �
  assert.match(game,/function CartaSprite\(card\)/);
  assert.match(game,/--sprite-x:/);assert.match(game,/--sprite-y:/);
  assert.match(game,/function createCardHTML\(card\)\{return CartaSprite/);
- assert.match(css,/background-size:1200% 493\.5%!important/);assert.match(css,/#mesaCartas>\.cartaMesa\{height:auto!important;[\s\S]*aspect-ratio:112\/160!important/);
+ assert.match(css,/background-size:1142.857143% 470%!important/);assert.match(css,/#mesaCartas>\.cartaMesa\{height:auto!important;[\s\S]*aspect-ratio:112\/160!important/);
  assert.match(css,/#gameWrapper:not\(\.game-hidden\) #mao \.playerCard,[\s\S]*overflow:hidden!important;border-radius:8px!important/);
  assert.match(css,/background-position:var\(--sprite-x\) var\(--sprite-y\)!important/);
  assert.match(css,/aspect-ratio:112\/160!important/);
@@ -228,7 +228,7 @@ test('baralho oficial usa sprite sheet 4x10 com recorte proporcional nas três �
 test('sprite sheet mapeia os 40 pares na coluna e linha corretas',()=>{
  const vm=require('node:vm'),assets=read('client/card-assets.js'),game=read('client/game.js');
  const ranks=['4','5','6','7','Q','J','K','A','2','3'],rows={ouros:0,espadas:1,copas:2,paus:3};
- const sheet={image:'https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png',width:1280,height:752,cardWidth:112,cardHeight:160,originX:41,originY:34,columnStep:128,rowStep:176,suitRows:rows};
+ const sheet={image:'https://raw.githubusercontent.com/DnsMancini/TrucoMania/main/docs/cartas%20baralho.png',width:1280,height:752,cardWidth:112,cardHeight:160,originX:40,originY:34,columnGap:16,rowGap:16,suitRows:rows};
  const ctx={console,Object,String,TypeError,Error,window:{TRUCOMANIA_ASSETS:{CARD_SPRITE:sheet,DECK_RANKS:ranks}},TRUCOMANIA_ASSETS:{CARD_SPRITE:sheet,DECK_RANKS:ranks}};
  const between=(a,b)=>game.slice(game.indexOf(a),game.indexOf(b,game.indexOf(a)));
  const valid=between('const TRUCO_RANKS=','function CartaProcedural');
@@ -248,9 +248,9 @@ test('sprite sheet usa células reais com margens e gaps calibrados e escala uni
  const assets=read('client/card-assets.js'),game=read('client/game.js'),css=read('client/match-card-standard.css');
  assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);
  assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);
- assert.match(game,/const zoom=1\.05/); assert.match(game,/sheet\.cardWidth\+sheet\.columnGap\)\*col\+\(sheet\.cardWidth-visibleWidth\)\/2/);
+ assert.doesNotMatch(game,/const zoom=/); assert.match(game,/sheet\.width-sheet\.cardWidth/);
  assert.match(game,/sheet\.cardHeight\+sheet\.rowGap\)\*row\+\(sheet\.cardHeight-visibleHeight\)\/2/);
- assert.match(css,/background-size:1200% 493\.5%!important/);
+ assert.match(css,/background-size:1142.857143% 470%!important/);
  assert.match(css,/\.carta-face\.carta-sprite\{[\s\S]*inset:0!important/);
  assert.match(css,/#vira \.carta-face\.carta-sprite\{inset:0!important/);
  assert.match(css,/\.cartaMesa \.carta-face\.carta-sprite\{inset:0!important/);
@@ -286,7 +286,7 @@ test('mão desce fisicamente e botões ficam acima do log de ações',()=>{
 });
 
 
-test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=1'/);assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=1"\)/);assert.match(css,/background-size:1200% 493\.5%!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(220px,17vw,250px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=26/);});
+test('novo sprite transparente e HUD da partida usam dimensões e posicionamento atualizados',()=>{const assets=read('client/card-assets.js'),css=read('client/match-card-standard.css'),html=read('client/index.html'),game=read('client/game.js'),style=read('client/style.css');assert.match(assets,/image:'\/docs\/cartas%20baralho\.png\?v=1'/);assert.match(assets,/width:1280,height:752,cardWidth:112,cardHeight:160/);assert.match(assets,/originX:40,originY:34,columnGap:16,rowGap:16,marginRight:40,marginBottom:30/);assert.match(css,/background-image:url\("\/docs\/cartas%20baralho\.png\?v=1"\)/);assert.match(css,/background-size:1142.857143% 470%!important/);assert.match(html,/id="viraLabel"/);assert.match(game,/function posicionarViraLabel\(\)/);assert.match(game,/winner!==-1/);assert.match(css,/width:clamp\(220px,17vw,250px\)!important/);assert.match(css,/#placar\{[\s\S]*right:16px!important/);assert.match(style,/match-card-standard\.css\?v=26/);});
 
 
 test('sprite sheet usa escala nativa e não duplica o badge de turno',()=>{const game=read('client/game.js'),css=read('client/match-card-standard.css');assert.doesNotMatch(game,/const zoom=/);assert.match(game,/sheet\.width-sheet\.cardWidth/);assert.match(game,/sheet\.height-sheet\.cardHeight/);assert.match(css,/background-size:1142\.857143% 470%!important/);assert.doesNotMatch(game,/class="turn-status turn-status--mine"/);assert.match(css,/width:clamp\(240px,19vw,280px\)!important/);});
