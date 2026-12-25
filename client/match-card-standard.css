@@ -138,7 +138,6 @@
 #gameWrapper:not(.game-hidden) .cartaMesa.c1{top:50%!important;left:27%!important;transform:translate(-50%,-50%) rotate(-4deg)!important}
 #gameWrapper:not(.game-hidden) .cartaMesa.c2{top:25%!important;left:50%!important;transform:translate(-50%,-50%) rotate(1deg)!important}
 #gameWrapper:not(.game-hidden) .cartaMesa.c3{top:50%!important;left:73%!important;transform:translate(-50%,-50%) rotate(4deg)!important}
-#gameWrapper:not(.game-hidden) .cronometro{left:18%!important;top:52%!important;width:30px!important;height:30px!important;padding:0!important;transform:translate(-50%,-50%)!important;font-size:16px!important;z-index:31!important}
 #gameWrapper:not(.game-hidden) .game-button-truco,
 #gameWrapper:not(.game-hidden) .game-button-correr{
  position:absolute!important;top:auto!important;bottom:calc(var(--tm-safe-b) + 7px)!important;
@@ -299,7 +298,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #hand2{top:17%!important}
 #gameWrapper:not(.game-hidden) #vira{left:76%!important;top:49%!important;z-index:27!important}
 #gameWrapper:not(.game-hidden) #mesaCartas{z-index:30!important}
-#gameWrapper:not(.game-hidden) .cronometro{z-index:32!important}
 #gameWrapper:not(.game-hidden) #p0{z-index:36!important;bottom:calc(var(--tm-safe-b) + 154px)!important}
 #gameWrapper:not(.game-hidden) #p0 .avatar{position:relative!important;z-index:37!important}
 #gameWrapper:not(.game-hidden) #mao{z-index:38!important;bottom:calc(var(--tm-safe-b) + 68px)!important}
@@ -358,7 +356,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #hand3{right:3%!important;top:55%!important;z-index:39!important}
  #gameWrapper:not(.game-hidden) #vira{left:66%!important;top:50%!important;z-index:28!important}
  #gameWrapper:not(.game-hidden) #mesaCartas{top:49%!important;z-index:30!important}
- #gameWrapper:not(.game-hidden) .cronometro{left:50%!important;top:31%!important;z-index:32!important}
 }
 @media(orientation:portrait) and (max-width:380px){
  #gameWrapper:not(.game-hidden) #placar{top:calc(var(--tm-safe-t) + 34px)!important;width:60vw!important}
@@ -475,12 +472,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #p0 .avatar{position:relative!important;z-index:52!important}
 #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:18%!important;transform:translateX(-50%)!important}
 #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:27%!important;transform:translateX(-50%)!important}
-#gameWrapper:not(.game-hidden) #cronometro,
-#gameWrapper:not(.game-hidden) .cronometro{
- left:calc(50% + 58px)!important;right:auto!important;top:19%!important;
- width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
- transform:translate(-50%,-50%)!important;z-index:36!important;
-}
 #gameWrapper:not(.game-hidden) #hand1{left:4%!important;top:53%!important;transform:translateY(-50%)!important}
 #gameWrapper:not(.game-hidden) #hand3{right:4%!important;top:53%!important;transform:translateY(-50%)!important}
 @media(orientation:portrait) and (max-width:380px){
@@ -491,7 +482,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #vira{left:81%!important}
  #gameWrapper:not(.game-hidden) #hand1{left:2%!important;top:54%!important}
  #gameWrapper:not(.game-hidden) #hand3{right:2%!important;top:54%!important}
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 54px)!important;top:19%!important}
 }
 @media(orientation:landscape) and (max-width:700px){
  #gameWrapper:not(.game-hidden){--tm-hand-card-w:clamp(48px,8vh,56px);--tm-hand-card-h:clamp(67px,11.24vh,78.2px);--tm-table-card-w:clamp(38px,7vh,48px);--tm-table-card-h:clamp(53px,9.78vh,67px);--tm-back-card-w:clamp(28px,5vh,34px);--tm-back-card-h:clamp(39px,7vh,47.5px)}
@@ -500,7 +490,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 54px)!important}
  #gameWrapper:not(.game-hidden) #p2{top:12%!important}
  #gameWrapper:not(.game-hidden) #hand2{top:22%!important}
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 60px)!important;top:13%!important}
 }
 
 
@@ -622,12 +611,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 #gameWrapper:not(.game-hidden) #p0 .avatar{position:relative!important;z-index:52!important}
 #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:18%!important;transform:translateX(-50%)!important}
 #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:27%!important;transform:translateX(-50%)!important}
-#gameWrapper:not(.game-hidden) #cronometro,
-#gameWrapper:not(.game-hidden) .cronometro{
- left:calc(50% + 58px)!important;right:auto!important;top:19%!important;
- width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
- transform:translate(-50%,-50%)!important;z-index:36!important;
-}
 #gameWrapper:not(.game-hidden) #hand1{left:4%!important;top:53%!important;transform:translateY(-50%)!important}
 #gameWrapper:not(.game-hidden) #hand3{right:4%!important;top:53%!important;transform:translateY(-50%)!important}
 @media(orientation:portrait) and (max-width:380px){
@@ -638,7 +621,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #vira{left:81%!important}
  #gameWrapper:not(.game-hidden) #hand1{left:2%!important;top:54%!important}
  #gameWrapper:not(.game-hidden) #hand3{right:2%!important;top:54%!important}
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 54px)!important;top:19%!important}
 }
 @media(orientation:landscape) and (max-width:700px){
  #gameWrapper:not(.game-hidden){--tm-hand-card-w:clamp(48px,8vh,56px);--tm-hand-card-h:clamp(67px,11.24vh,78.2px);--tm-table-card-w:clamp(38px,7vh,48px);--tm-table-card-h:clamp(53px,9.78vh,67px);--tm-back-card-w:clamp(28px,5vh,34px);--tm-back-card-h:clamp(39px,7vh,47.5px)}
@@ -647,7 +629,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 54px)!important}
  #gameWrapper:not(.game-hidden) #p2{top:12%!important}
  #gameWrapper:not(.game-hidden) #hand2{top:22%!important}
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:calc(50% + 60px)!important;top:13%!important}
 }
 
 
@@ -668,20 +649,12 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  bottom:auto!important;transform:translateX(-50%)!important;width:min(90vw,300px)!important;
  z-index:50!important;box-sizing:border-box!important;
 }
-#gameWrapper:not(.game-hidden) #cronometro{
- left:calc(50% + 40px)!important;top:calc(50% - 5px)!important;
- transform:translateY(-50%)!important;z-index:43!important;
- display:flex!important;align-items:center!important;gap:4px!important;
- padding:3px 7px!important;border-radius:14px!important;
- background:rgba(5,15,10,.86)!important;border:1px solid rgba(240,205,125,.55)!important;
-}
 #gameWrapper:not(.game-hidden) #p1 .name{transform:translateY(-8px)!important}
 #gameWrapper:not(.game-hidden) #p2 .name{transform:translateY(-10px)!important}
 #gameWrapper:not(.game-hidden) #p3 .name{transform:translateY(-8px)!important}
 
 /* Mobile root fixes: timer em HUD superior, nunca sobre cartas da mesa. */
 @media (orientation:portrait) and (max-width:700px){
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{position:absolute!important;left:50%!important;right:auto!important;top:calc(var(--tm-safe-t) + 96px)!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:48!important;width:auto!important;height:auto!important;min-width:30px!important;padding:3px 9px!important;border-radius:16px!important;background:rgba(4,12,8,.9)!important;border:1px solid rgba(240,205,125,.7)!important}
  #gameWrapper:not(.game-hidden) #p1 .name,#gameWrapper:not(.game-hidden) #p2 .name,#gameWrapper:not(.game-hidden) #p3 .name{position:relative!important;z-index:20!important;transform:translateY(-14px)!important}
  #gameWrapper:not(.game-hidden)>.mesa{width:min(96vw,176dvh)!important;top:50%!important}
  #gameWrapper:not(.game-hidden) #mao{bottom:calc(var(--tm-safe-b) + 66px)!important}
@@ -713,13 +686,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #infoRodada .turn-status{font-size:8px!important;padding:2px 4px!important}
  #gameWrapper:not(.game-hidden) #historicoRodadas{display:flex!important;flex-direction:row!important;align-items:center!important;gap:3px!important;margin:0!important}
  #gameWrapper:not(.game-hidden) .bolinha-rodada{width:7px!important;height:7px!important}
- #gameWrapper:not(.game-hidden) #cronometro,
- #gameWrapper:not(.game-hidden) .cronometro{
-  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
-  transform:none!important;display:grid!important;place-items:center!important;
-  width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;
-  margin:0!important;padding:0!important;font-size:13px!important;z-index:55!important;
- }
  #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:23%!important;bottom:auto!important;transform:translateX(-50%)!important}
  #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:30%!important;bottom:auto!important;transform:translateX(-50%)!important}
  #gameWrapper:not(.game-hidden) #p1{left:2%!important;right:auto!important;top:43%!important;transform:translateY(-50%)!important;width:21vw!important;max-width:78px!important}
@@ -748,8 +714,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
   max-width:96px!important;max-height:42px!important;z-index:46!important;
  }
  #painelEventosPartida.eventos-abertos{max-height:180px!important}
- #gameWrapper:not(.game-hidden) #cronometro.oculto{display:none!important}
- #gameWrapper:not(.game-hidden) #cronometro:not(.oculto){display:grid!important}
 }
 #anuncioTruco{
  position:fixed!important;left:50%!important;top:36%!important;right:auto!important;bottom:auto!important;
@@ -804,12 +768,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #infoRodada{
   position:static!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
  }
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{
-  left:23%!important;right:auto!important;top:42%!important;
-  width:clamp(58px,5.2vw,82px)!important;height:clamp(58px,5.2vw,82px)!important;
-  min-width:clamp(58px,5.2vw,82px)!important;min-height:clamp(58px,5.2vw,82px)!important;
-  transform:translate(-50%,-50%)!important;z-index:37!important;
- }
  #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:13%!important;transform:translateX(-50%)!important}
  #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:22%!important;transform:translateX(-50%)!important}
  #gameWrapper:not(.game-hidden) #betResponsePanel{
@@ -848,7 +806,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{display:none;background:#087b2c;border-color:#45b75d;}
  #gameWrapper:not(.game-hidden) #myTurnBadge.is-my-turn .my-turn-active{display:block;}
  #gameWrapper:not(.game-hidden) #painelHistorico{left:18px!important;top:140px!important;}
- #gameWrapper:not(.game-hidden) #cronometro,#gameWrapper:not(.game-hidden) .cronometro{left:22%!important;top:44%!important;}
  #gameWrapper:not(.game-hidden) #placar{right:16px!important;top:12px!important;width:clamp(270px,20vw,320px)!important;z-index:42!important;}
  #compartilharSala{left:clamp(350px,24vw,460px)!important;right:auto!important;top:18px!important;z-index:41!important;}
  #codigoSalaHint{left:clamp(350px,24vw,460px)!important;right:auto!important;top:65px!important;white-space:nowrap!important;z-index:41!important;}
@@ -857,8 +814,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
 /* Ajustes finais desktop: timer circular, mesa em losango e HUD legível. */
 @media (min-width:701px) and (orientation:landscape){
  #gameWrapper:not(.game-hidden) #painelHistorico{left:18px!important;right:auto!important;top:140px!important;transform:none!important;z-index:42!important;}
- #gameWrapper:not(.game-hidden) #cronometro{position:fixed!important;left:28%!important;right:auto!important;top:43%!important;bottom:auto!important;transform:translate(-50%,-50%)!important;width:clamp(76px,7vw,112px)!important;height:clamp(76px,7vw,112px)!important;min-width:clamp(76px,7vw,112px)!important;min-height:clamp(76px,7vw,112px)!important;box-sizing:border-box!important;display:grid!important;place-items:center!important;padding:0!important;border:6px solid #d7ad31!important;border-radius:50%!important;background:radial-gradient(circle at 38% 32%,#243329 0%,#07110c 68%,#030806 100%)!important;color:#fff!important;font-size:clamp(23px,2.1vw,34px)!important;font-weight:900!important;line-height:1!important;text-align:center!important;box-shadow:0 0 0 2px rgba(255,222,105,.35),0 4px 14px #000b!important;z-index:40!important;}
- #gameWrapper:not(.game-hidden) #cronometro #cronometroNum{display:grid!important;place-items:center!important;width:100%!important;height:100%!important;color:#fff!important;font-weight:900!important;}
  #gameWrapper:not(.game-hidden) #mesaCartas{left:50%!important;top:48%!important;width:min(36vw,500px)!important;height:min(32vh,300px)!important;max-width:none!important;max-height:none!important;overflow:visible!important;z-index:31!important;}
  #gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa{width:clamp(70px,5.8vw,92px)!important;height:calc(clamp(70px,5.8vw,92px)*88/63)!important;min-width:clamp(70px,5.8vw,92px)!important;min-height:calc(clamp(70px,5.8vw,92px)*88/63)!important;max-width:clamp(70px,5.8vw,92px)!important;max-height:calc(clamp(70px,5.8vw,92px)*88/63)!important;}
  #gameWrapper:not(.game-hidden) .cartaMesa.c0{left:50%!important;top:84%!important;transform:translate(-50%,-50%) rotate(2deg)!important;}
@@ -900,7 +855,6 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) #mao .playerCard:hover{transform:translateY(-7px) rotate(-1deg);box-shadow:0 19px 30px rgba(0,0,0,.68),0 4px 8px rgba(0,0,0,.48),inset 0 2px 2px rgba(255,255,255,.95)!important;}
  #gameWrapper:not(.game-hidden) #mesaCartas .cartaMesa{filter:drop-shadow(0 9px 7px rgba(0,0,0,.48))!important;backface-visibility:hidden;}
  #gameWrapper:not(.game-hidden) #vira{filter:drop-shadow(0 10px 8px rgba(0,0,0,.52))!important;border:2px solid #d6a52d!important;outline:1px solid rgba(255,232,153,.85)!important;}
- #gameWrapper:not(.game-hidden) #cronometro{border-width:7px!important;border-color:#d8a72f!important;box-shadow:0 0 0 2px rgba(255,224,126,.32),inset 0 3px 8px rgba(255,255,255,.22),inset 0 -8px 12px rgba(0,0,0,.62),0 9px 18px rgba(0,0,0,.68)!important;text-shadow:0 2px 3px #000,0 0 10px rgba(255,226,125,.38)!important;}
  #gameWrapper:not(.game-hidden) #placar,#gameWrapper:not(.game-hidden) #painelHistorico,#gameWrapper:not(.game-hidden) #painelEventosPartida{background:linear-gradient(155deg,rgba(28,31,29,.94),rgba(5,8,7,.96))!important;border:1px solid rgba(225,181,96,.9)!important;outline:1px solid rgba(255,232,174,.22)!important;outline-offset:-4px!important;backdrop-filter:blur(9px) saturate(1.2);-webkit-backdrop-filter:blur(9px) saturate(1.2);box-shadow:0 12px 22px rgba(0,0,0,.62),inset 0 2px 2px rgba(255,255,255,.17),inset 0 -5px 10px rgba(0,0,0,.48)!important;}
  #gameWrapper:not(.game-hidden) #placar::before,#gameWrapper:not(.game-hidden) #painelHistorico::before,#gameWrapper:not(.game-hidden) #painelEventosPartida::before{content:"";position:absolute;left:8px;right:8px;top:3px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(255,231,174,.72),transparent);}
  #gameWrapper:not(.game-hidden) .placar-time--nos{background:linear-gradient(180deg,#287bb0 0%,#12517f 48%,#062642 100%)!important;border:1px solid rgba(131,204,255,.75)!important;box-shadow:inset 0 2px 3px rgba(255,255,255,.42),inset 0 -5px 8px rgba(0,0,0,.42),0 4px 7px rgba(0,0,0,.4)!important;}
@@ -910,8 +864,44 @@ body:has(#gameWrapper:not(.game-hidden)) #codigoSalaHint{
  #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{border:1px solid rgba(255,231,174,.88)!important;border-radius:18px!important;box-shadow:0 9px 0 rgba(0,0,0,.52),0 13px 19px rgba(0,0,0,.58),inset 0 2px 2px rgba(255,255,255,.62),inset 0 -5px 9px rgba(0,0,0,.28)!important;filter:drop-shadow(0 3px 2px rgba(0,0,0,.42));transition:transform .09s ease,filter .09s ease,box-shadow .09s ease!important;}
  #gameWrapper:not(.game-hidden) .game-button-truco{background:linear-gradient(180deg,#ff6457 0%,#d51d16 48%,#790b08 100%)!important;color:#fff!important;text-shadow:0 2px 3px #4a0805!important;}
  #gameWrapper:not(.game-hidden) .game-button-correr{background:linear-gradient(180deg,#637b8b 0%,#253c4b 48%,#0b1922 100%)!important;color:#fff!important;text-shadow:0 2px 3px #000!important;}
- #gameWrapper:not(.game-hidden) .game-button-truco:active{transform:translateY(5px) translateX(-50%)!important;}\n #gameWrapper:not(.game-hidden) .game-button-correr:active{transform:translateY(5px) translateX(50%)!important;}box-shadow:0 3px 0 rgba(0,0,0,.52),0 5px 9px rgba(0,0,0,.5),inset 0 3px 5px rgba(0,0,0,.38)!important;filter:brightness(.92)!important;}
+ #gameWrapper:not(.game-hidden) .game-button-truco:active{transform:translateY(5px) translateX(-50%)!important;}
+ #gameWrapper:not(.game-hidden) .game-button-correr:active{transform:translateY(5px) translateX(50%)!important;}box-shadow:0 3px 0 rgba(0,0,0,.52),0 5px 9px rgba(0,0,0,.5),inset 0 3px 5px rgba(0,0,0,.38)!important;filter:brightness(.92)!important;}
  #gameWrapper:not(.game-hidden) #p0 .avatar{border-width:5px!important;border-color:#f1c45a!important;box-shadow:0 0 0 2px rgba(255,236,171,.4),inset 0 3px 7px rgba(255,255,255,.34),inset 0 -8px 12px rgba(0,0,0,.62),0 8px 16px rgba(0,0,0,.7)!important;text-shadow:0 2px 4px #000,0 0 10px rgba(255,213,83,.55)!important;}
  #gameWrapper:not(.game-hidden) #p0 .name,#gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{background:linear-gradient(180deg,#343b36,#080c09)!important;border:1px solid #e0b45c!important;box-shadow:0 5px 10px rgba(0,0,0,.62),inset 0 2px 2px rgba(255,255,255,.18),inset 0 -3px 5px rgba(0,0,0,.5)!important;text-shadow:0 1px 2px #000!important;}
  #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{background:linear-gradient(180deg,#38bd54,#08752a 58%,#034b19)!important;border-color:#9ce8a5!important;}
+}
+
+/* TIMER ÚNICO — regras antigas removidas dos demais estilos. */
+@media (min-width:701px) and (orientation:landscape){
+ #gameWrapper:not(.game-hidden) #cronometro,
+ #gameWrapper:not(.game-hidden) .cronometro{
+  position:absolute!important;left:27%!important;top:43%!important;right:auto!important;bottom:auto!important;
+  transform:translate(-50%,-50%)!important;width:clamp(72px,7vw,112px)!important;height:clamp(72px,7vw,112px)!important;
+  min-width:0!important;min-height:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important;
+  border:clamp(5px,.55vw,8px) solid #d9ae27!important;border-radius:50%!important;
+  background:radial-gradient(circle at 35% 25%,#3a403d,#080b09 72%)!important;color:#fff!important;
+  font-size:clamp(22px,2.4vw,38px)!important;font-weight:900!important;
+  box-shadow:0 0 0 3px rgba(0,0,0,.7),0 8px 18px rgba(0,0,0,.55)!important;z-index:35!important;
+ }
+ #gameWrapper:not(.game-hidden) #cronometroNum{display:block!important;line-height:1!important;text-align:center!important}
+ #gameWrapper:not(.game-hidden) #painelHistorico{left:18px!important;right:auto!important;top:140px!important;bottom:auto!important;transform:none!important;z-index:42!important}
+ #gameWrapper:not(.game-hidden) #vira{overflow:visible!important}
+ #gameWrapper:not(.game-hidden) #vira>.carta-face{overflow:hidden!important;border-radius:inherit!important}
+ #gameWrapper:not(.game-hidden) #vira::before{content:"Vira"!important;position:absolute!important;left:50%!important;top:auto!important;bottom:calc(100% + 8px)!important;transform:translateX(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:70px!important;height:28px!important;padding:0 12px!important;border:1px solid rgba(224,178,92,.9)!important;border-radius:999px!important;background:rgba(7,12,9,.96)!important;color:#ffe7a0!important;font-size:clamp(12px,1vw,15px)!important;font-weight:900!important;line-height:1!important;white-space:nowrap!important;z-index:60!important;pointer-events:none!important;box-shadow:0 3px 9px #000b!important}
+ #gameWrapper:not(.game-hidden) #p2{left:50%!important;right:auto!important;top:3%!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:44!important}
+ #gameWrapper:not(.game-hidden) #hand2{left:50%!important;right:auto!important;top:13%!important;bottom:auto!important;transform:translateX(-50%)!important;z-index:30!important}
+ #gameWrapper:not(.game-hidden) #myTurnBadge{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:4px!important}
+ #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-avatar{order:0!important}
+ #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-label{order:1!important;display:block!important}
+ #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{order:2!important}
+ #gameWrapper:not(.game-hidden) #painelEventosPartida{left:18px!important;right:auto!important;top:auto!important;bottom:18px!important;width:clamp(190px,16vw,260px)!important;max-height:25vh!important}
+}
+@media (orientation:portrait) and (max-width:700px){
+ #gameWrapper:not(.game-hidden) #cronometro{
+  position:absolute!important;left:calc(50% + 92px)!important;top:calc(var(--tm-safe-t) + 82px)!important;
+  right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;
+  width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
+  padding:0!important;font-size:13px!important;border-width:3px!important;z-index:55!important;
+ }
+ #gameWrapper:not(.game-hidden) #painelHistorico{z-index:54!important}
 }
