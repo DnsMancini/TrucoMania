@@ -43,6 +43,7 @@ function buildGameState(room, playerIndex = null) {
     maoDeFerro: game.maoDeFerro,
     currentRound: game.currentRound,
     roundCards: hiddenRoundCards(game.roundCards, game.maoDeFerro),
+    roundWinners: Array.isArray(game.roundWinners) ? game.roundWinners.slice() : [],
     playersInRound: game.playersInRound,
     roundStarter: game.roundStarter,
     turnStage: game.turnStage,

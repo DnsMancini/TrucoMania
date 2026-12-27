@@ -504,3 +504,29 @@ html body #gameWrapper:not(.game-hidden) #infoRodada{
   overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;text-indent:0!important;
   visibility:visible!important;opacity:1!important;z-index:2!important;
 }
+
+
+/* Legibilidade do número da rodada e semântica das três cores de resultado. */
+html body #gameWrapper:not(.game-hidden) #infoRodada .rodada-numero{
+  color:#f6cf52!important;
+  -webkit-text-fill-color:#f6cf52!important;
+  font-weight:900!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 5px rgba(230,180,48,.28)!important;
+}
+html body #gameWrapper:not(.game-hidden) .bolinha-rodada.bolinha-pendente{
+  background:radial-gradient(circle at 30% 24%,#68716d,#333b37 48%,#111713)!important;
+  border-color:rgba(232,218,184,.42)!important;
+}
+html body #gameWrapper:not(.game-hidden) .bolinha-rodada.bolinha-vitoria{
+  background:radial-gradient(circle at 30% 24%,#fff4b5,#ffd43b 30%,#d69a13 66%,#76500a)!important;
+  border-color:#ffe68b!important;
+}
+html body #gameWrapper:not(.game-hidden) .bolinha-rodada.bolinha-derrota{
+  background:radial-gradient(circle at 30% 24%,#ffffff,#f4f4ef 48%,#c7c9c5)!important;
+  border-color:#ffffff!important;
+  box-shadow:inset -4px -5px 8px rgba(0,0,0,.24),inset 3px 4px 7px rgba(255,255,255,.75),0 4px 9px rgba(0,0,0,.48)!important;
+}
+html body #gameWrapper:not(.game-hidden) .bolinha-rodada.bolinha-empate{
+  background:radial-gradient(circle at 30% 24%,#b9e5ff,#399ce8 35%,#1763b1 72%,#08345f)!important;
+  border-color:#9bd5ff!important;
+}
