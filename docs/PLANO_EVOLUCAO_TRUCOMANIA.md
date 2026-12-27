@@ -436,3 +436,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 27/12/2026 | Fase 1 — recuperação do botão Sair da Sala e robustez dos testes | `client/leave-room.js`, `client/index.html`, `tests/match-visual-structure.test.js` | Botão de saída agora recupera o rótulo e o nome acessível quando o elemento já existe vazio; URL versionada para `leave-room.js?v=3`. Corrigidos padrões regex dos testes de eventos de aposta e coordenadas da Vira. | Aguardando CI e deploy Live. |
+
+
+| 27/12/2026 | Painel de rodada — contenção do texto e remoção do status redundante | `client/mesa-v2.css`, `client/game.js`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js` | #painelHistorico passa a respeitar largura máxima e overflow; spans/status secundários em #infoRodada ficam ocultos; atualizarInfoLive mantém somente o texto-base da rodada. Cache atualizado para style.css?v=86 e mesa-v2.css?v=14. | Aguardando validação automatizada. |
