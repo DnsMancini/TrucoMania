@@ -400,3 +400,17 @@ body:has(#betResponsePanel.visible) #turnIndicator {
   opacity: 0 !important;
   visibility: hidden !important;
 }
+
+
+/* Painel de rodada: mantém o título dentro da caixa e remove status redundante. */
+#gameWrapper:not(.game-hidden) #painelHistorico {
+  box-sizing: border-box !important;
+  width: max-content !important;
+  min-width: 210px !important;
+  max-width: 270px !important;
+  overflow: hidden !important;
+}
+#gameWrapper:not(.game-hidden) #infoRodada .turn-status,
+#gameWrapper:not(.game-hidden) #infoRodada span {
+  display: none !important;
+}
