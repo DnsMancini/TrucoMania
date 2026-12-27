@@ -289,3 +289,18 @@
   text-shadow:0 2px 4px #000!important;
 }
 #gameWrapper:has(#betResponsePanel:not(.hidden)) #anuncioTruco{display:none!important}
+
+
+/* Correções de fidelidade desktop: vira, mão do jogador e painel de aposta. */
+@media (min-width: 701px) and (orientation: landscape){
+ #gameWrapper:not(.game-hidden) #vira{width:clamp(64px,5.2vw,84px)!important;height:auto!important;aspect-ratio:111 / 158!important;left:68.5vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(0deg)!important;border:2px solid #e4b52d!important;border-radius:9px!important}
+ #gameWrapper:not(.game-hidden) #mao{bottom:6px!important;left:50%!important;transform:translateX(-50%)!important;z-index:40!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard{width:clamp(98px,8.2vw,126px)!important;height:auto!important;aspect-ratio:111 / 158!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard:first-child{transform:rotate(-5deg)!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(2){transform:rotate(0deg)!important}
+ #gameWrapper:not(.game-hidden) #mao .playerCard:nth-child(3){transform:rotate(5deg)!important}
+ #gameWrapper:not(.game-hidden) .game-button-truco,#gameWrapper:not(.game-hidden) .game-button-correr{bottom:164px!important;width:205px!important;min-width:205px!important;height:56px!important;min-height:56px!important}
+ #gameWrapper:not(.game-hidden) #p0{bottom:160px!important}
+}
+#gameWrapper:has(#betResponsePanel:not(.hidden)) #toast,
+#gameWrapper:has(#betResponsePanel:not(.hidden)) #anuncioTruco{display:none!important}
