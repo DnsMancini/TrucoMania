@@ -370,3 +370,38 @@ html body #gameWrapper #betResponsePanel *::after {
   display: none !important;
   border-left: 0 !important;
 }
+
+
+/* Acabamento final da etiqueta Vira e remoção integral de ornamentos no banner Truco. */
+@media (min-width: 701px) and (orientation: landscape) {
+  html body #gameWrapper:not(.game-hidden) #viraLabel {
+    position: fixed !important;
+    left: calc(68.5vw - clamp(32px, 2.6vw, 42px)) !important;
+    top: calc(47.5vh - clamp(46px, 3.7vw, 60px) - 26px) !important;
+    transform: none !important;
+    color: #f6cf52 !important;
+    font-weight: 800 !important;
+    font-size: 16px !important;
+    letter-spacing: 0.2px !important;
+    opacity: 1 !important;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 2px 3px 0 !important;
+    border-bottom: 1.5px solid #e6bc45 !important;
+  }
+}
+html body #gameWrapper #betResponsePanel,
+html body #gameWrapper #betResponsePanel * {
+  border-left: 0 !important;
+}
+html body #gameWrapper #betResponsePanel::before,
+html body #gameWrapper #betResponsePanel::after,
+html body #gameWrapper #betResponsePanel *::before,
+html body #gameWrapper #betResponsePanel *::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  background: none !important;
+}
