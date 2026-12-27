@@ -333,3 +333,40 @@ html body #gameWrapper:has(#betResponsePanel.visible) #trucoStatus,
 html body:has(#gameWrapper #betResponsePanel.visible) #turnIndicator {
   display: none !important;
 }
+
+
+/* Correção final: descendentes reais da mesa e limpeza do ornamento do painel de aposta. */
+@media (min-width: 701px) and (orientation: landscape) {
+  html body #gameWrapper:not(.game-hidden) #game #mao {
+    bottom: 6px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 45 !important;
+  }
+  html body #gameWrapper:not(.game-hidden) #game #mao .playerCard {
+    width: clamp(102px, 8.5vw, 130px) !important;
+    height: auto !important;
+    aspect-ratio: 111 / 158 !important;
+    min-width: 102px !important;
+  }
+  html body #gameWrapper:not(.game-hidden) #game #vira {
+    width: clamp(64px, 5.2vw, 84px) !important;
+    height: auto !important;
+    aspect-ratio: 111 / 158 !important;
+    left: 68.5vw !important;
+    top: 47.5vh !important;
+    transform: translate(-50%, -50%) rotate(0deg) !important;
+  }
+}
+html body #gameWrapper #betResponsePanel,
+html body #gameWrapper #betResponsePanel * {
+  border-left: 0 !important;
+}
+html body #gameWrapper #betResponsePanel::before,
+html body #gameWrapper #betResponsePanel::after,
+html body #gameWrapper #betResponsePanel *::before,
+html body #gameWrapper #betResponsePanel *::after {
+  content: none !important;
+  display: none !important;
+  border-left: 0 !important;
+}
