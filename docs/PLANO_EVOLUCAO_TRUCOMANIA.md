@@ -430,3 +430,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 27/12/2026 | Fase 1 — acabamento da etiqueta Vira e banner Truco | `client/mesa-v2.css`, `client/game.js`, `tests/match-visual-structure.test.js` | Etiqueta Vira agora usa tipografia dourada de 16px, fundo transparente, sem caixa, sublinhado fino e posicionamento desktop pela borda esquerda. A função posicionarViraLabel remove transformação e posiciona pelo retângulo real da carta. Painel Truco e todos os descendentes perdem bordas esquerdas e pseudo-elementos decorativos. Cache v12/v84 mantido. | Enviado para main; aguardando Actions. |
+
+
+| 27/12/2026 | Fase 1 — correção do cache visual e status de aposta pendente | `client/game.js`, `client/index.html`, `tests/match-visual-structure.test.js` | Atualizada a versão do HTML para carregar `style.css?v=85` e `game.js?v=19`; placar passa a refletir imediatamente TRUCO/SEIS/NOVE/DOZE enquanto a resposta está pendente e a restauração usa o nível pendente do servidor. Posicionamento do `#viraLabel` reforçado com `position: fixed` e coordenadas reais após renderização. | Correções enviadas para validação; CI, deploy Live e captura real após atualização do navegador pendentes. |
