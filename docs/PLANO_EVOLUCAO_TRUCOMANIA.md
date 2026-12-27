@@ -421,3 +421,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 27/12/2026 | Fase 1 — correções de regressão visual e SyntaxError | `client/mesa-v2.css`, `tests/match-visual-structure.test.js`, `client/style.css`, `client/index.html` | Corrigido escape literal que causava SyntaxError no teste; carta Vira restaurada ao tamanho/proporção da mesa e rotação zero; mão do jogador, leque, botões e assento inferior restaurados; toast e anúncio Truco ocultos durante resposta; cache atualizado. | Enviado para main; validação GitHub Actions pendente. |
+
+
+| 27/12/2026 | Fase 1 — override final de cascata da mesa | `client/mesa-v2.css`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js` | Adicionado override final com alta especificidade para a mão e a Vira. Corrigida a condição de visibilidade para o estado real `.visible` do painel. O indicador `#turnIndicator`, criado diretamente em `document.body`, é ocultado enquanto o painel de resposta estiver aberto. Cache atualizado para mesa v11 e style v83. | Enviado para main; aguardando GitHub Actions. |
