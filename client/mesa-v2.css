@@ -115,7 +115,7 @@
  #gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(2){transform:rotate(-90deg)!important}
  #gameWrapper:not(.game-hidden) #hand3>.carta:nth-child(3){transform:rotate(-102deg)!important}
  #gameWrapper:not(.game-hidden) #vira{left:68.5vw!important;top:47.5vh!important;transform:translate(-50%,-50%) rotate(-5deg)!important;border:2.5px solid #e4b52d!important;box-shadow:0 0 14px rgba(255,215,90,.45),0 9px 20px rgba(0,0,0,.55)!important}
- #gameWrapper:not(.game-hidden) .vira-label{left:68.5vw!important;top:calc(47.5vh - 4.2vw)!important}
+ 
  #gameWrapper:not(.game-hidden) #p0{bottom:160px!important}
  #gameWrapper:not(.game-hidden) #myTurnBadge{bottom:164px!important}
  #gameWrapper:not(.game-hidden) .game-button{bottom:164px!important;width:210px!important;min-width:210px!important;height:58px!important;min-height:58px!important;border-radius:29px!important;font-size:18px!important}
