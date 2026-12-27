@@ -412,3 +412,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 25/12/2026 | Fase 1 — destaque visual da aposta de Truco | `client/mesa-v2.css`, `client/game.js`, `client/game-events.js`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js` | Painel central com grito dinâmico (TRUCO/SEIS/NOVE/DOZE), tipografia dourada animada, pílula de pontos e botões 3D; anúncio do grito recebe animação letra a letra; barra inferior ocultada durante a resposta; caches invalidados e teste estrutural de regressão adicionado. | Implementação enviada à branch principal; aguarda CI e publicação Render. Inspeção visual real em desktop/mobile permanece necessária. |
+
+
+| 27/12/2026 | Fase 1 — modal de fim de partida | `client/mesa-v2.css`, `client/game.js`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js` | Modal central cassino dourado/escuro, título dourado na vitória e vermelho na derrota, botões Nova Partida verde e Voltar ao Lobby azul-petróleo, animação de entrada e cronômetro oculto; caches invalidados e teste estrutural adicionado. | Enviado à branch principal; aguarda CI e publicação Render. Inspeção visual desktop/mobile pendente. |
