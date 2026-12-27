@@ -3,7 +3,7 @@
   let turnTimerInterval = null;
   let timeLeft = TURN_SECONDS;
 
-  function startTurnTimer() {
+  function renderTimer() {\n    const cronometroEl = document.getElementById('cronometro');\n    const cronometroNum = document.getElementById('cronometroNum');\n    if (!cronometroEl || !cronometroNum) return;\n    const progress = Math.max(0, Math.min(100, (timeLeft / TURN_SECONDS) * 100));\n    cronometroEl.style.setProperty('--timer-progress', progress + '%');\n    cronometroNum.textContent = `${timeLeft}s`;\n  }\n\n  function startTurnTimer() {
     if (turnTimerInterval) clearInterval(turnTimerInterval);
     timeLeft = TURN_SECONDS;
 
@@ -12,10 +12,10 @@
     if (!cronometroEl || !cronometroNum) return;
 
     cronometroEl.classList.remove('oculto');
-    cronometroNum.textContent = timeLeft;
+    renderTimer();
     turnTimerInterval = setInterval(() => {
       timeLeft--;
-      cronometroNum.textContent = timeLeft;
+      renderTimer();
       if (timeLeft <= 0) {
         clearTurnTimer();
         window.autoPlayRandomCard?.();
