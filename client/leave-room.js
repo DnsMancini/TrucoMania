@@ -26,6 +26,9 @@
       });
     }
 
+    if (!button.textContent.trim()) button.textContent = '↩️ Sair da sala';
+    button.setAttribute('aria-label', 'Sair da sala');
+
     const updateExitVisibility = () => {
       button.style.display = gameWrapper.classList.contains('game-hidden') ? 'none' : 'block';
     };
