@@ -477,3 +477,30 @@ html body #gameWrapper:not(.game-hidden) #viraLabel .vira-label-image{
   object-fit:contain!important;
   filter:drop-shadow(0 0 4px rgba(230,180,48,.52)) drop-shadow(0 2px 3px rgba(0,0,0,.42))!important;
 }
+
+
+/* Correções responsivas: Vira acompanha a carta e bots compartilham a mesma altura visual. */
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat{
+  max-width:none!important;width:auto!important;gap:0!important;align-items:center!important;justify-content:center!important;
+}
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat{width:auto!important;max-width:min(360px,42vw)!important}
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat .avatar{
+  height:clamp(76px,8vw,112px)!important;min-height:clamp(76px,8vw,112px)!important;max-height:clamp(76px,8vw,112px)!important;
+  width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;aspect-ratio:auto!important;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;
+}
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat .avatar img.bot-seat-image{display:block!important;width:auto!important;height:100%!important;max-width:none!important;object-fit:contain!important}
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{width:calc(clamp(76px,8vw,112px)*3)!important}
+html body #gameWrapper:not(.game-hidden) #viraLabel{width:auto!important;height:auto!important;min-width:0!important;max-width:none!important;aspect-ratio:auto!important}
+html body #gameWrapper:not(.game-hidden) #viraLabel .vira-label-image{display:block!important;width:100%!important;height:auto!important;max-width:none!important;object-fit:contain!important;filter:drop-shadow(0 0 4px rgba(230,180,48,.52)) drop-shadow(0 2px 3px rgba(0,0,0,.42))!important}
+
+/* Texto da rodada sempre legível, sem ser cortado pelo contêiner. */
+html body #gameWrapper:not(.game-hidden) #painelHistorico{overflow:visible!important}
+html body #gameWrapper:not(.game-hidden) #infoRodada{
+  display:block!important;position:relative!important;flex:0 0 auto!important;min-width:0!important;min-height:23px!important;
+  width:100%!important;height:auto!important;max-height:none!important;margin:0!important;padding:0!important;
+  color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:clamp(14px,1.25vw,20px)!important;
+  line-height:1.25!important;font-weight:900!important;text-align:left!important;white-space:normal!important;
+  overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;text-indent:0!important;
+  visibility:visible!important;opacity:1!important;z-index:2!important;
+}
