@@ -418,3 +418,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 27/12/2026 | Fase 1 — fidelidade da carta Vira e cronômetro progressivo | `client/mesa-v2.css`, `client/game.js`, `client/game/turn.js`, `client/style.css`, `client/index.html`, `tests/match-visual-structure.test.js` | Rótulo Vira convertido em texto dourado sublinhado alinhado à borda esquerda da carta vertical; cronômetro circular com anel dourado proporcional aos 25 segundos e sufixo s; anúncio de Truco ocultado durante painel de resposta; caches invalidados e testes estruturais adicionados. | Implementação em validação; CI, publicação Render e inspeção visual real pendentes. |
+
+
+| 27/12/2026 | Fase 1 — correções de regressão visual e SyntaxError | `client/mesa-v2.css`, `tests/match-visual-structure.test.js`, `client/style.css`, `client/index.html` | Corrigido escape literal que causava SyntaxError no teste; carta Vira restaurada ao tamanho/proporção da mesa e rotação zero; mão do jogador, leque, botões e assento inferior restaurados; toast e anúncio Truco ocultos durante resposta; cache atualizado. | Enviado para main; validação GitHub Actions pendente. |
