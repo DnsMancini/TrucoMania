@@ -26,7 +26,7 @@ const hand3 = document.getElementById('hand3');
 const maoDiv = document.getElementById('mao');
 const infoRodadaEl = document.getElementById('infoRodada');
 let roundLabelText='Rodada 1 de 3';
-function definirTextoRodada(text){roundLabelText=String(text||'Rodada 1 de 3');if(infoRodadaEl){const match=roundLabelText.match(/^Rodada (\\d+) de 3$/);if(match){infoRodadaEl.replaceChildren(document.createTextNode('Rodada '));const numero=document.createElement('span');numero.className='rodada-numero';numero.textContent=match[1];infoRodadaEl.append(numero,document.createTextNode(' de 3'));}else{infoRodadaEl.textContent=roundLabelText;}infoRodadaEl.hidden=false;infoRodadaEl.setAttribute('aria-live','polite');infoRodadaEl.setAttribute('aria-atomic','true');}}
+function definirTextoRodada(text){roundLabelText=String(text||'Rodada 1 de 3');if(infoRodadaEl){const match=roundLabelText.match(/^Rodada ([0-9]++) de 3$/);if(match){infoRodadaEl.replaceChildren(document.createTextNode('Rodada '));const numero=document.createElement('span');numero.className='rodada-numero';numero.textContent=match[1];infoRodadaEl.append(numero,document.createTextNode(' de 3'));}else{infoRodadaEl.textContent=roundLabelText;}infoRodadaEl.hidden=false;infoRodadaEl.setAttribute('aria-live','polite');infoRodadaEl.setAttribute('aria-atomic','true');}}
 const trucoStatusEl = document.getElementById('trucoStatusPlacar');
 const btnTruco = document.getElementById('btnTruco');
 const btnCorrer = document.getElementById('btnCorrer');
