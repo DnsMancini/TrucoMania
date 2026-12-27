@@ -433,3 +433,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 27/12/2026 | Fase 1 — correção do cache visual e status de aposta pendente | `client/game.js`, `client/index.html`, `tests/match-visual-structure.test.js` | Atualizada a versão do HTML para carregar `style.css?v=85` e `game.js?v=19`; placar passa a refletir imediatamente TRUCO/SEIS/NOVE/DOZE enquanto a resposta está pendente e a restauração usa o nível pendente do servidor. Posicionamento do `#viraLabel` reforçado com `position: fixed` e coordenadas reais após renderização. | Correções enviadas para validação; CI, deploy Live e captura real após atualização do navegador pendentes. |
+
+
+| 27/12/2026 | Fase 1 — recuperação do botão Sair da Sala e robustez dos testes | `client/leave-room.js`, `client/index.html`, `tests/match-visual-structure.test.js` | Botão de saída agora recupera o rótulo e o nome acessível quando o elemento já existe vazio; URL versionada para `leave-room.js?v=3`. Corrigidos padrões regex dos testes de eventos de aposta e coordenadas da Vira. | Aguardando CI e deploy Live. |
