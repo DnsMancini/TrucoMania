@@ -80,7 +80,7 @@
 #gameWrapper:not(.game-hidden) #mesaCartas>.cartaMesa.cartaMesa-entrando{animation:tm-table-card-entry .5s cubic-bezier(.22,1,.36,1) both!important}
 @keyframes tm-table-card-entry{from{opacity:0;translate:0 22px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
 #gameWrapper:not(.game-hidden) #vira{position:absolute!important;left:68.5vw!important;top:47.5vh!important;width:clamp(88px,7.5vw,108px)!important;height:auto!important;aspect-ratio:111/158!important;transform:translate(-50%,-50%)!important;box-sizing:border-box!important;overflow:hidden!important;border:2.5px solid #e4b52d!important;border-radius:9px!important;background:#fbf8ef!important;box-shadow:0 0 0 1px rgba(255,235,153,.55),0 9px 20px rgba(0,0,0,.55)!important;z-index:25!important}
-#gameWrapper:not(.game-hidden) .vira-label{position:fixed!important;z-index:27!important;transform:translate(-50%,-100%)!important;padding:5px 16px!important;border:1px solid rgba(224,178,92,.85)!important;border-radius:999px!important;color:#ffdf62!important;background:rgba(8,12,10,.94)!important;box-shadow:0 4px 10px rgba(0,0,0,.45)!important;font-size:16px!important;font-weight:950!important}
+
 /* Timer e botões */
 #gameWrapper:not(.game-hidden) #cronometro{position:fixed!important;left:27vw!important;top:49vh!important;right:auto!important;bottom:auto!important;width:clamp(96px,7.5vw,110px)!important;height:clamp(96px,7.5vw,110px)!important;min-width:0!important;min-height:0!important;transform:translate(-50%,-50%)!important;display:grid!important;place-items:center!important;box-sizing:border-box!important;border:7px solid #d9ae27!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#3a403d,#151a17 54%,#080b09 78%)!important;box-shadow:0 8px 20px rgba(0,0,0,.62),inset 0 2px 9px rgba(255,255,255,.12)!important;color:#fff!important;font-size:clamp(24px,2.1vw,32px)!important;font-weight:950!important;text-shadow:0 2px 4px #000!important;z-index:30!important}
 #gameWrapper:not(.game-hidden) #cronometroNum{font-size:inherit!important;font-weight:inherit!important;color:inherit!important}
@@ -251,23 +251,7 @@
   border:2px solid #e4b52d!important;
   box-shadow:0 0 14px rgba(245,198,74,.35),0 8px 18px rgba(0,0,0,.45)!important;
 }
-#gameWrapper:not(.game-hidden) #viraLabel{
-  position:fixed!important;
-  left:auto;
-  top:auto;
-  transform:translate(0,-100%)!important;
-  padding:0 2px 3px 0!important;
-  color:#f2cb57!important;
-  font-size:15px!important;
-  font-weight:800!important;
-  line-height:1!important;
-  background:transparent!important;
-  border:0!important;
-  border-bottom:1.5px solid #e4b52d!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  white-space:nowrap!important;
-}
+
 #gameWrapper:not(.game-hidden) #cronometro{
   left:27vw!important;
   top:49vh!important;
@@ -372,25 +356,26 @@ html body #gameWrapper #betResponsePanel *::after {
 }
 
 
-/* Acabamento final da etiqueta Vira e remoção integral de ornamentos no banner Truco. */
-@media (min-width: 701px) and (orientation: landscape) {
-  html body #gameWrapper:not(.game-hidden) #viraLabel {
-    position: fixed !important;
-    left: calc(68.5vw - clamp(32px, 2.6vw, 42px)) !important;
-    top: calc(47.5vh - clamp(46px, 3.7vw, 60px) - 26px) !important;
-    transform: none !important;
-    color: #f6cf52 !important;
-    font-weight: 800 !important;
-    font-size: 16px !important;
-    letter-spacing: 0.2px !important;
-    opacity: 1 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    padding: 0 2px 3px 0 !important;
-    border-bottom: 1.5px solid #e6bc45 !important;
-  }
+/* Estilo único da etiqueta Vira: coordenadas calculadas pelo JavaScript em todas as telas. */
+#gameWrapper:not(.game-hidden) #viraLabel,
+#gameWrapper:not(.game-hidden) .vira-label {
+  position: fixed !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 1.5px solid #e6bc45 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 2px 3px 0 !important;
+  color: #f6cf52 !important;
+  font-weight: 800 !important;
+  font-size: 16px !important;
+  line-height: 1 !important;
+  letter-spacing: 0.2px !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
+  transform: none !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+  z-index: 48 !important;
 }
 html body #gameWrapper #betResponsePanel,
 html body #gameWrapper #betResponsePanel * {
@@ -404,4 +389,14 @@ html body #gameWrapper #betResponsePanel *::after {
   display: none !important;
   border: 0 !important;
   background: none !important;
+}
+
+
+/* Oculta elementos auxiliares enquanto a resposta ao Truco está aberta. */
+body:has(#betResponsePanel.visible) #anuncioTruco,
+body:has(#betResponsePanel.visible) #toast,
+body:has(#betResponsePanel.visible) #turnIndicator {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
