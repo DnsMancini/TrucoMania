@@ -427,3 +427,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 | 27/12/2026 | Fase 1 — correção dos seletores e ornamento do painel Truco | `client/mesa-v2.css`, `tests/match-visual-structure.test.js`, `client/style.css`, `client/index.html` | Run #756 apontou duas asserções com versões de cache antigas (HTML e modal final). Atualizadas; override agora usa descendentes `#game #mao` e `#game #vira`, preserva larguras solicitadas e remove bordas/pseudo-elementos do painel de resposta. Cache v12/v84. | Enviado para main; validação GitHub Actions pendente. |
+
+
+| 27/12/2026 | Fase 1 — acabamento da etiqueta Vira e banner Truco | `client/mesa-v2.css`, `client/game.js`, `tests/match-visual-structure.test.js` | Etiqueta Vira agora usa tipografia dourada de 16px, fundo transparente, sem caixa, sublinhado fino e posicionamento desktop pela borda esquerda. A função posicionarViraLabel remove transformação e posiciona pelo retângulo real da carta. Painel Truco e todos os descendentes perdem bordas esquerdas e pseudo-elementos decorativos. Cache v12/v84 mantido. | Enviado para main; aguardando Actions. |
