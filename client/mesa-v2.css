@@ -420,3 +420,60 @@ body:has(#betResponsePanel.visible) #turnIndicator {
   overflow-wrap:anywhere!important;
   word-break:normal!important;
 }
+
+
+/* Assets oficiais dos assentos de bot e selo gráfico da carta Vira. */
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat{
+  max-width:220px!important;
+  gap:0!important;
+  align-items:center!important;
+  justify-content:center!important;
+}
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat .avatar{
+  display:block!important;
+  width:clamp(76px,8vw,112px)!important;
+  height:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat .avatar img.bot-seat-image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+  border-radius:0!important;
+  filter:drop-shadow(0 0 4px rgba(226,181,87,.48)) drop-shadow(0 2px 4px rgba(0,0,0,.48))!important;
+}
+html body #gameWrapper:not(.game-hidden) .player.bot-image-seat .name{display:none!important}
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat{max-width:220px!important}
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{width:clamp(150px,13vw,210px)!important}
+html body #gameWrapper:not(.game-hidden) #p1.player.bot-image-seat .avatar,
+html body #gameWrapper:not(.game-hidden) #p3.player.bot-image-seat .avatar{width:clamp(76px,8vw,112px)!important}
+
+/* Selo Vira em PNG, alinhado à esquerda e com halo dourado discreto. */
+html body #gameWrapper:not(.game-hidden) #viraLabel{
+  width:clamp(72px,7vw,96px)!important;
+  height:auto!important;
+  aspect-ratio:2/1!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  overflow:visible!important;
+}
+html body #gameWrapper:not(.game-hidden) #viraLabel .vira-label-image{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  filter:drop-shadow(0 0 4px rgba(230,180,48,.52)) drop-shadow(0 2px 3px rgba(0,0,0,.42))!important;
+}
