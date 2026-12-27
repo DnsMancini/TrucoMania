@@ -241,3 +241,51 @@
 @keyframes finalPopIn{0%{opacity:0;transform:translate(-50%,-50%) scale(.85)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:700px){#gameWrapper:not(.game-hidden) #telaFinal.show{top:48%!important;width:min(92vw,440px)!important;max-width:92vw!important;padding:25px 16px!important;border-radius:18px!important}#gameWrapper:not(.game-hidden) #telaFinal.show #textoFinal{font-size:clamp(25px,7vw,34px)!important;letter-spacing:.6px!important}#gameWrapper:not(.game-hidden) #telaFinal.show #resumoFinal{font-size:14px!important;margin-bottom:20px!important}#gameWrapper:not(.game-hidden) #telaFinal.show .tela-final-acoes{gap:10px!important}#gameWrapper:not(.game-hidden) #telaFinal.show .tela-final-acoes button{flex:1 1 100%!important;min-width:0!important;width:100%!important;height:46px!important;min-height:46px!important;font-size:13px!important}}
 @media(prefers-reduced-motion:reduce){#gameWrapper:not(.game-hidden) #telaFinal.show{animation:none!important}}
+
+
+/* Ajustes de fidelidade da referência: vira, cronômetro progressivo e anúncio. */
+#gameWrapper:not(.game-hidden) #vira{
+  left:68.5vw!important;
+  top:47.5vh!important;
+  transform:translate(-50%,-50%) rotate(0deg)!important;
+  border:2px solid #e4b52d!important;
+  box-shadow:0 0 14px rgba(245,198,74,.35),0 8px 18px rgba(0,0,0,.45)!important;
+}
+#gameWrapper:not(.game-hidden) #viraLabel{
+  position:fixed!important;
+  left:auto;
+  top:auto;
+  transform:translate(0,-100%)!important;
+  padding:0 2px 3px 0!important;
+  color:#f2cb57!important;
+  font-size:15px!important;
+  font-weight:800!important;
+  line-height:1!important;
+  background:transparent!important;
+  border:0!important;
+  border-bottom:1.5px solid #e4b52d!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  white-space:nowrap!important;
+}
+#gameWrapper:not(.game-hidden) #cronometro{
+  left:27vw!important;
+  top:49vh!important;
+  width:104px!important;
+  height:104px!important;
+  min-width:104px!important;
+  min-height:104px!important;
+  border-radius:50%!important;
+  border:none!important;
+  background:radial-gradient(circle,#0d1310 60%,transparent 61%),conic-gradient(#e4b52d var(--timer-progress,100%),rgba(228,181,45,.16) 0)!important;
+  box-shadow:0 8px 20px rgba(0,0,0,.65)!important;
+  transition:background 1s linear!important;
+}
+#gameWrapper:not(.game-hidden) #cronometroNum{
+  color:#fff!important;
+  font-size:32px!important;
+  font-weight:900!important;
+  line-height:1!important;
+  text-shadow:0 2px 4px #000!important;
+}
+#gameWrapper:has(#betResponsePanel:not(.hidden)) #anuncioTruco{display:none!important}
