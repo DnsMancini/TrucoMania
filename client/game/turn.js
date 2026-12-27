@@ -3,7 +3,17 @@
   let turnTimerInterval = null;
   let timeLeft = TURN_SECONDS;
 
-  function renderTimer() {\n    const cronometroEl = document.getElementById('cronometro');\n    const cronometroNum = document.getElementById('cronometroNum');\n    if (!cronometroEl || !cronometroNum) return;\n    const progress = Math.max(0, Math.min(100, (timeLeft / TURN_SECONDS) * 100));\n    cronometroEl.style.setProperty('--timer-progress', progress + '%');\n    cronometroNum.textContent = `${timeLeft}s`;\n  }\n\n  function startTurnTimer() {
+  function renderTimer() {
+    const cronometroEl = document.getElementById('cronometro');
+    const cronometroNum = document.getElementById('cronometroNum');
+    if (!cronometroEl || !cronometroNum) return;
+
+    const progress = Math.max(0, Math.min(100, (timeLeft / TURN_SECONDS) * 100));
+    cronometroEl.style.setProperty('--timer-progress', progress + '%');
+    cronometroNum.textContent = `${timeLeft}s`;
+  }
+
+  function startTurnTimer() {
     if (turnTimerInterval) clearInterval(turnTimerInterval);
     timeLeft = TURN_SECONDS;
 
