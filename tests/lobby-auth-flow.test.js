@@ -9,7 +9,7 @@ const appSource = read('server/app.js');
 const gameSource = read('client/game.js');
 const socketAuthSource = read('client/socket-auth.js');
 const socketCoreSource = read('server/socketHandler-core.js');
-const htmlSource = read('client/index.html');
+const htmlSource = read('client/index.html');\nconst gameEventsSource = read('client/game-events.js');
 
 test('servidor não injeta um segundo fluxo de autenticação ou lobby na página', () => {
   assert.doesNotMatch(appSource, /socketAuthScript|setupLobbyRoomControls|auth\.onAuthStateChanged/);
@@ -38,7 +38,7 @@ test('retorno à partida continua no cliente após remover a injeção do servid
   assert.match(gameSource, /socket\.on\('gameStateRestore',\s*hideReconnectButton\)/);
 });
 
-test('HTML carrega a versão atual do controlador único do lobby', () => {
+test('código da sala não depende de interceptador emit ignorado pela fila', () => {\n  assert.doesNotMatch(gameEventsSource, /socket\\.emit\\s*=\\s*function/);\n  assert.match(gameEventsSource, /window\\.trucoSetRoomCode\\s*=\\s*setRoomCode/);\n  assert.match(gameSource, /window\\.trucoSetRoomCode/);\n});\n\ntest('HTML carrega a versão atual do controlador único do lobby', () => {
   assert.match(htmlSource, /game\.js\?v=25/);
   assert.match(htmlSource, /socket-auth\.js\?v=6/);
 });
