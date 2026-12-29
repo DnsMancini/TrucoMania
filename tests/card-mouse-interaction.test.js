@@ -25,6 +25,8 @@ test('pressão longa alterna carta encoberta e arraste só joga ao soltar na mes
   const events = read('client/game-events.js');
   assert.match(events, /const HOLD_MS = 900/);
   assert.match(events, /toggleCover\(card\)/);
+  assert.match(events, /if \(!gesture \|\| gesture\.long\) return/);
+  assert.match(events, /if \(current\.long\) return;\s*if \(current\.moved\)/);
   assert.match(events, /Math\.abs\(event\.clientX - gesture\.startX\) > 12/);
   assert.match(events, /Math\.abs\(event\.clientY - gesture\.startY\) > 12/);
   assert.match(events, /dropTarget\?\.closest\?\.\('#mesaCartas,\.mesa'\)/);
