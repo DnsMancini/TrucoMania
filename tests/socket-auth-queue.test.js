@@ -24,9 +24,11 @@ function createBridge(authResponse = { ok: true }) {
     connect() { this.connected = true; handlers.connect?.(); return this; }
   };
   let tokenListener = null;
+  let authStateListener = null;
   const auth = {
     currentUser: { uid: 'test-user', getIdToken: async () => 'test-token' },
-    onIdTokenChanged(callback) { tokenListener = callback; }
+    onIdTokenChanged(callback) { tokenListener = callback; },
+    onAuthStateChanged(callback) { authStateListener = callback; }
   };
   const document = {
     getElementById() { return null; },
@@ -46,7 +48,7 @@ function createBridge(authResponse = { ok: true }) {
     setTimeout: () => 1,
     clearTimeout() {}
   });
-  return { socket, handlers, emitted, authTokens, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user) };
+  return { socket, handlers, emitted, authTokens, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user), notifyAuthStateChanged: user => authStateListener?.(user) };
 }
 
 test('login após conexão sem usuário reconecta, autentica socket e atualiza salas', async () => {
@@ -59,10 +61,13 @@ test('login após conexão sem usuário reconecta, autentica socket e atualiza s
   assert.equal(socket.__trucoManiaAuthenticated, false);
   assert.equal(bridge.emitted.includes('authenticate'), false);
 
+  // O evento nulo inicial do token pode chegar antes da confirmação de
+  // restauração do estado persistido; não deve derrubar o socket nem a fila.
   bridge.notifyTokenChanged(null);
-  assert.equal(socket.connected, false);
+  assert.equal(socket.connected, true);
 
   bridge.auth.currentUser = { uid: 'logged-user', getIdToken: async () => 'logged-token' };
+  bridge.notifyAuthStateChanged(bridge.auth.currentUser);
   bridge.notifyTokenChanged(bridge.auth.currentUser);
   await new Promise(resolve => setImmediate(resolve));
 
@@ -146,9 +151,14 @@ test('logout durante espera de conexão libera callback da fila com erro', async
   const socket = bridge.wrappedIo();
 
   let callbackResult = null;
+  bridge.notifyAuthStateChanged(bridge.auth.currentUser);
+  await new Promise(resolve => setImmediate(resolve));
+  socket.connected = false;
   socket.emit('joinRoom', { roomId: 'sala-teste' }, result => { callbackResult = result; });
   assert.equal(socket.__trucoAuthQueue.length, 1);
 
+  bridge.auth.currentUser = null;
+  bridge.notifyAuthStateChanged(null);
   bridge.notifyTokenChanged(null);
 
   assert.equal(socket.__trucoAuthQueue.length, 0);
@@ -198,4 +208,31 @@ test('evento protegido expira da fila se a sessão Firebase não for restaurada'
   assert.equal(wrapped.__trucoAuthQueue.length, 0);
   assert.match(callbackResult?.error || '', /Tempo esgotado ao validar sua sessão/);
   assert.deepEqual(emitted, []);
+});
+
+
+test('estado nulo inicial do token não é tratado como logout antes da restauração', async () => {
+  const bridge = createBridge();
+  bridge.auth.currentUser = null;
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  let callbackResult = null;
+
+  socket.emit('createRoom', { playerName: 'Teste' }, result => { callbackResult = result; });
+  bridge.notifyTokenChanged(null);
+
+  assert.equal(socket.connected, true);
+  assert.equal(socket.__trucoAuthQueue.length, 1);
+  assert.equal(callbackResult, null);
+
+  bridge.auth.currentUser = { uid: 'restored-user', getIdToken: async () => 'restored-token' };
+  bridge.notifyAuthStateChanged(bridge.auth.currentUser);
+  bridge.notifyTokenChanged(bridge.auth.currentUser);
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.equal(socket.__trucoAuthUid, 'restored-user');
+  assert.equal(socket.__trucoAuthQueue.length, 0);
+  assert.equal(bridge.emitted.includes('createRoom'), true);
+  assert.equal(callbackResult, null);
 });
