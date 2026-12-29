@@ -609,10 +609,10 @@ html body #gameWrapper:not(.game-hidden) .player .name:empty{
   margin:0!important;
 }
 
-/* Balão de aposta do bot no assento visual esquerdo (#p3). */
-html body #gameWrapper:not(.game-hidden) #p3{overflow:visible!important}
-html body #gameWrapper:not(.game-hidden) #p3.calling-truco{z-index:56!important}
-html body #gameWrapper:not(.game-hidden) #p3.calling-truco .avatar{
+/* Balão de aposta do bot no assento visual esquerdo (#p1). */
+html body #gameWrapper:not(.game-hidden) #p1{overflow:visible!important}
+html body #gameWrapper:not(.game-hidden) #p1.calling-truco{z-index:56!important}
+html body #gameWrapper:not(.game-hidden) #p1.calling-truco .avatar{
   border-color:#ffd56b!important;
   box-shadow:0 0 18px 4px rgba(255,196,46,.85),0 0 0 2px rgba(20,13,5,.9),0 8px 19px rgba(0,0,0,.68)!important;
   transition:box-shadow .25s ease,border-color .25s ease!important;
