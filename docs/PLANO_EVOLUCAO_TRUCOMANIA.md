@@ -583,3 +583,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Auditoria após falha visual: removidos fundo verde, borda, sombra e dimensões fixas do botão quando a arte está ativa; a imagem passa a respeitar proporção intrínseca e tem fallback textual no erro de carregamento. URL versionada das duas artes atualizada para `v=2`.
 - [ ] Corrigir o mapeamento da arte “aceitar seis”: exibi-la no botão de aumento para SEIS, preservando ACEITAR e CORRER.\n- [ ] Executar suíte completa e Firebase Emulator; corrigir qualquer falha antes de encerrar a etapa.
 - [ ] Confirmar deploy Render Live e inspecionar visualmente os dois estados do botão em desktop e celular.
+
+
+- [x] 29/12/2026 — Reposicionados os botões de ação TRUCO e CORRER em telas móveis para o espaço livre entre as cartas jogadas na mesa e a mão inferior: retrato usa afastamento responsivo de 104–132 px mais safe area; landscape curto usa 58–76 px mais safe area. Desktop mantém a posição já estabelecida. Dimensões, alinhamento horizontal, estados de visibilidade e ações dos botões preservados. Cache atualizado para mesa-v2.css?v=42 e style.css?v=110; teste estrutural de regressão incluído. CI e deploy pendentes.
