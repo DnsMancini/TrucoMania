@@ -556,5 +556,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Ocultar os três balões ao aceitar, encerrar/iniciar mão, entrar em Mão de 11 ou encerrar partida; manter o painel de resposta existente independente.
 - [x] Aplicar posicionamento e animação específicos para a ponta superior, brilho no avatar e ajustes responsivos; invalidar caches para `style.css?v=101`, `mesa-v2.css?v=30` e `game.js?v=30`.
 - [x] Atualizar teste estrutural para verificar as três artes, posições, rotação, eventos e compatibilidade com bots e humanos.
-- [ ] Executar a suíte completa e o Firebase Emulator no GitHub Actions; corrigir falhas antes de considerar a etapa validada.
-- [ ] Confirmar Render Live e inspecionar visualmente os três balões em desktop e celular.
+- [x] Suíte completa aprovada no GitHub Actions: 164 testes aprovados, 0 falhas (run `52587152518`, commit `d119a3c4`).
+- [x] Regras Firestore e Storage aprovadas no Firebase Emulator (run `52587152695`, commit `d119a3c4`).
+- [x] Deploy Render `dep-dcpvqoou01pc73difk10` confirmado como **Live** no commit `d119a3c4`.
+- [ ] Inspecionar visualmente os três balões em desktop e celular; confirmar ponta, posição, proporção e texto na mesa real.
