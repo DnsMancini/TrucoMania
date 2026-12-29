@@ -12,6 +12,7 @@
       button.id = 'btnSairSala';
       button.type = 'button';
       button.innerHTML = '<span class="exit-room-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h12m-4-4 4 4-4 4"/><path d="M14 3v4m0 10v4"/></svg></span><span class="exit-room-label">Sair</span>';
+      button.hidden = true;
       button.style.cssText = 'display:none;';
       document.body.appendChild(button);
       button.addEventListener('click', () => {
@@ -39,7 +40,8 @@
       const splashIsOpen = isVisibleScreen(splashScreen);
       const lobbyIsOpen = isVisibleScreen(lobby);
       const showExit = matchIsActive && !authIsOpen && !splashIsOpen && !lobbyIsOpen;
-      button.style.display = showExit ? 'inline-flex' : 'none';
+      button.hidden = !showExit;
+      button.style.setProperty('display', showExit ? 'inline-flex' : 'none', 'important');
       button.setAttribute('aria-hidden', showExit ? 'false' : 'true');
       button.tabIndex = showExit ? 0 : -1;
     };
