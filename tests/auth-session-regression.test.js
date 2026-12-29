@@ -20,8 +20,9 @@ test('logout signs out Firebase and clears the in-memory player profile', () => 
 });
 
 test('Firebase sign-out disconnects the authenticated Socket.IO session', () => {
-  assert.match(socketAuthSource, /firebase\.auth\(\)\.onIdTokenChanged\(async \(user\) =>/);
-  assert.match(socketAuthSource, /if \(!user\)[\s\S]*?socket\.disconnect\(\)/);
+  assert.match(socketAuthSource, /authInstance\.onAuthStateChanged\(\(user\) =>/);
+  assert.match(socketAuthSource, /if \(socket\.connected\) socket\.disconnect\(\)/);
+  assert.match(socketAuthSource, /truco-auth-required/);
   assert.match(socketAuthSource, /socket\.__trucoManiaAuthenticated\s*=\s*false/);
 });
 
