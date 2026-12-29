@@ -245,10 +245,11 @@ test('logout durante espera de conexão libera callback da fila com erro', async
 });
 
 
-test('evento protegido expira da fila se a sessão Firebase não for restaurada', async () => {
+test('evento protegido expira da fila e encaminha ao login se a sessão não for restaurada', async () => {
   const handlers = {};
   const emitted = [];
   const timers = new Map();
+  const dispatchedEvents = [];
   let timerId = 0;
   let callbackResult = null;
   const socket = {
@@ -266,7 +267,7 @@ test('evento protegido expira da fila se a sessão Firebase não for restaurada'
     getElementById() { return null; },
     createElement() { return { style: {}, setAttribute() {}, id: '' }; },
     body: { appendChild() {} },
-    dispatchEvent() {}
+    dispatchEvent(event) { dispatchedEvents.push(event); }
   };
   const window = {};
   vm.runInNewContext(source, {
@@ -282,11 +283,13 @@ test('evento protegido expira da fila se a sessão Firebase não for restaurada'
   const wrapped = window.io();
   wrapped.emit('createRoom', { playerName: 'Teste' }, result => { callbackResult = result; });
   assert.equal(wrapped.__trucoAuthQueue.length, 1);
-  const pending = [...timers.entries()].find(([, timer]) => timer.delay === 15000);
-  assert.ok(pending, 'timeout de segurança deve ser registrado');
+  const pending = [...timers.entries()].find(([, timer]) => timer.delay === 22000);
+  assert.ok(pending, 'timeout de segurança deve cobrir as tentativas limitadas de autenticação');
   pending[1].callback();
   assert.equal(wrapped.__trucoAuthQueue.length, 0);
   assert.match(callbackResult?.error || '', /Tempo esgotado ao validar sua sessão/);
+  assert.equal(callbackResult?.code, 'AUTH_REQUIRED');
+  assert.equal(dispatchedEvents.some(event => event.type === 'truco-auth-required'), true);
   assert.deepEqual(emitted, []);
 });
 
