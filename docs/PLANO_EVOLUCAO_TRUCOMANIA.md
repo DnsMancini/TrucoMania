@@ -586,3 +586,5 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 - [x] 29/12/2026 — Reposicionados os botões de ação TRUCO e CORRER em telas móveis para o espaço livre entre as cartas jogadas na mesa e a mão inferior: retrato usa afastamento responsivo de 104–132 px mais safe area; landscape curto usa 58–76 px mais safe area. Desktop mantém a posição já estabelecida. Dimensões, alinhamento horizontal, estados de visibilidade e ações dos botões preservados. Cache atualizado para mesa-v2.css?v=43 e style.css?v=111; teste estrutural de regressão incluído. CI e deploy pendentes.
+
+- [x] 29/12/2026 — Unificado o alinhamento vertical de **todos os controles de aposta**: botão TRUCO, botão CORRER e painel de resposta com ACEITAR, AUMENTAR/SEIS e demais ações. O painel deixa de ficar centralizado no meio da tela e passa a ocupar a mesma faixa vertical dos botões principais em desktop, celular retrato e landscape curto. Mantidos centro horizontal, dimensões e proporção das artes, espaçamento e ações originais. Cache atualizado para mesa-v2.css?v=44 e style.css?v=112; teste estrutural cobrindo todos os grupos e orientações incluído. CI e deploy pendentes.
