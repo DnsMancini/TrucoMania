@@ -269,7 +269,8 @@
     };
   }, true);
   mao.addEventListener('pointermove', event => {
-    if (!gesture) return;
+    // Uma pressão longa já consumiu o gesto; não pode virar arraste ao mover depois.
+    if (!gesture || gesture.long) return;
     if (Math.abs(event.clientX - gesture.startX) > 12 || Math.abs(event.clientY - gesture.startY) > 12) {
       gesture.moved = true;
       clearTimeout(gesture.timer);
@@ -284,6 +285,7 @@
     if (!current) return;
     clearTimeout(current.timer);
     gesture = null;
+    if (current.long) return;
     if (current.moved) {
       const dropTarget=document.elementFromPoint(event.clientX,event.clientY);
       const droppedOnTable=Boolean(dropTarget?.closest?.('#mesaCartas,.mesa'));
