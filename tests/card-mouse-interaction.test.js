@@ -40,7 +40,7 @@ test('jogada é bloqueada fora da vez e durante decisões/respostas', () => {
   assert.match(events, /gameStateConfirmsTurn/);
   assert.match(events, /decisionPending/);
   assert.match(events, /return \(badgeConfirmsTurn \|\| gameStateConfirmsTurn\) && !decisionPending/);
-  assert.match(events, /if \(!playerCanPlay\(\)\) return;[\\s\\S]*clearSelection\(card\)/);
+  assert.match(events, /if \(!playerCanPlay\(\)\) return;[\s\S]*clearSelection\(card\)/);
   const engine = read('server/game-engine.js');
   assert.match(engine, /this\.turnStage !== 'play' \|\| playerIndex !== this\.currentPlayer/);
 });
