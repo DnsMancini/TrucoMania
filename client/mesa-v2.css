@@ -808,3 +808,11 @@ html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 .name {
     bottom: calc(clamp(58px, 14vh, 76px) + var(--mv-b)) !important;
   }
 }
+
+@media (min-width: 701px) and (orientation: landscape) and (min-height: 501px) {
+  html body #gameWrapper:not(.game-hidden) .game-button-truco,
+  html body #gameWrapper:not(.game-hidden) .game-button-correr {
+    top: 78vh !important;
+    bottom: auto !important;
+  }
+}
