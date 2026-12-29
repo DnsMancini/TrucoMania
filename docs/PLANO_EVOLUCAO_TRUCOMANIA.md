@@ -560,3 +560,14 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Regras Firestore e Storage aprovadas no Firebase Emulator (run `52587152695`, commit `d119a3c4`).
 - [x] Deploy Render `dep-dcpvqoou01pc73difk10` confirmado como **Live** no commit `d119a3c4`.
 - [ ] Inspecionar visualmente os três balões em desktop e celular; confirmar ponta, posição, proporção e texto na mesa real.
+
+### Hierarquia dos balões e remoção do grito central — 29/12/2026
+
+- [x] Corrigir a hierarquia de camadas: a mesa ativa fica acima dos elementos externos, os assentos que anunciam Truco sobem acima dos painéis e os balões ficam acima do painel de resposta; a tela final permanece na camada superior.
+- [x] Mover o log de ações para dentro de `#gameWrapper`, preservando sua visibilidade e mantendo-o abaixo dos balões; evitar que a elevação da mesa esconda o log.
+- [x] Remover a criação e os gatilhos do anúncio grande de Truco no centro; manter o registro de ações, os sons e os controles ACEITAR, AUMENTAR e CORRER.
+- [x] Atualizar caches para `style.css?v=102`, `mesa-v2.css?v=31` e `game-events.js?v=8`; adicionar testes para camadas, log e ausência do anúncio central.
+- [x] Suíte automatizada aprovada: **164 testes aprovados, 0 falhas** (run `52596586110`).
+- [x] Regras Firestore e Storage aprovadas no Firebase Emulator (run `52596586099`).
+- [x] Deploy Render `dep-dcq0ji2rj3oc73a8uuj0` confirmado como **Live** no commit `4f6f685b`.
+- [ ] Inspecionar visualmente em desktop e celular se os três balões ficam acima do log e do painel de resposta sem cobrir os botões de decisão nem a tela final.
