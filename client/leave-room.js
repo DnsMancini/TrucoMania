@@ -8,17 +8,17 @@
       button = document.createElement('button');
       button.id = 'btnSairSala';
       button.type = 'button';
-      button.textContent = '↩️ Sair da sala';
+      button.innerHTML = '<span class="exit-room-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h12m-4-4 4 4-4 4"/><path d="M14 3v4m0 10v4"/></svg></span><span class="exit-room-label">Sair</span>';
       button.style.cssText = 'display:none;';
       document.body.appendChild(button);
       button.addEventListener('click', () => {
         if (!window.confirm('Sair da sala e voltar ao Hub?')) return;
         button.disabled = true;
-        button.textContent = 'Saindo...';
+        button.innerHTML = '<span class="exit-room-label">Saindo…</span>';
         socket.emit('leaveRoom', (result) => {
           if (result?.error) {
             button.disabled = false;
-            button.textContent = '↩️ Sair da sala';
+            button.innerHTML = '<span class="exit-room-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h12m-4-4 4 4-4 4"/><path d="M14 3v4m0 10v4"/></svg></span><span class="exit-room-label">Sair</span>';
             return alert(result.error);
           }
           location.reload();
@@ -26,7 +26,7 @@
       });
     }
 
-    if (!button.textContent.trim()) button.textContent = '↩️ Sair da sala';
+    if (!button.textContent.trim()) button.innerHTML = '<span class="exit-room-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h12m-4-4 4 4-4 4"/><path d="M14 3v4m0 10v4"/></svg></span><span class="exit-room-label">Sair</span>';
     button.setAttribute('aria-label', 'Sair da sala');
 
     const updateExitVisibility = () => {
