@@ -35,7 +35,8 @@ function createBridge(authResponse = { ok: true }) {
     createElement() {
       return { style: {}, setAttribute() {}, id: '' };
     },
-    body: { appendChild() {} }
+    body: { appendChild() {} },
+    dispatchEvent() {}
   };
   const fakeIo = () => socket;
   const window = {};
@@ -44,6 +45,7 @@ function createBridge(authResponse = { ok: true }) {
     io: fakeIo,
     firebase: { auth: () => auth },
     document,
+    CustomEvent: function CustomEvent(type, init) { this.type = type; this.detail = init?.detail; },
     console: { info() {}, warn() {}, error() {} },
     setTimeout: () => 1,
     clearTimeout() {}
@@ -154,10 +156,10 @@ test('logout durante espera de conexão libera callback da fila com erro', async
   bridge.notifyAuthStateChanged(bridge.auth.currentUser);
   await new Promise(resolve => setImmediate(resolve));
   socket.connected = false;
+  bridge.auth.currentUser = null;
   socket.emit('joinRoom', { roomId: 'sala-teste' }, result => { callbackResult = result; });
   assert.equal(socket.__trucoAuthQueue.length, 1);
 
-  bridge.auth.currentUser = null;
   bridge.notifyAuthStateChanged(null);
   bridge.notifyTokenChanged(null);
 
@@ -187,7 +189,8 @@ test('evento protegido expira da fila se a sessão Firebase não for restaurada'
   const document = {
     getElementById() { return null; },
     createElement() { return { style: {}, setAttribute() {}, id: '' }; },
-    body: { appendChild() {} }
+    body: { appendChild() {} },
+    dispatchEvent() {}
   };
   const window = {};
   vm.runInNewContext(source, {
@@ -195,6 +198,7 @@ test('evento protegido expira da fila se a sessão Firebase não for restaurada'
     io: () => socket,
     firebase: { auth: () => auth },
     document,
+    CustomEvent: function CustomEvent(type, init) { this.type = type; this.detail = init?.detail; },
     console: { info() {}, warn() {}, error() {} },
     setTimeout(callback, delay) { const id = ++timerId; timers.set(id, { callback, delay }); return id; },
     clearTimeout(id) { timers.delete(id); }
