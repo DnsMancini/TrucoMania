@@ -143,6 +143,10 @@ app.get('/', (_req, res) => {
           createButton.removeAttribute('aria-busy');
           createButton.textContent = createButtonLabel;
           if (result?.error) return alert(result.error);
+          if (!result?.roomCode) {
+            console.error('[LOBBY] createRoom retornou uma resposta sem roomCode:', result);
+            return alert('O servidor não confirmou a criação da sala. Tente novamente.');
+          }
           currentGameCode = result.roomCode;
           hideReconnectButton();
           enterWaitingRoom(result);
