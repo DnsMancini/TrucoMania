@@ -9,6 +9,9 @@ function createBridge(authResponse = { ok: true }) {
   const handlers = {};
   const emitted = [];
   const authTokens = [];
+  const tokenRequests = [];
+  const dispatchedEvents = [];
+  const authResponses = Array.isArray(authResponse) ? [...authResponse] : null;
   const socket = {
     connected: false,
     on(event, callback) { handlers[event] = callback; return this; },
@@ -16,7 +19,9 @@ function createBridge(authResponse = { ok: true }) {
       emitted.push(event);
       if (event === 'authenticate') {
         authTokens.push(args[0]);
-        if (typeof args[1] === 'function') args[1](authResponse);
+        const response = authResponses ? (authResponses.shift() || { error: 'Resposta ausente.' }) : authResponse;
+        if (typeof args[1] === 'function') args[1](response);
+        if (response && !response.ok) handlers.authError?.({ message: response.error || 'Falha de autenticação.' });
       }
       return this;
     },
@@ -26,7 +31,13 @@ function createBridge(authResponse = { ok: true }) {
   let tokenListener = null;
   let authStateListener = null;
   const auth = {
-    currentUser: { uid: 'test-user', getIdToken: async () => 'test-token' },
+    currentUser: {
+      uid: 'test-user',
+      getIdToken: async (forceRefresh = false) => {
+        tokenRequests.push(Boolean(forceRefresh));
+        return forceRefresh ? 'fresh-token' : 'test-token';
+      }
+    },
     onIdTokenChanged(callback) { tokenListener = callback; },
     onAuthStateChanged(callback) { authStateListener = callback; }
   };
@@ -36,7 +47,7 @@ function createBridge(authResponse = { ok: true }) {
       return { style: {}, setAttribute() {}, id: '' };
     },
     body: { appendChild() {} },
-    dispatchEvent() {}
+    dispatchEvent(event) { dispatchedEvents.push(event); }
   };
   const fakeIo = () => socket;
   const window = {};
@@ -50,7 +61,7 @@ function createBridge(authResponse = { ok: true }) {
     setTimeout: () => 1,
     clearTimeout() {}
   });
-  return { socket, handlers, emitted, authTokens, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user), notifyAuthStateChanged: user => authStateListener?.(user) };
+  return { socket, handlers, emitted, authTokens, tokenRequests, dispatchedEvents, wrappedIo: window.io, auth, notifyTokenChanged: user => tokenListener?.(user), notifyAuthStateChanged: user => authStateListener?.(user) };
 }
 
 test('login após conexão sem usuário reconecta, autentica socket e atualiza salas', async () => {
@@ -77,6 +88,28 @@ test('login após conexão sem usuário reconecta, autentica socket e atualiza s
   assert.equal(socket.__trucoAuthUid, 'logged-user');
   assert.deepEqual(bridge.authTokens, ['logged-token']);
   assert.equal(bridge.emitted.filter(event => event === 'getRooms').length, 1);
+});
+
+
+test('primeira rejeição do token é recuperada com uma renovação antes de liberar a criação', async () => {
+  const bridge = createBridge([
+    { error: 'Token expirado', code: 'AUTH_INVALID' },
+    { ok: true }
+  ]);
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  let callbackResult = null;
+
+  socket.emit('createRoom', { playerName: 'Teste' }, result => { callbackResult = result; });
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.equal(socket.__trucoAuthUid, 'test-user');
+  assert.deepEqual(bridge.emitted, ['authenticate', 'authenticate', 'createRoom', 'getRooms']);
+  assert.deepEqual(bridge.authTokens, ['test-token', 'fresh-token']);
+  assert.deepEqual(bridge.tokenRequests, [false, true]);
+  assert.equal(callbackResult, null);
+  assert.equal(bridge.dispatchedEvents.some(event => event.type === 'truco-auth-required'), false);
 });
 
 test('evento protegido reconecta socket desconectado quando a sessão Firebase está ativa', async () => {
@@ -126,7 +159,7 @@ test('evento protegido emitido antes da conexão aguarda autenticação e é env
 });
 
 test('falha de autenticação libera callbacks da fila com erro', async () => {
-  const bridge = createBridge({ error: 'Token inválido' });
+  const bridge = createBridge({ error: 'Conta banida', code: 'ACCOUNT_BANNED' });
   const socket = bridge.wrappedIo();
   socket.connected = true;
 
