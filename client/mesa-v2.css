@@ -321,13 +321,13 @@ html body:has(#gameWrapper #betResponsePanel.visible) #turnIndicator {
 
 /* Correção final: descendentes reais da mesa e limpeza do ornamento do painel de aposta. */
 @media (min-width: 701px) and (orientation: landscape) {
-  html body #gameWrapper:not(.game-hidden) #game #mao {
+  html body #gameWrapper:not(.game-hidden) #mao {
     bottom: 6px !important;
     left: 50% !important;
     transform: translateX(-50%) !important;
     z-index: 45 !important;
   }
-  html body #gameWrapper:not(.game-hidden) #game #mao .playerCard {
+  html body #gameWrapper:not(.game-hidden) #mao .playerCard {
     width: clamp(102px, 8.5vw, 130px) !important;
     height: auto !important;
     aspect-ratio: 111 / 158 !important;
@@ -778,7 +778,7 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-rais
 
 
 /* Mão do jogador: mantém tamanho e proporção originais, deixando apenas 60% das cartas visíveis. */
-html body #gameWrapper:not(.game-hidden) #game #mao {
+html body #gameWrapper:not(.game-hidden) #mao {
   bottom: 0 !important;
   transform: translate(-50%, 40%) !important;
 }
