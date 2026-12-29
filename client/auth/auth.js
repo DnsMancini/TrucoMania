@@ -76,6 +76,16 @@ function initVisualEffects() {
 
 function forceShowLoginScreen() {
   try {
+    // Não deixe o lobby antigo continuar acessível quando a sessão expirar.
+    const lobby = document.getElementById('lobby');
+    const gameWrapper = document.getElementById('gameWrapper');
+    if (lobby) {
+      lobby.style.opacity = '1';
+      lobby.style.display = 'none';
+      lobby.classList.add('game-hidden');
+    }
+    if (gameWrapper) gameWrapper.classList.add('game-hidden');
+    currentUserData = null;
     if (splashScreen) splashScreen.style.display = 'none';
     if (authOverlay) {
       authOverlay.style.display = 'flex';
@@ -680,6 +690,11 @@ async function logout() {
     location.reload();
   }
 }
+
+document.addEventListener('truco-auth-required', (event) => {
+  AuthLog.warn('Servidor/socket solicitou nova autenticação:', event?.detail?.reason || 'sessão inválida');
+  forceShowLoginScreen();
+});
 
 window.logout = logout;
 window.getCurrentUser = () => currentUserData;
