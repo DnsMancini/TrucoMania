@@ -21,8 +21,10 @@
 
     const user = firebase.auth().currentUser;
     if (!user) {
-      console.warn('[SOCKET-AUTH] Nenhum usuário Firebase autenticado.');
-      return false;
+      // currentUser pode ficar temporariamente null enquanto o Firebase restaura
+      // a persistência. Não descarte a fila: onIdTokenChanged concluirá o fluxo.
+      console.info('[SOCKET-AUTH] Aguardando restauração da sessão Firebase.');
+      return null;
     }
 
     if (socket.__trucoAuthPromise) return socket.__trucoAuthPromise;
@@ -104,6 +106,9 @@
   function completeAuthentication(socket, reason) {
     return authenticateSocket(socket, reason).then((ok) => {
       if (!socket.connected) return false;
+      // null significa que o Firebase ainda está restaurando a sessão. A fila
+      // permanece intacta até onIdTokenChanged informar usuário ou logout.
+      if (ok === null) return false;
       socket.__trucoManiaAuthenticated = ok;
       flushQueue(socket, ok);
       if (ok && socket.__trucoRoomsLoadedUid !== socket.__trucoAuthUid) {
@@ -132,11 +137,18 @@
         return;
       }
 
-      // O servidor não aceita um segundo authenticate no mesmo socket.
-      // Reconectar cria uma sessão Socket.IO nova, que será autenticada
-      // pelo listener "connect" com o token atualizado.
-      if (socket.connected && socket.__trucoManiaAuthenticated) {
+      // onIdTokenChanged também dispara em renovação periódica do token.
+      // Para a mesma conta, a sessão Socket.IO já autenticada continua válida;
+      // reconectar aqui derrubava polling/WebSocket e interrompia eventos da mesa.
+      if (socket.connected && socket.__trucoManiaAuthenticated && socket.__trucoAuthUid === user.uid) {
+        return;
+      }
+
+      // Troca real de conta exige um socket novo, pois o servidor não aceita
+      // autenticação de outra identidade na mesma conexão.
+      if (socket.connected && socket.__trucoManiaAuthenticated && socket.__trucoAuthUid !== user.uid) {
         socket.__trucoManiaAuthenticated = false;
+        socket.__trucoAuthUid = null;
         socket.__trucoRoomsLoadedUid = null;
         socket.disconnect();
         socket.connect();
