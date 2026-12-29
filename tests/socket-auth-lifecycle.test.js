@@ -25,7 +25,7 @@ test('sessão Firebase ainda em restauração não descarta eventos protegidos',
 test('fila protegida só é liberada pelo callback de autenticação confirmado', () => {
   assert.match(source, /completeAuthentication\(socket, 'conexão'\)/);
   assert.doesNotMatch(source, /socket\.on\('authenticated'/);
-  assert.match(source, /if \(ok\) \{[\s\S]*?flushQueue\(socket, true\)/);
+  assert.match(source, /socket\.__trucoManiaAuthenticated = ok;\s*flushQueue\(socket, ok\)/);
 });
 
 test('prazo da fila cobre as duas tentativas limitadas de autenticação', () => {
