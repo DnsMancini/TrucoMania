@@ -486,3 +486,12 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [~] Não ampliar `connect-src` para `www.gstatic.com`: isso apenas liberaria mapas de origem do SDK e aumentaria a superfície de conexões sem corrigir comportamento funcional.
 - [ ] Validar no navegador real login, clique único em Criar Sala, criação privada/pública e reconexão. Os logs do Render disponíveis nesta auditoria mostram inicialização/deploy, mas não contêm requisições de socket do navegador para confirmar o fluxo de ponta a ponta.
 - [ ] Investigar eventual HTTP 400/upgrade WebSocket somente se persistir após o teste com o botão protegido; ainda não há evidência atual suficiente para atribuir a causa ao proxy ou ao Socket.IO.
+
+### Auditoria ampliada de autenticação e transporte — 29/12/2026
+
+- [x] Causa identificada no ciclo `onIdTokenChanged`: o Firebase dispara esse observador também quando renova o token da mesma conta; o cliente desconectava/reconectava o Socket.IO em toda renovação, interrompendo polling/WebSocket e podendo deixar `leaveRoom`/ações da mesa sem transporte estável.
+- [x] Corrigido: renovação de token da mesma UID não reinicia o socket já autenticado. Troca real de conta ainda cria uma conexão nova para impedir reutilização da identidade anterior.
+- [x] Corrigido o estado inicial: `currentUser` temporariamente nulo durante restauração da persistência agora mantém a fila protegida aguardando `onIdTokenChanged`, em vez de falhar eventos prematuramente.
+- [x] Cache do `socket-auth.js` atualizado para `v=2`.
+- [ ] Validar CI e Render; testar login persistido, renovação de token, lobby, criação/entrada de sala, mesa, saída voluntária e reconexão após queda de rede.
+- [ ] Source maps Firebase: avisos CSP não afetam autenticação; manter bloqueio e não liberar `www.gstatic.com` em `connect-src` sem necessidade funcional.
