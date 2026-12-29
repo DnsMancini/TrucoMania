@@ -79,6 +79,38 @@ test('login após conexão sem usuário reconecta, autentica socket e atualiza s
   assert.equal(bridge.emitted.filter(event => event === 'getRooms').length, 1);
 });
 
+test('evento protegido reconecta socket desconectado quando a sessão Firebase está ativa', async () => {
+  const bridge = createBridge();
+  const socket = bridge.wrappedIo();
+  let callbackResult = null;
+
+  socket.connected = false;
+  socket.emit('createRoom', { playerName: 'Teste' }, result => { callbackResult = result; });
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.connected, true);
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.deepEqual(bridge.emitted, ['authenticate', 'createRoom', 'getRooms']);
+  assert.equal(callbackResult, null);
+  assert.equal(socket.__trucoAuthQueue.length, 0);
+});
+
+test('onIdTokenChanged nulo atrasado não invalida usuário confirmado pelo onAuthStateChanged', async () => {
+  const bridge = createBridge();
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  const user = bridge.auth.currentUser;
+
+  bridge.notifyAuthStateChanged(user);
+  bridge.notifyTokenChanged(null);
+  await new Promise(resolve => setImmediate(resolve));
+
+  assert.equal(socket.connected, true);
+  assert.equal(socket.__trucoManiaAuthenticated, true);
+  assert.equal(socket.__trucoAuthUid, user.uid);
+  assert.equal(bridge.emitted.filter(event => event === 'authenticate').length, 1);
+});
+
 test('evento protegido emitido antes da conexão aguarda autenticação e é enviado depois', async () => {
   const bridge = createBridge();
   const socket = bridge.wrappedIo();
