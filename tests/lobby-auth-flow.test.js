@@ -35,10 +35,10 @@ test('rejeição de autenticação é tratada como sessão inválida sem alerta 
 test('retorno à partida continua no cliente após remover a injeção do servidor', () => {
   assert.match(gameSource, /function showReconnectButton\(\)/);
   assert.match(gameSource, /socket\.emit\('reconnectToGame'/);
-  assert.match(gameSource, /socket\.on\('gameStateRestore',hideReconnectButton\)/);
+  assert.match(gameSource, /socket\.on\('gameStateRestore',\s*hideReconnectButton\)/);
 });
 
 test('HTML carrega a versão atual do controlador único do lobby', () => {
   assert.match(htmlSource, /game\.js\?v=25/);
-  assert.match(htmlSource, /socket-auth\.js\?v=5/);
+  assert.match(htmlSource, /socket-auth\.js\?v=6/);
 });
