@@ -542,3 +542,16 @@ html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.b
   max-width:100%!important;
   object-fit:contain!important;
 }
+
+
+/* Escala real maior da arte do bot parceiro: largura da imagem, altura proporcional. */
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
+  width:clamp(220px,18vw,280px)!important;
+  max-width:none!important;
+}
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.bot-seat-image{
+  width:100%!important;
+  height:auto!important;
+  max-width:none!important;
+  object-fit:contain!important;
+}
