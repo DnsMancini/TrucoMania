@@ -533,3 +533,12 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn {
 html body #gameWrapper:not(.game-hidden) #betResponsePanel #betFleeBtn {
   background: rgba(196, 24, 18, 0.76) !important;
 }
+
+
+/* Aumenta a altura do bot parceiro mantendo a proporção original da imagem. */
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.bot-seat-image{
+  height:clamp(145px,14vw,190px)!important;
+  width:auto!important;
+  max-width:100%!important;
+  object-fit:contain!important;
+}
