@@ -82,7 +82,12 @@ function CartaSprite(card){
  return '<div class="carta-face carta-sprite" role="img" aria-label="'+card.rank+' de '+card.suit+'" style="--sprite-x:'+x.toFixed(4)+'%;--sprite-y:'+y.toFixed(4)+'%"></div>';
 }
 function createCardHTML(card){return CartaSprite(assertCartaValida(card,'createCardHTML'));}
-function atualizarCodigoSala(code) {\n if (!code) return;\n currentGameCode = code;\n if (typeof window.trucoSetRoomCode === 'function') window.trucoSetRoomCode(code);\n}\nfunction exibirErroAcaoLobby(result, fallback) {
+function atualizarCodigoSala(code) {
+ if (!code) return;
+ currentGameCode = code;
+ if (typeof window.trucoSetRoomCode === 'function') window.trucoSetRoomCode(code);
+}
+function exibirErroAcaoLobby(result, fallback) {
  if (result?.code === 'AUTH_REQUIRED') return;
  alert(result?.error || fallback);
 }
