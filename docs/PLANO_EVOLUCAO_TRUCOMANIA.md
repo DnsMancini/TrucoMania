@@ -591,3 +591,13 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 - [x] 29/12/2026 — Limpeza visual do assento inferior: ocultados somente o avatar e o nick “Você” do jogador local; mantido o elemento `#p0` para preservar eventos, atualização de estado e indicadores, sem tocar nas cartas, no badge de turno ou nos outros três assentos. Cache atualizado para `mesa-v2.css?v=45` e `style.css?v=113`; teste estrutural de regressão incluído. CI, Firebase Emulator e deploy pendentes.
+
+
+### Correção do botão Sair aparecendo na autenticação — 29/12/2026
+
+- [x] Corrigido o controle de visibilidade: “Sair da sala” só aparece quando a mesa está ativa e splash, autenticação e lobby estão ocultos.
+- [x] Observação reativa de mudanças de classe/estilo nas telas para esconder o botão também nas transições login, cadastro, recuperação de senha e lobby, sem depender de recarregar a página.
+- [x] Quando oculto, botão sai da navegação por teclado e recebe `aria-hidden`; aparência, confirmação e evento `leaveRoom` preservados.
+- [x] Cache atualizado para `leave-room.js?v=6`; teste estrutural de regressão incluído.
+- [ ] Executar suíte completa e Firebase Emulator; corrigir falhas encontradas.
+- [ ] Confirmar deploy Render Live e validar login, lobby, início de partida e saída da sala no navegador.
