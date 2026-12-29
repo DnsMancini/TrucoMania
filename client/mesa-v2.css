@@ -729,6 +729,7 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions
 /* Resposta ao Truco: SEIS 33,3% mais largo e bases dos três botões niveladas. */
 html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions {
   --bet-response-base-width: 120px;
+  --bet-response-raise-width: 160px;
   display: flex !important;
   align-items: flex-end !important;
   justify-content: center !important;
@@ -754,8 +755,8 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn.has-acc
   max-height: none !important;
 }
 html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-raise-art {
-  flex-basis: calc(var(--bet-response-base-width) * 1.333333) !important;
-  width: calc(var(--bet-response-base-width) * 1.333333) !important;
+  flex-basis: var(--bet-response-raise-width) !important;
+  width: var(--bet-response-raise-width) !important;
   height: auto !important;
   min-height: 0 !important;
 }
@@ -770,6 +771,7 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-rais
 @media (max-width: 700px) {
   html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions {
     --bet-response-base-width: clamp(72px, 25vw, 120px);
+    --bet-response-raise-width: clamp(96px, 33.333vw, 160px);
     gap: 8px !important;
   }
 }
