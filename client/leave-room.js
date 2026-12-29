@@ -9,7 +9,7 @@
       button.id = 'btnSairSala';
       button.type = 'button';
       button.textContent = '↩️ Sair da sala';
-      button.style.cssText = 'position:fixed;top:12px;left:12px;z-index:10000;padding:9px 14px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(0,0,0,.45);color:#fff;font-weight:700;cursor:pointer;backdrop-filter:blur(6px);display:none;';
+      button.style.cssText = 'display:none;';
       document.body.appendChild(button);
       button.addEventListener('click', () => {
         if (!window.confirm('Sair da sala e voltar ao Hub?')) return;
