@@ -627,8 +627,9 @@ html body #gameWrapper:not(.game-hidden) #truco-bubble-left{
   display:block!important;
   pointer-events:none!important;
   transform-origin:bottom left!important;
-  animation:trucoBubblePop .28s cubic-bezier(.175,.885,.32,1.275) forwards!important;
+  animation:none!important;
 }
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left.is-animating{animation:trucoBubblePop .28s cubic-bezier(.175,.885,.32,1.275) forwards!important}
 html body #gameWrapper:not(.game-hidden) #truco-bubble-left.hidden{display:none!important}
 html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-bg{
   display:block!important;
