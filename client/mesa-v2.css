@@ -356,26 +356,33 @@ html body #gameWrapper #betResponsePanel *::after {
 }
 
 
-/* Estilo único da etiqueta Vira: coordenadas calculadas pelo JavaScript em todas as telas. */
+/* Selo gráfico original da Vira; o JavaScript mantém o alinhamento pela carta. */
 #gameWrapper:not(.game-hidden) #viraLabel,
 #gameWrapper:not(.game-hidden) .vira-label {
   position: fixed !important;
+  display: block !important;
+  width: max-content !important;
+  height: auto !important;
   background: transparent !important;
   border: 0 !important;
-  border-bottom: 1.5px solid #e6bc45 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
-  padding: 0 2px 3px 0 !important;
-  color: #f6cf52 !important;
-  font-weight: 800 !important;
-  font-size: 16px !important;
-  line-height: 1 !important;
-  letter-spacing: 0.2px !important;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85) !important;
+  padding: 0 !important;
   transform: none !important;
   opacity: 1 !important;
   pointer-events: none !important;
   z-index: 48 !important;
+}
+#gameWrapper:not(.game-hidden) #viraLabel .vira-selo {
+  display: block !important;
+  width: clamp(48px, 4.5vw, 68px) !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: 24px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  border: 0 !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,.55) !important;
 }
 html body #gameWrapper #betResponsePanel,
 html body #gameWrapper #betResponsePanel * {
