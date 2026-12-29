@@ -847,3 +847,13 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel {
     bottom: auto !important;
   }
 }
+
+/* Mesa mais limpa: ocultar identidade visual do próprio jogador no assento inferior. O nó #p0 permanece para preservar eventos e lógica de turno. */
+html body #gameWrapper:not(.game-hidden) #p0 .avatar,
+html body #gameWrapper:not(.game-hidden) #p0 .name {
+  display: none !important;
+  visibility: hidden !important;
+}
+html body #gameWrapper:not(.game-hidden) #p0 {
+  gap: 0 !important;
+}
