@@ -467,3 +467,14 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 - [x] 29/12/2026 — Revertida a alteração estética do indicador “Sua vez!” após feedback: removida apenas a camada CSS que modificava fundo, contorno, tamanho, sombra e isolamento do badge; aparência original restaurada. Mantida a estrutura/funcionalidade e os caches versionados. O pedido original era somente ajustar posicionamento; qualquer novo ajuste será restrito a coordenadas, sem redesenhar o ícone.
+
+
+### Auditoria de erros do navegador e lobby — 29/12/2026
+
+- [x] Corrigido o JavaScript inválido gerado na rota `/` por sequências de nova linha que escapavam apenas no template externo; o alerta de sala privada agora mantém `\\n` no script entregue ao navegador. Commit `3a7a6ddd37f56007fe3b0dee1f20dfb6d6e2567d`; Render confirmou deploy `Live`.
+- [x] Reavaliados os logs Firebase/Socket.IO informados: Firebase inicializa e encontra a sessão/perfil; avisos de source map bloqueado pela CSP são de depuração do navegador, não falha de execução do Firebase.
+- [~] WebSocket encerrado antes do handshake e polling `sid` com HTTP 400 permanecem sem causa confirmada. Código mostra fluxo de renovação de token que desconecta/reconecta; antes de mexer nele, falta reproduzir os erros após o deploy e correlacionar com logs atuais. Não aplicar alteração especulativa para evitar regressão de login, lobby e reconexão.
+- [ ] Validar no navegador produção: hard refresh, login, criação de sala pública/privada, entrada por código e reconexão; coletar novos logs se WebSocket/HTTP 400 persistirem.
+- [ ] Criar teste automatizado que extraia o script injetado da resposta HTML e valide sintaxe com `node --check`/parser, além de teste para os fluxos de auth/reconnect.
+
+**Status:** correção do SyntaxError em produção; restante da auditoria Socket.IO aguardando evidência atualizada do navegador.
