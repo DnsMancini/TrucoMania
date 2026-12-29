@@ -478,3 +478,11 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [ ] Criar teste automatizado que extraia o script injetado da resposta HTML e valide sintaxe com `node --check`/parser, além de teste para os fluxos de auth/reconnect.
 
 **Status:** correção do SyntaxError em produção; restante da auditoria Socket.IO aguardando evidência atualizada do navegador.
+
+### Auditoria do fluxo Firebase → Socket.IO e criação de sala — 29/12/2026
+
+- [x] Confirmado que Firebase inicializa, o usuário é autenticado e o perfil é carregado; os avisos de source maps `.js.map` são solicitações de depuração bloqueadas pela CSP e não falhas do SDK.
+- [x] Identificado que o botão “Criar Sala” podia emitir `createRoom` repetidamente enquanto o evento permanecia na fila de autenticação. O handler do lobby agora bloqueia novas ativações até receber a confirmação/erro do servidor, usa estado interno contra reentrada e informa visualmente “Conectando...”. Em caso de erro, o botão é restaurado; em sucesso, o fluxo segue para a sala.
+- [~] Não ampliar `connect-src` para `www.gstatic.com`: isso apenas liberaria mapas de origem do SDK e aumentaria a superfície de conexões sem corrigir comportamento funcional.
+- [ ] Validar no navegador real login, clique único em Criar Sala, criação privada/pública e reconexão. Os logs do Render disponíveis nesta auditoria mostram inicialização/deploy, mas não contêm requisições de socket do navegador para confirmar o fluxo de ponta a ponta.
+- [ ] Investigar eventual HTTP 400/upgrade WebSocket somente se persistir após o teste com o botão protegido; ainda não há evidência atual suficiente para atribuir a causa ao proxy ou ao Socket.IO.
