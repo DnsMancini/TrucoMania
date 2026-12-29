@@ -329,10 +329,9 @@ function enterLobby() {
     const lobby = document.getElementById('lobby');
     if (lobby) lobby.classList.remove('game-hidden');
     if (typeof authTransitions !== 'undefined') {
-      authTransitions.authToLobby(authOverlay, lobby;
+      authTransitions.authToLobby(authOverlay, lobby);
     } else {
       if (authOverlay) authOverlay.style.display = 'none';
-      const lobby = document.getElementById('lobby');
       if (lobby) lobby.style.display = 'block';
     }
 
