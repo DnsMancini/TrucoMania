@@ -104,7 +104,7 @@ function hideLeftPlayerTrucoBubble(){
  if(trucoBubbleTimerLeft){clearTimeout(trucoBubbleTimerLeft);trucoBubbleTimerLeft=null;}
  const seatEl=document.getElementById('p3');
  const bubbleEl=document.getElementById('truco-bubble-left');
- if(bubbleEl)bubbleEl.classList.remove('is-animating'),bubbleEl.classList.add('hidden');
+ if(bubbleEl){bubbleEl.classList.remove('is-animating');bubbleEl.classList.add('hidden');}
  if(seatEl)seatEl.classList.remove('calling-truco');
 }
 function atualizarBalãoAposta(data){
