@@ -538,5 +538,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Cache do `game.js` atualizado para `v=25` e do `socket-auth.js` para `v=5`, evitando reutilização do módulo de autenticação anterior.
 - [x] Criado `tests/lobby-auth-flow.test.js` para impedir a volta da injeção duplicada, validar o único manipulador de Criar Sala e preservar o retorno à partida.
 - [ ] Executar a suíte completa e os testes Firebase no GitHub Actions; corrigir toda falha antes de considerar a auditoria concluída.
+  - 29/12/2026 — primeira execução encontrou somente asserções antigas do cache `game.js?v=24` e padrões rígidos de espaços no novo teste do lobby; atualização aplicada para `v=25`/`v=6` e regex tolerante a espaços. Nova execução pendente.
 - [ ] Confirmar deploy Render Live.
 - [ ] Validar no Chrome anônimo: terminar partida → F5 no lobby → clicar uma vez em Criar Sala. Confirmar que cria a sala no primeiro clique; se a sessão estiver realmente inválida, deve abrir o login sem alerta enganoso.
