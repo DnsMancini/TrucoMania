@@ -520,7 +520,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Identificado que o callback nulo de onIdTokenChanged podia duplicar/chegar fora de ordem em relação ao observador principal onAuthStateChanged; agora o observador de estado é a fonte única para confirmar logout quando disponível.
 - [x] Protegido o estado restaurado: callback nulo atrasado não invalida usuário que já está em auth.currentUser.
 - [x] Corrigido o caso de socket desconectado: evento protegido emitido com sessão Firebase ativa agora reabre o Socket.IO, em vez de deixar createRoom aguardando indefinidamente até expirar.
-- [x] Quando não existe sessão, o cliente emite truco-auth-required; a tela de login oculta o lobby e a mesa antigos, evitando que o usuário continue clicando em ações protegidas sem autenticação.
+- [x] Quando não existe sessão ou o servidor rejeita a autenticação, o cliente emite truco-auth-required; a tela de login oculta o lobby e a mesa antigos, evitando que o usuário continue clicando em ações protegidas sem autenticação.
 - [x] Cache de socket-auth.js atualizado para v=4.
 - [x] Adicionados testes para reconexão de socket desconectado, callback nulo atrasado e tratamento de sessão ausente.
 - [ ] Validar a suíte automatizada completa: a execução anterior tinha 14 falhas, incluindo testes de autenticação desatualizados e testes visuais com versões antigas de CSS; corrigir todas as falhas confirmadas sem mascarar regressões.
