@@ -99,7 +99,7 @@
       if (entry.timeoutId) clearTimeout(entry.timeoutId);
       if (!ok) {
         const callback = typeof entry.args[entry.args.length - 1] === 'function' ? entry.args[entry.args.length - 1] : null;
-        callback?.({ error: 'Sessão não autenticada. Faça login novamente.' });
+        callback?.({ error: 'Sessão não autenticada. Faça login novamente.', code: 'AUTH_REQUIRED' });
         return;
       }
       socket.__trucoOriginalEmit(...entry.args);
