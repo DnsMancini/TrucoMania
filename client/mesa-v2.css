@@ -608,3 +608,83 @@ html body #gameWrapper:not(.game-hidden) .player .name:empty{
   padding:0!important;
   margin:0!important;
 }
+
+/* Balão de aposta do bot no assento visual esquerdo (#p3). */
+html body #gameWrapper:not(.game-hidden) #p3{overflow:visible!important}
+html body #gameWrapper:not(.game-hidden) #p3.calling-truco{z-index:56!important}
+html body #gameWrapper:not(.game-hidden) #p3.calling-truco .avatar{
+  border-color:#ffd56b!important;
+  box-shadow:0 0 18px 4px rgba(255,196,46,.85),0 0 0 2px rgba(20,13,5,.9),0 8px 19px rgba(0,0,0,.68)!important;
+  transition:box-shadow .25s ease,border-color .25s ease!important;
+}
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left{
+  position:absolute!important;
+  bottom:calc(100% + 6px)!important;
+  left:48%!important;
+  width:clamp(220px,21vw,300px)!important;
+  max-width:none!important;
+  z-index:60!important;
+  display:block!important;
+  pointer-events:none!important;
+  transform-origin:bottom left!important;
+  animation:trucoBubblePop .28s cubic-bezier(.175,.885,.32,1.275) forwards!important;
+}
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left.hidden{display:none!important}
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-bg{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:none!important;
+  user-select:none!important;
+  filter:drop-shadow(0 6px 14px rgba(0,0,0,.55))!important;
+}
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-content{
+  position:absolute!important;
+  top:46%!important;
+  bottom:23%!important;
+  left:9%!important;
+  right:9%!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:2px!important;
+  overflow:hidden!important;
+  text-align:center!important;
+  line-height:1.15!important;
+}
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-caller{
+  display:block!important;
+  max-width:100%!important;
+  overflow:hidden!important;
+  color:#fff4e4!important;
+  font-family:Inter,'Segoe UI',Roboto,sans-serif!important;
+  font-size:clamp(10.5px,.95vw,13.5px)!important;
+  font-weight:700!important;
+  text-overflow:ellipsis!important;
+  white-space:nowrap!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95)!important;
+}
+html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-points{
+  display:block!important;
+  max-width:100%!important;
+  color:#ebd3ad!important;
+  font-family:Inter,'Segoe UI',Roboto,sans-serif!important;
+  font-size:clamp(10px,.88vw,12.5px)!important;
+  font-weight:600!important;
+  white-space:nowrap!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95)!important;
+}
+@keyframes trucoBubblePop{
+  0%{opacity:0;transform:scale(.65) translateY(10px)}
+  100%{opacity:1;transform:scale(1) translateY(0)}
+}
+@media(max-width:768px){
+  html body #gameWrapper:not(.game-hidden) #truco-bubble-left{
+    width:210px!important;
+    left:35%!important;
+    bottom:calc(100% + 2px)!important;
+  }
+  html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-caller{font-size:10.5px!important}
+  html body #gameWrapper:not(.game-hidden) #truco-bubble-left .truco-speech-points{font-size:10px!important}
+}
