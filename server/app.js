@@ -124,11 +124,24 @@ app.get('/', (_req, res) => {
     // quando encontrava #roomVisibility e, por isso, o game.js original
     // enviava createRoom antes de autenticar o Socket.IO.
     if (document.getElementById('roomVisibility')) {
-      createButton.onclick = async () => {
+      let creatingRoom = false;
+      const createButtonLabel = createButton.textContent;
+      createButton.onclick = () => {
+        // Bloqueia reentradas enquanto createRoom aguarda autenticação ou servidor.
+        if (creatingRoom || createButton.disabled) return;
+        creatingRoom = true;
+        createButton.disabled = true;
+        createButton.setAttribute('aria-busy', 'true');
+        createButton.textContent = 'Conectando...';
+
         const name = document.getElementById('nameInput')?.value.trim() || 'Jogador';
         const visibility = document.getElementById('roomVisibility')?.value || 'public';
         const fillWithBots = document.getElementById('roomFillBots')?.checked !== false;
         socket.emit('createRoom', { playerName: name, options: { visibility, fillWithBots } }, (result) => {
+          creatingRoom = false;
+          createButton.disabled = false;
+          createButton.removeAttribute('aria-busy');
+          createButton.textContent = createButtonLabel;
           if (result?.error) return alert(result.error);
           currentGameCode = result.roomCode;
           hideReconnectButton();
