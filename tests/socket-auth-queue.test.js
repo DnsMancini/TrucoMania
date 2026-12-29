@@ -187,7 +187,7 @@ test('logout durante espera de conexão libera callback da fila com erro', async
   let callbackResult = null;
   bridge.notifyAuthStateChanged(bridge.auth.currentUser);
   await new Promise(resolve => setImmediate(resolve));
-  socket.connected = false;
+  socket.disconnect();
   bridge.auth.currentUser = null;
   socket.emit('joinRoom', { roomId: 'sala-teste' }, result => { callbackResult = result; });
   assert.equal(socket.__trucoAuthQueue.length, 1);
