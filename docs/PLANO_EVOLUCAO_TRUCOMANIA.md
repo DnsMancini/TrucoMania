@@ -505,3 +505,12 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Adicionada validação defensiva da resposta de criação: a interface só entra na sala quando o servidor retorna um `roomCode`.
 - [ ] Validar testes automatizados e confirmar o deploy de produção.
 - [ ] Testar no navegador a criação de sala com bots e sem bots, além de falha/atraso de autenticação.
+
+
+### Correção da corrida de restauração Firebase após F5 — 29/12/2026
+
+- [x] Causa provável confirmada no cliente: o observador `onIdTokenChanged` tratava qualquer `null` inicial como logout, limpava a fila protegida e desconectava o Socket.IO antes de confirmar que a persistência Firebase havia terminado de restaurar a sessão.
+- [x] Adicionado observador `onAuthStateChanged` como confirmação de inicialização da sessão. Estado nulo do token só é tratado como logout depois dessa confirmação; a sessão restaurada autentica o socket e libera a fila sem exigir segundo clique.
+- [x] Adicionados testes para o estado nulo inicial, restauração de usuário persistido e logout real.
+- [x] Atualizado cache de `socket-auth.js` para `v=3`.
+- [ ] Aguardar CI e deploy; validar no navegador com F5 repetido e sessão persistida.
