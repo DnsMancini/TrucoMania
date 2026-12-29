@@ -300,11 +300,6 @@
       return completeAuthentication(socket, 'conexão');
     });
 
-    socket.on('authenticated', () => {
-      socket.__trucoManiaAuthenticated = true;
-      flushQueue(socket, true);
-    });
-
     socket.on('authError', (data) => {
       if (socket.__trucoAuthRetrying) {
         socket.__trucoAuthPendingError = data || null;
