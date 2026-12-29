@@ -306,6 +306,8 @@
       // Mantém a carta levantada enquanto o servidor processa a jogada.
       // O render da mão a remove quando a jogada for confirmada, evitando o efeito de "cair e depois ir para a mesa".
     } else {
+      // Não deixa uma carta parecer selecionável enquanto a vez pertence a outro jogador.
+      if (!playerCanPlay()) return;
       clearSelection(card);
       card.classList.add('carta-selecionada');
       card.setAttribute('aria-pressed', 'true');
