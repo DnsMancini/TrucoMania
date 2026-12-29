@@ -112,7 +112,18 @@ test('primeira rejeição do token é recuperada com uma renovação antes de li
   assert.equal(bridge.dispatchedEvents.some(event => event.type === 'truco-auth-required'), false);
 });
 
-test('timeout de autenticação não inicia uma segunda tentativa concorrente', async () => {\n  const bridge = createBridge({ error: 'Tempo limite ao autenticar o socket.' });\n  const socket = bridge.wrappedIo();\n  socket.connected = true;\n  socket.emit('createRoom', { playerName: 'Teste' });\n  await new Promise(resolve => setImmediate(resolve));\n  assert.deepEqual(bridge.emitted, ['authenticate']);\n  assert.equal(socket.__trucoManiaAuthenticated, false);\n  assert.equal(bridge.dispatchedEvents.some(event => event.type === 'truco-auth-required'), true);\n});\n\ntest('evento protegido reconecta socket desconectado quando a sessão Firebase está ativa', async () => {
+test('timeout de autenticação não inicia uma segunda tentativa concorrente', async () => {
+  const bridge = createBridge({ error: 'Tempo limite ao autenticar o socket.' });
+  const socket = bridge.wrappedIo();
+  socket.connected = true;
+  socket.emit('createRoom', { playerName: 'Teste' });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(bridge.emitted, ['authenticate']);
+  assert.equal(socket.__trucoManiaAuthenticated, false);
+  assert.equal(bridge.dispatchedEvents.some(event => event.type === 'truco-auth-required'), true);
+});
+
+test('evento protegido reconecta socket desconectado quando a sessão Firebase está ativa', async () => {
   const bridge = createBridge();
   const socket = bridge.wrappedIo();
   let callbackResult = null;
