@@ -25,8 +25,8 @@
         if (timeoutId) clearTimeout(timeoutId);
         resolve(response || { error: 'Resposta de autenticação vazia.' });
       };
-      socket.__trucoOriginalEmit('authenticate', token, finish);
       timeoutId = setTimeout(() => finish({ error: 'Tempo limite ao autenticar o socket.' }), 10000);
+      socket.__trucoOriginalEmit('authenticate', token, finish);
     });
   }
 
