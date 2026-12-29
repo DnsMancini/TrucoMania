@@ -93,10 +93,9 @@ function showLeftPlayerTrucoBubble(playerName='Bot adversário',points=3,duratio
  const levelName=({truco:'TRUCO',retruco:'RETRUCO',valenove:'NOVE',valedoze:'DOZE'})[level]||'TRUCO';
  callerEl.textContent=level==='truco'?playerName+' pediu TRUCO!':playerName+' aumentou para '+levelName+'!';
  pointsEl.textContent='Valendo '+points+' '+(points===1?'ponto':'pontos');
- bubbleEl.classList.remove('hidden');
- bubbleEl.style.animation='none';
+ bubbleEl.classList.remove('hidden','is-animating');
  void bubbleEl.offsetWidth;
- bubbleEl.style.animation='';
+ bubbleEl.classList.add('is-animating');
  seatEl.classList.add('calling-truco');
  if(trucoBubbleTimerLeft){clearTimeout(trucoBubbleTimerLeft);trucoBubbleTimerLeft=null;}
  if(durationMs>0)trucoBubbleTimerLeft=setTimeout(hideLeftPlayerTrucoBubble,durationMs);
@@ -105,7 +104,7 @@ function hideLeftPlayerTrucoBubble(){
  if(trucoBubbleTimerLeft){clearTimeout(trucoBubbleTimerLeft);trucoBubbleTimerLeft=null;}
  const seatEl=document.getElementById('p3');
  const bubbleEl=document.getElementById('truco-bubble-left');
- if(bubbleEl)bubbleEl.classList.add('hidden');
+ if(bubbleEl)bubbleEl.classList.remove('is-animating'),bubbleEl.classList.add('hidden');
  if(seatEl)seatEl.classList.remove('calling-truco');
 }
 function atualizarBalãoAposta(data){
