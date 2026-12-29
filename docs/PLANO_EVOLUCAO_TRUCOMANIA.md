@@ -461,3 +461,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 - [x] 29/12/2026 — Auditoria de identidade visual da mesa e refinamento do botão Sair: o logo oficial permanece como marca principal, com recorte CSS e posição no canto superior; a mesa já usa feltro escuro, dourado nos destaques, placar e ações de truco. O botão anterior era uma cápsula genérica translúcida com texto/emoji e borda neutra, destoando do tema. Redesenhado como controle compacto em verde-feltro escuro, filete dourado, símbolo SVG de saída/porta e rótulo curto “Sair”; preservados canto inferior esquerdo, safe areas, confirmação, acessibilidade e evento leaveRoom. Caches atualizados para btn-sair-sala.css?v=5, leave-room.js?v=5 e style.css?v=96; teste estrutural atualizado. CI, deploy e inspeção visual real pendentes.
+
+
+- [x] 29/12/2026 — Auditoria do indicador “Sua vez!”: as regras responsivas alteravam a posição e o tamanho do badge, e o nome do jogador usa placa preta/dourada. Adicionada camada final de CSS com z-index superior, fundo verde-feltro opaco, contorno dourado, largura mínima e sombra de separação para o badge cobrir visualmente a placa “Você”, sem transparência. Preservada a lógica de turno e estado de decisão; cache atualizado para mesa-v2.css?v=26 e style.css?v=97; teste estrutural incluído. CI, deploy e conferência visual real pendentes.
