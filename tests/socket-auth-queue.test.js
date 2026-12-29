@@ -290,6 +290,7 @@ test('evento protegido expira da fila e encaminha ao login se a sessão não for
   assert.match(callbackResult?.error || '', /Tempo esgotado ao validar sua sessão/);
   assert.equal(callbackResult?.code, 'AUTH_REQUIRED');
   assert.equal(dispatchedEvents.some(event => event.type === 'truco-auth-required'), true);
+  assert.equal(wrapped.connected, false);
   assert.deepEqual(emitted, []);
 });
 
