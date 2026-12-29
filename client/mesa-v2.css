@@ -678,3 +678,14 @@ html body #gameWrapper:not(.game-hidden) .truco-speech-points{
  html body #gameWrapper:not(.game-hidden) .truco-speech-caller{font-size:10.5px!important}
  html body #gameWrapper:not(.game-hidden) .truco-speech-points{font-size:10px!important}
 }
+
+
+/* Camada final dos balões: acima dos painéis de HUD e da resposta, abaixo apenas do fim da partida. */
+html body #gameWrapper:not(.game-hidden){z-index:60!important}
+html body #gameWrapper:not(.game-hidden) #p1.calling-truco,
+html body #gameWrapper:not(.game-hidden) #p2.calling-truco,
+html body #gameWrapper:not(.game-hidden) #p3.calling-truco{z-index:105!important}
+html body #gameWrapper:not(.game-hidden) .truco-speech-bubble{z-index:115!important}
+html body #gameWrapper:not(.game-hidden) #telaFinal.show{z-index:120!important}
+/* O anúncio central foi substituído pelos balões individuais dos assentos. */
+html body #gameWrapper:not(.game-hidden) #anuncioTruco{display:none!important;opacity:0!important;visibility:hidden!important}
