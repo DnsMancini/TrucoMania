@@ -606,3 +606,16 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] 29/12/2026 — Correção complementar do botão Sair: causa identificada na cascata CSS (`display:inline-flex!important` sobrepondo o `display:none` inline). Adicionado seletor `#btnSairSala[hidden]` com ocultação prioritária; JavaScript sincroniza `hidden` e `display` com prioridade `important`. Cache de `btn-sair-sala.css` atualizado para v6 e `leave-room.js` para v7; teste de regressão ampliado.
 - [ ] Executar suíte completa e Firebase Emulator; corrigir eventuais falhas.
 - [ ] Confirmar deploy Render Live e validar que o botão não aparece no login/lobby e aparece durante partida.
+
+
+### Auditoria da interação das cartas com mouse — 29/12/2026
+
+- [x] Mapeado o fluxo real: primeiro clique seleciona/eleva a carta; segundo clique na carta selecionada solicita a jogada; pressão contínua de 900 ms alterna a carta encoberta (fora da Mão de Ferro); arraste com deslocamento superior a 12 px até a mesa solicita a jogada.
+- [x] Confirmado que o cliente só emite a carta quando o estado local confirma a vez do jogador e não há decisão/resposta pendente; o motor do servidor valida novamente turno, fase e identidade da carta.
+- [x] Corrigida a cascata responsiva que podia sobrescrever a elevação da carta selecionada no desktop. Hover, seleção e arraste agora têm transformações explícitas para cada posição da mão, sem alterar o tamanho, proporção ou recorte de 60% das cartas.
+- [x] Adicionado cursor de interação, prevenção de seleção/arraste nativo do navegador e feedback visual dedicado durante o arraste.
+- [x] Ignorados cliques de botão secundário e ponteiros simultâneos; sincronizado aria-pressed ao selecionar, limpar seleção e virar a carta.
+- [x] Cache atualizado para game.js?v=36, game-events.js?v=9, mesa-v2.css?v=46 e style.css?v=114.
+- [ ] Criar/validar testes de regressão para clique, seleção, segundo clique, pressão longa, arraste, bloqueio fora da vez e Mão de Ferro.
+- [ ] Executar suíte completa e Firebase Emulator; corrigir falhas encontradas antes de avançar.
+- [ ] Confirmar Render Live e validar com mouse físico: hover nas três cartas, seleção individual, segundo clique, arraste para a mesa, clique direito, turno adversário, resposta ao Truco e Mão de Ferro.
