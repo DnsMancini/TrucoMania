@@ -535,7 +535,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Padronizado o erro de sessão com código `AUTH_REQUIRED`; a interface não mostra alerta redundante quando a ação protegida exige autenticação.
 - [x] Adicionada recuperação controlada de ID token: se a primeira validação do Socket.IO for recusada, o cliente tenta uma única renovação com `getIdToken(true)` antes de encaminhar ao login; a rejeição inicial não dispara logout prematuro. O servidor registra o código/motivo da falha sem registrar o token.
 - [x] O servidor agora emite `authError` também quando uma ação protegida chega sem identidade válida, inclusive quando existe callback; a interface recebe o evento e encaminha ao login.
-- [x] Cache do `game.js` atualizado para `v=25` e do `socket-auth.js` para `v=5`, evitando reutilização do módulo de autenticação anterior.
+- [x] Cache atualizado: `game.js?v=26`, `socket-auth.js?v=6` e `game-events.js?v=7`, evitando reutilização de módulos anteriores após a consolidação.
 - [x] Criado `tests/lobby-auth-flow.test.js` para impedir a volta da injeção duplicada, validar o único manipulador de Criar Sala e preservar o retorno à partida.
 - [ ] Executar a suíte completa e os testes Firebase no GitHub Actions; corrigir toda falha antes de considerar a auditoria concluída.
   - 29/12/2026 — primeira execução encontrou somente asserções antigas do cache `game.js?v=24` e padrões rígidos de espaços no novo teste do lobby; atualização aplicada para `v=25`/`v=6` e regex tolerante a espaços. Nova execução pendente.
