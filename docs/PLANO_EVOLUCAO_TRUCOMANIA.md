@@ -464,3 +464,6 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 
 - [x] 29/12/2026 — Auditoria do indicador “Sua vez!”: as regras responsivas alteravam a posição e o tamanho do badge, e o nome do jogador usa placa preta/dourada. Adicionada camada final de CSS com z-index superior, fundo verde-feltro opaco, contorno dourado, largura mínima e sombra de separação para o badge cobrir visualmente a placa “Você”, sem transparência. Preservada a lógica de turno e estado de decisão; cache atualizado para mesa-v2.css?v=26 e style.css?v=97; teste estrutural incluído. CI, deploy e conferência visual real pendentes.
+
+
+- [x] 29/12/2026 — Revertida a alteração estética do indicador “Sua vez!” após feedback: removida apenas a camada CSS que modificava fundo, contorno, tamanho, sombra e isolamento do badge; aparência original restaurada. Mantida a estrutura/funcionalidade e os caches versionados. O pedido original era somente ajustar posicionamento; qualquer novo ajuste será restrito a coordenadas, sem redesenhar o ícone.
