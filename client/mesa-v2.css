@@ -724,3 +724,52 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions
 #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-raise-art .bet-raise-art{display:block!important;width:auto!important;height:auto!important;max-width:min(36vw,230px)!important;max-height:64px!important;object-fit:contain!important;pointer-events:none!important}
 #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn .bet-raise-art[hidden],#gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn .bet-raise-label[hidden]{display:none!important}
 @media(max-width:700px){#gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-raise-art .bet-raise-art{max-width:44vw!important;max-height:54px!important}}
+
+
+/* Resposta ao Truco: SEIS 33,3% mais largo e bases dos três botões niveladas. */
+html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions {
+  --bet-response-base-width: 120px;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  flex-wrap: nowrap !important;
+  gap: 12px !important;
+}
+html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions > button {
+  box-sizing: border-box !important;
+  flex: 0 0 var(--bet-response-base-width) !important;
+  width: var(--bet-response-base-width) !important;
+  min-width: 0 !important;
+}
+html body #gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn.has-accept-art {
+  width: var(--bet-response-base-width) !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+html body #gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn.has-accept-art .bet-accept-art {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-raise-art {
+  flex-basis: calc(var(--bet-response-base-width) * 1.333333) !important;
+  width: calc(var(--bet-response-base-width) * 1.333333) !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-raise-art .bet-raise-art {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+}
+@media (max-width: 700px) {
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions {
+    --bet-response-base-width: clamp(72px, 25vw, 120px);
+    gap: 8px !important;
+  }
+}
