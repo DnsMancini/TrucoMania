@@ -82,7 +82,7 @@ function CartaSprite(card){
  return '<div class="carta-face carta-sprite" role="img" aria-label="'+card.rank+' de '+card.suit+'" style="--sprite-x:'+x.toFixed(4)+'%;--sprite-y:'+y.toFixed(4)+'%"></div>';
 }
 function createCardHTML(card){return CartaSprite(assertCartaValida(card,'createCardHTML'));}
-function exibirErroAcaoLobby(result, fallback) {
+function atualizarCodigoSala(code) {\n if (!code) return;\n currentGameCode = code;\n if (typeof window.trucoSetRoomCode === 'function') window.trucoSetRoomCode(code);\n}\nfunction exibirErroAcaoLobby(result, fallback) {
  if (result?.code === 'AUTH_REQUIRED') return;
  alert(result?.error || fallback);
 }
@@ -91,7 +91,7 @@ function joinRoomFromList(code) {
  socket.emit('joinRoom', { roomCode: code, playerName: name }, result => {
   if (result?.error) return exibirErroAcaoLobby(result, 'Não foi possível entrar na sala.');
   if (!result?.roomCode) return alert('O servidor não confirmou sua entrada na sala.');
-  currentGameCode = result.roomCode;
+  atualizarCodigoSala(result.roomCode);
   hideReconnectButton();
   enterWaitingRoom(result);
  });
@@ -124,7 +124,7 @@ if (createBtn) createBtn.addEventListener('click', event => {
    console.error('[LOBBY] createRoom retornou uma resposta sem roomCode:', result);
    return alert('O servidor não confirmou a criação da sala. Tente novamente.');
   }
-  currentGameCode = result.roomCode;
+  atualizarCodigoSala(result.roomCode);
   hideReconnectButton();
   enterWaitingRoom(result);
  });
@@ -159,7 +159,7 @@ if (randomMatchBtn) randomMatchBtn.addEventListener('click', () => {
     restore();
     if (createResult?.error) return exibirErroAcaoLobby(createResult, 'Não foi possível criar a sala.');
     if (!createResult?.roomCode) return alert('O servidor não confirmou a criação da sala.');
-    currentGameCode = createResult.roomCode;
+    atualizarCodigoSala(createResult.roomCode);
     hideReconnectButton();
     enterWaitingRoom(createResult);
    });
@@ -167,7 +167,7 @@ if (randomMatchBtn) randomMatchBtn.addEventListener('click', () => {
   }
   restore();
   if (!result?.roomCode) return alert('O servidor não confirmou sua entrada na partida.');
-  currentGameCode = result.roomCode;
+  atualizarCodigoSala(result.roomCode);
   hideReconnectButton();
   enterWaitingRoom(result);
  });
@@ -244,7 +244,7 @@ function updatePlayerNames(players){if(!Array.isArray(players)||myPlayerIndex===
 function renderCurrentRound(roundCards,round){mesaCartas.innerHTML='';renderedRound=round;const current=roundCards?.[round]||[];for(let player=0;player<4;player++){const card=current[player];if(card)gameTable.addTableCard(player,card,round,isMaoDeFerro||card.hidden===true,false);}}
 socket.on('handStart',data=>{const loadingOverlay=document.getElementById('contagemRegressiva');loadingOverlay?.classList.add('oculto');loadingOverlay?.classList.remove('matchmaking-active');if(loadingOverlay)loadingOverlay.style.display='none';renderGeneration++;renderedRound=0;gameActive=true;myPlayerIndex=data.player;isMaoDeFerro=Boolean(data.maoDeFerro);isMaoDe11Hand=Boolean(data.maoDe11);playerHand=isMaoDeFerro?Array.from({length:Array.isArray(data.hand)?data.hand.length:3},()=>({hidden:true})):(Array.isArray(data.hand)?data.hand.slice():[]);currentHandValue=data.handValue;lastBetTeam=null;currentBetLevel=null;aguardandoResposta=false;isRespondingToBet=false;isMaoDe11Decision=Boolean(data.maoDe11&&data.turnStage==='mao11Decision'&&!data.maoDe11DecisionMade&&data.player%2===data.maoDe11Team);esconderPainelResposta();updatePlayerNames(data.players);resetOpponentHands([3,3,3,3]);renderizarMao(playerHand,!isMaoDeFerro);animarDistribuicaoCartas();teamAScoreEl.textContent=data.scores[0];teamBScoreEl.textContent=data.scores[1];definirTextoRodada('Rodada 1 de 3');atualizarStatusTruco(null);isMyTurn=data.currentPlayer===myPlayerIndex;posicionarSeta(data.currentPlayer);viraEl.classList.remove('oculto','virada');viraEl.innerHTML=createCardHTML(data.vira);posicionarViraLabel();requestAnimationFrame(posicionarViraLabel);mesaCartas.innerHTML='';painelHistorico.querySelectorAll('.bolinha-rodada').forEach(b=>b.className='bolinha-rodada bolinha-pendente');audioDistribuir?.play().catch(()=>{});clearTurnTimer();if(isMaoDe11Decision)mostrarControlesMaoDe11();else if(isMyTurn){btnCorrer.classList.remove('oculto');atualizarBotaoTruco();startTurnTimer();}else{btnTruco.classList.add('oculto');btnCorrer.classList.add('oculto');}atualizarInfoLive();});
 let canonicalGameStateRestoreRegistered=false;const originalSocketOn=socket.on.bind(socket);socket.on=function(eventName,...args){if(eventName==='gameStateRestore'&&canonicalGameStateRestoreRegistered)return this;return originalSocketOn(eventName,...args);};
-socket.on('gameStateRestore',data=>{if(!data||myPlayerIndex===null||data.player!==myPlayerIndex)myPlayerIndex=data?.player??myPlayerIndex;if(myPlayerIndex===null||!Array.isArray(data?.players))return;renderGeneration++;gameActive=true;currentGameCode=data.roomCode||currentGameCode;isMaoDeFerro=Boolean(data.maoDeFerro);playerHand=isMaoDeFerro?Array.from({length:Number.isInteger(data.handsRemaining?.[myPlayerIndex])?data.handsRemaining[myPlayerIndex]:3},()=>({hidden:true})):(Array.isArray(data.hand)?data.hand.slice():[]);currentHandValue=data.handValue??1;isMaoDe11Decision=Boolean(data.maoDe11&&data.turnStage==='mao11Decision'&&!data.maoDe11DecisionMade&&myPlayerIndex%2===data.maoDe11Team);aguardandoResposta=data.turnStage==='respond';isRespondingToBet=Boolean(data.betState&&myPlayerIndex%2===data.betState.responderTeam);currentBetLevel=data.betState?.level||null;lastBetTeam=data.betState?data.betState.challenger%2:null;lobbyDiv.classList.add('game-hidden');gameWrapper.classList.remove('game-hidden');contagemEl.classList.add('oculto');telaFinal.classList.remove('show');updatePlayerNames(data.players);resetOpponentHands(data.handsRemaining||[3,3,3,3]);renderizarMao(playerHand,!isMaoDeFerro);teamAScoreEl.textContent=data.scores?.[0]??0;teamBScoreEl.textContent=data.scores?.[1]??0;definirTextoRodada(`Rodada ${(data.currentRound??0)+1} de 3`);atualizarStatusTruco(currentBetLevel);viraEl.classList.remove('oculto','virada');viraEl.innerHTML=createCardHTML(data.vira);posicionarViraLabel();requestAnimationFrame(posicionarViraLabel);painelHistorico.querySelectorAll('.bolinha-rodada').forEach((b,index)=>{const team=Array.isArray(data.roundWinners)?data.roundWinners[index]:undefined;if(team===0||team===1||team===-1)aplicarCorBolinha(index,team);else b.className='bolinha-rodada bolinha-pendente';});renderCurrentRound(data.roundCards||[],data.currentRound??0);isMyTurn=data.currentPlayer===myPlayerIndex&&data.turnStage==='play';posicionarSeta(data.currentPlayer);clearTurnTimer();if(isMaoDe11Decision)mostrarControlesMaoDe11();else if(isRespondingToBet)mostrarPainelResposta();else if(isMyTurn){btnCorrer.classList.remove('oculto');atualizarBotaoTruco();startTurnTimer();}else{btnTruco.classList.add('oculto');btnCorrer.classList.add('oculto');}atualizarInfoLive();});canonicalGameStateRestoreRegistered=true;
+socket.on('gameStateRestore',data=>{if(!data||myPlayerIndex===null||data.player!==myPlayerIndex)myPlayerIndex=data?.player??myPlayerIndex;if(myPlayerIndex===null||!Array.isArray(data?.players))return;renderGeneration++;gameActive=true;if(data.roomCode)atualizarCodigoSala(data.roomCode);isMaoDeFerro=Boolean(data.maoDeFerro);playerHand=isMaoDeFerro?Array.from({length:Number.isInteger(data.handsRemaining?.[myPlayerIndex])?data.handsRemaining[myPlayerIndex]:3},()=>({hidden:true})):(Array.isArray(data.hand)?data.hand.slice():[]);currentHandValue=data.handValue??1;isMaoDe11Decision=Boolean(data.maoDe11&&data.turnStage==='mao11Decision'&&!data.maoDe11DecisionMade&&myPlayerIndex%2===data.maoDe11Team);aguardandoResposta=data.turnStage==='respond';isRespondingToBet=Boolean(data.betState&&myPlayerIndex%2===data.betState.responderTeam);currentBetLevel=data.betState?.level||null;lastBetTeam=data.betState?data.betState.challenger%2:null;lobbyDiv.classList.add('game-hidden');gameWrapper.classList.remove('game-hidden');contagemEl.classList.add('oculto');telaFinal.classList.remove('show');updatePlayerNames(data.players);resetOpponentHands(data.handsRemaining||[3,3,3,3]);renderizarMao(playerHand,!isMaoDeFerro);teamAScoreEl.textContent=data.scores?.[0]??0;teamBScoreEl.textContent=data.scores?.[1]??0;definirTextoRodada(`Rodada ${(data.currentRound??0)+1} de 3`);atualizarStatusTruco(currentBetLevel);viraEl.classList.remove('oculto','virada');viraEl.innerHTML=createCardHTML(data.vira);posicionarViraLabel();requestAnimationFrame(posicionarViraLabel);painelHistorico.querySelectorAll('.bolinha-rodada').forEach((b,index)=>{const team=Array.isArray(data.roundWinners)?data.roundWinners[index]:undefined;if(team===0||team===1||team===-1)aplicarCorBolinha(index,team);else b.className='bolinha-rodada bolinha-pendente';});renderCurrentRound(data.roundCards||[],data.currentRound??0);isMyTurn=data.currentPlayer===myPlayerIndex&&data.turnStage==='play';posicionarSeta(data.currentPlayer);clearTurnTimer();if(isMaoDe11Decision)mostrarControlesMaoDe11();else if(isRespondingToBet)mostrarPainelResposta();else if(isMyTurn){btnCorrer.classList.remove('oculto');atualizarBotaoTruco();startTurnTimer();}else{btnTruco.classList.add('oculto');btnCorrer.classList.add('oculto');}atualizarInfoLive();});canonicalGameStateRestoreRegistered=true;
 socket.on('playerStatus',players=>updatePlayerNames(players));
 socket.on('maoDe11Decision',({team})=>{isMaoDe11Decision=gameActive&&myPlayerIndex!==null&&myPlayerIndex%2===team;aguardandoResposta=false;isRespondingToBet=false;currentBetLevel=null;esconderPainelResposta();clearTurnTimer();if(isMaoDe11Decision)mostrarControlesMaoDe11();else{btnTruco.classList.add('oculto');btnCorrer.classList.add('oculto');}atualizarInfoLive();});
 socket.on('maoDe11Started',({handValue,currentPlayer})=>{isMaoDe11Decision=false;isMaoDe11Hand=true;currentHandValue=handValue;atualizarStatusTruco(null);posicionarSeta(currentPlayer);isMyTurn=currentPlayer===myPlayerIndex;aguardandoResposta=false;isRespondingToBet=false;currentBetLevel=null;esconderPainelResposta();clearTurnTimer();if(isMyTurn){btnCorrer.classList.remove('oculto');atualizarBotaoTruco();startTurnTimer();}else{btnTruco.classList.add('oculto');btnCorrer.classList.add('oculto');clearTurnTimer();}atualizarInfoLive();});
