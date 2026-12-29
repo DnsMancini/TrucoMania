@@ -6,12 +6,13 @@ const source = fs.readFileSync(require.resolve('../client/socket-auth.js'), 'utf
 
 test('renovação de token da mesma UID não reinicia o Socket.IO', () => {
   assert.match(source, /socket\.__trucoManiaAuthenticated\s*&&\s*socket\.__trucoAuthUid\s*===\s*user\.uid/);
-  const listenerStart = source.indexOf("firebase.auth().onIdTokenChanged(async (user) => {");
+  const listenerStart = source.indexOf("authInstance.onIdTokenChanged(async (user) => {");
   const listenerEnd = source.indexOf("\n    });", listenerStart);
   const listener = source.slice(listenerStart, listenerEnd);
   assert.match(listener, /socket\.disconnect\(\);\s*socket\.connect\(\);/);
   assert.match(listener, /socket\.__trucoAuthUid\s*!==\s*user\.uid/);
   assert.match(listener, /socket\.__trucoAuthUid\s*===\s*user\.uid/);
+  assert.match(listener, /if \(authStateObserverRegistered\) return/);
 });
 
 test('sessão Firebase ainda em restauração não descarta eventos protegidos', () => {
@@ -25,4 +26,6 @@ test('estado nulo inicial do token não encerra a sessão antes da confirmação
   assert.match(source, /authStateInitialized/);
   assert.match(source, /Ignorando estado nulo inicial até confirmar a restauração Firebase/);
   assert.match(source, /authInstance\.onAuthStateChanged/);
+  assert.match(source, /const resolvedUser = user \|\| activeUser \|\| null/);
+  assert.match(source, /if \(!socket\.connected\)[\s\S]*?socket\.connect\(\)/);
 });
