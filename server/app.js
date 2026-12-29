@@ -168,7 +168,7 @@ app.get('/', (_req, res) => {
         if (result?.error) return alert(result.error);
         currentGameCode = result.roomCode;
         hideReconnectButton();
-        if (result.isPublic === false) alert('Sala privada criada!\nCódigo: ' + result.roomCode + '\nCompartilhe este código com quem você quiser convidar.');
+        if (result.isPublic === false) alert('Sala privada criada!\\nCódigo: ' + result.roomCode + '\\nCompartilhe este código com quem você quiser convidar.');
         enterWaitingRoom(result);
       });
     };
