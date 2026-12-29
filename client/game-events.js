@@ -243,7 +243,11 @@
     card.classList.remove('carta-selecionada');
     card.setAttribute('aria-pressed', 'false');
     card.dataset.encoberta = hidden ? '1' : '0';
-    card.setAttribute('aria-pressed', hidden ? 'true' : 'false');
+    if (hidden) card.setAttribute('aria-label', 'Carta encoberta');
+    else {
+      const [suit, rank] = card.dataset.cardKey.split(':');
+      card.setAttribute('aria-label', `Carta ${rank} de ${suit}`);
+    }
     if (hidden) card.innerHTML = '';
     else card.innerHTML = card.dataset.faceHtml || '';
   };
