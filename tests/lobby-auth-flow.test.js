@@ -47,6 +47,6 @@ test('código da sala não depende de interceptador emit ignorado pela fila', ()
 
 test('HTML carrega a versão atual do controlador único do lobby', () => {
   assert.match(htmlSource, /game\.js\?v=26/);
-  assert.match(htmlSource, /socket-auth\.js\?v=9/);
+  assert.match(htmlSource, /socket-auth\.js\?v=10/);
   assert.match(htmlSource, /game-events\.js\?v=7/);
 });
