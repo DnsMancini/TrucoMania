@@ -535,59 +535,57 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel #betFleeBtn {
 }
 
 
-/* Aumenta a altura do bot parceiro mantendo a proporção original da imagem. */
-html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.bot-seat-image{
-  height:clamp(145px,14vw,190px)!important;
-  width:auto!important;
-  max-width:100%!important;
-  object-fit:contain!important;
-}
 
 
-/* Bot parceiro: quadro mais alto e recorte vertical da arte horizontal, sem mover o assento. */
+
+/* Bot parceiro: preservar a arte horizontal 3:1 inteira, sem deslocar o assento. */
 html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat{
-  max-width:220px!important;
+  width:max-content!important;
+  max-width:300px!important;
 }
 html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
   display:block!important;
   box-sizing:border-box!important;
-  width:132px!important;
+  width:270px!important;
   height:90px!important;
-  min-width:132px!important;
+  min-width:270px!important;
   min-height:90px!important;
-  max-width:132px!important;
+  max-width:270px!important;
   max-height:90px!important;
-  flex:0 0 132px!important;
-  aspect-ratio:auto!important;
+  flex:0 0 270px!important;
+  aspect-ratio:3/1!important;
   overflow:hidden!important;
+  border-radius:12px!important;
 }
 html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.bot-seat-image{
   display:block!important;
   width:100%!important;
   height:100%!important;
   max-width:none!important;
-  object-fit:cover!important;
-  object-position:center 42%!important;
+  max-height:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:0!important;
 }
 @media (orientation:portrait) and (max-width:700px){
   html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
-    width:100px!important;
+    width:204px!important;
     height:68px!important;
-    min-width:100px!important;
+    min-width:204px!important;
     min-height:68px!important;
-    max-width:100px!important;
+    max-width:204px!important;
     max-height:68px!important;
-    flex:0 0 100px!important;
+    flex:0 0 204px!important;
   }
 }
 @media (orientation:landscape) and (max-height:500px){
   html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
-    width:96px!important;
+    width:192px!important;
     height:64px!important;
-    min-width:96px!important;
+    min-width:192px!important;
     min-height:64px!important;
-    max-width:96px!important;
+    max-width:192px!important;
     max-height:64px!important;
-    flex:0 0 96px!important;
+    flex:0 0 192px!important;
   }
 }
