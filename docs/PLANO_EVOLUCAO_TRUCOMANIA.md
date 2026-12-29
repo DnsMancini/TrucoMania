@@ -533,6 +533,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Removido o script legado injetado na resposta HTML. A rota inicial agora entrega apenas o HTML com metadados; não compete mais com os módulos do cliente.
 - [x] Centralizadas em `client/game.js` as ações de criar sala, entrar por código, partida aleatória e retorno à partida; o botão de criação bloqueia cliques duplicados e recupera o estado após a resposta.
 - [x] Padronizado o erro de sessão com código `AUTH_REQUIRED`; a interface não mostra alerta redundante quando a ação protegida exige autenticação.
+- [x] Adicionada recuperação controlada de ID token: se a primeira validação do Socket.IO for recusada, o cliente tenta uma única renovação com `getIdToken(true)` antes de encaminhar ao login; a rejeição inicial não dispara logout prematuro. O servidor registra o código/motivo da falha sem registrar o token.
 - [x] O servidor agora emite `authError` também quando uma ação protegida chega sem identidade válida, inclusive quando existe callback; a interface recebe o evento e encaminha ao login.
 - [x] Cache do `game.js` atualizado para `v=25` e do `socket-auth.js` para `v=5`, evitando reutilização do módulo de autenticação anterior.
 - [x] Criado `tests/lobby-auth-flow.test.js` para impedir a volta da injeção duplicada, validar o único manipulador de Criar Sala e preservar o retorno à partida.
