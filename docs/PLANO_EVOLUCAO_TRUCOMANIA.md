@@ -531,6 +531,8 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 
 - [x] Identificada duplicidade concreta: `client/game.js` registrava o clique de Criar Sala e `server/app.js` injetava um segundo script que sobrescrevia o manipulador, além de registrar outro `onAuthStateChanged` e repetir ouvintes Socket.IO.
 - [x] Removido o script legado injetado na resposta HTML. A rota inicial agora entrega apenas o HTML com metadados; não compete mais com os módulos do cliente.
+- [x] Removido o ouvinte Socket.IO duplicado de `authenticated` em `socket-auth.js`: a fila agora só é liberada pelo callback confirmado da autenticação; o evento continua sendo usado separadamente pelo lobby para a interface de retorno à partida.
+- [x] Removido o interceptador `socket.emit` de `game-events.js`, que era ignorado pela fila; o código da sala agora é registrado explicitamente pelos callbacks de criar/entrar/partida aleatória e pela restauração da partida.
 - [x] Centralizadas em `client/game.js` as ações de criar sala, entrar por código, partida aleatória e retorno à partida; o botão de criação bloqueia cliques duplicados e recupera o estado após a resposta.
 - [x] Padronizado o erro de sessão com código `AUTH_REQUIRED`; a interface não mostra alerta redundante quando a ação protegida exige autenticação.
 - [x] Adicionada recuperação controlada de ID token: se a primeira validação do Socket.IO for recusada, o cliente tenta uma única renovação com `getIdToken(true)` antes de encaminhar ao login; a rejeição inicial não dispara logout prematuro. O servidor registra o código/motivo da falha sem registrar o token.
