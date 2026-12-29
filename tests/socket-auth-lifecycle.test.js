@@ -19,3 +19,10 @@ test('sessão Firebase ainda em restauração não descarta eventos protegidos',
   assert.match(source, /if \(ok === null\) return false;/);
   assert.match(source, /onIdTokenChanged/);
 });
+
+
+test('estado nulo inicial do token não encerra a sessão antes da confirmação do estado Firebase', () => {
+  assert.match(source, /authStateInitialized/);
+  assert.match(source, /Ignorando estado nulo inicial até confirmar a restauração Firebase/);
+  assert.match(source, /authInstance\.onAuthStateChanged/);
+});
