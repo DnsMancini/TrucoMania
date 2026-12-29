@@ -709,3 +709,12 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions
 /* Indicador de turno com o asset oficial Sua Vez.png */
 #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-image{display:none;width:clamp(104px,12vw,150px);height:auto;max-height:54px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.72));pointer-events:none;user-select:none}
 #gameWrapper:not(.game-hidden) #myTurnBadge.is-my-turn .my-turn-image,#gameWrapper:not(.game-hidden) #myTurnBadge.is-decision .my-turn-image{display:block!important}
+
+
+/* Artes oficiais do botão de aceite: TRUCO (3) e SEIS (6). */
+#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn{min-width:148px!important;padding:4px 12px!important;overflow:hidden!important;background:linear-gradient(180deg,#159b43 0%,#08702d 100%)!important}
+#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn .bet-accept-art{display:block!important;width:auto!important;height:100%!important;max-width:min(100%,190px)!important;max-height:46px!important;object-fit:contain!important;pointer-events:none!important}
+#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn .bet-accept-art[hidden],
+#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn .bet-accept-label[hidden]{display:none!important}
+#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn:has(.bet-accept-art:not([hidden])){min-width:148px!important}
+@media(max-width:700px){#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn{min-width:min(42vw,148px)!important;padding:3px 8px!important}#gameWrapper:not(.game-hidden) #betResponsePanel #betAcceptBtn .bet-accept-art{max-width:100%!important;max-height:40px!important}}
