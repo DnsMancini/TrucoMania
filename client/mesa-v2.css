@@ -544,14 +544,50 @@ html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.b
 }
 
 
-/* Escala real maior da arte do bot parceiro: largura da imagem, altura proporcional. */
+/* Bot parceiro: quadro mais alto e recorte vertical da arte horizontal, sem mover o assento. */
+html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat{
+  max-width:220px!important;
+}
 html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
-  width:clamp(220px,18vw,280px)!important;
-  max-width:none!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  width:132px!important;
+  height:90px!important;
+  min-width:132px!important;
+  min-height:90px!important;
+  max-width:132px!important;
+  max-height:90px!important;
+  flex:0 0 132px!important;
+  aspect-ratio:auto!important;
+  overflow:hidden!important;
 }
 html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.bot-seat-image{
+  display:block!important;
   width:100%!important;
-  height:auto!important;
+  height:100%!important;
   max-width:none!important;
-  object-fit:contain!important;
+  object-fit:cover!important;
+  object-position:center 42%!important;
+}
+@media (orientation:portrait) and (max-width:700px){
+  html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
+    width:100px!important;
+    height:68px!important;
+    min-width:100px!important;
+    min-height:68px!important;
+    max-width:100px!important;
+    max-height:68px!important;
+    flex:0 0 100px!important;
+  }
+}
+@media (orientation:landscape) and (max-height:500px){
+  html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar{
+    width:96px!important;
+    height:64px!important;
+    min-width:96px!important;
+    min-height:64px!important;
+    max-width:96px!important;
+    max-height:64px!important;
+    flex:0 0 96px!important;
+  }
 }
