@@ -10,6 +10,9 @@
   const originalIo = io;
   let currentSocket = null;
   let authListenerRegistered = false;
+  let authStateObserverRegistered = false;
+  let authStateInitialized = false;
+  let authStateUser = null;
   const protectedEvents = new Set(['createRoom', 'joinRoom', 'randomMatch', 'reconnectToGame', 'leaveRoom', 'playCard', 'callBet', 'respondBet', 'respondMaoDe11', 'fleeHand', 'refreshPlayerProfile']);
 
   async function authenticateSocket(socket, reason) {
@@ -123,19 +126,53 @@
     if (authListenerRegistered || typeof firebase === 'undefined' || !firebase.auth) return;
     authListenerRegistered = true;
 
-    firebase.auth().onIdTokenChanged(async (user) => {
-      const socket = currentSocket;
-      if (!socket) return;
+    const authInstance = firebase.auth();
 
-      if (!user) {
+    // O observador de estado confirma quando a restauração da persistência
+    // terminou. Um onIdTokenChanged(null) isolado antes disso não prova logout.
+    if (!authStateObserverRegistered && typeof authInstance.onAuthStateChanged === 'function') {
+      authStateObserverRegistered = true;
+      authInstance.onAuthStateChanged((user) => {
+        authStateInitialized = true;
+        authStateUser = user || null;
+        const socket = currentSocket;
+        if (!socket) return;
+
+        if (user) {
+          if (socket.connected) completeAuthentication(socket, 'estado de autenticação restaurado');
+          else socket.connect();
+          return;
+        }
+
         socket.__trucoManiaAuthenticated = false;
         socket.__trucoAuthUid = null;
         socket.__trucoRoomsLoadedUid = null;
-        // Não descarte callbacks de eventos protegidos silenciosamente no logout.
+        flushQueue(socket, false);
+        if (socket.connected) socket.disconnect();
+      });
+    }
+
+    authInstance.onIdTokenChanged(async (user) => {
+      const socket = currentSocket;
+      if (!user) {
+        if (!authStateInitialized) {
+          console.info('[SOCKET-AUTH] Ignorando estado nulo inicial até confirmar a restauração Firebase.');
+          return;
+        }
+        authStateUser = null;
+        if (!socket) return;
+        socket.__trucoManiaAuthenticated = false;
+        socket.__trucoAuthUid = null;
+        socket.__trucoRoomsLoadedUid = null;
+        // Só é logout depois de o observador de estado confirmar a inicialização.
         flushQueue(socket, false);
         if (socket.connected) socket.disconnect();
         return;
       }
+
+      authStateUser = user;
+      authStateInitialized = true;
+      if (!socket) return;
 
       // onIdTokenChanged também dispara em renovação periódica do token.
       // Para a mesma conta, a sessão Socket.IO já autenticada continua válida;
