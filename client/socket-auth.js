@@ -266,7 +266,7 @@
           const queue = socket.__trucoAuthQueue || [];
           const index = queue.indexOf(queuedEvent);
           if (index < 0) return;
-          queue.splice(index, 1);
+          // flushQueue remove todos os eventos pendentes e chama seus callbacks com AUTH_REQUIRED.
           console.error('[SOCKET-AUTH] Tempo esgotado aguardando autenticação:', eventName);
           flushQueue(socket, false);
           if (socket.connected) socket.disconnect();
