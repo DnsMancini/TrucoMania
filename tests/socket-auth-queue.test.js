@@ -287,7 +287,7 @@ test('evento protegido expira da fila e encaminha ao login se a sessão não for
   assert.ok(pending, 'timeout de segurança deve cobrir as tentativas limitadas de autenticação');
   pending[1].callback();
   assert.equal(wrapped.__trucoAuthQueue.length, 0);
-  assert.match(callbackResult?.error || '', /Tempo esgotado ao validar sua sessão/);
+  assert.match(callbackResult?.error || '', /Sessão não autenticada/);
   assert.equal(callbackResult?.code, 'AUTH_REQUIRED');
   assert.equal(dispatchedEvents.some(event => event.type === 'truco-auth-required'), true);
   assert.equal(wrapped.connected, false);
