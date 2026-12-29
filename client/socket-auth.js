@@ -81,7 +81,7 @@
         // Uma rejeição isolada pode ocorrer quando o Chrome acabou de restaurar
         // a sessão anônima e o SDK ainda está renovando o ID token. Atualize uma
         // única vez antes de tratar a sessão como inválida.
-        if (!response?.ok && response?.code !== 'ACCOUNT_BANNED' && response?.code !== 'RATE_LIMITED') {
+        if (!response?.ok && response?.code !== 'ACCOUNT_BANNED' && response?.code !== 'RATE_LIMITED' && response?.error !== 'Tempo limite ao autenticar o socket.') {
           const activeUser = firebase.auth().currentUser;
           if (!activeUser) {
             response = { error: 'Sessão Firebase indisponível.' };
@@ -272,7 +272,7 @@
             : null;
           console.error('[SOCKET-AUTH] Tempo esgotado aguardando autenticação:', eventName);
           callback?.({ error: 'Tempo esgotado ao validar sua sessão. Verifique sua conexão e tente novamente.' });
-        }, 15000);
+        }, 22000);
         console.warn('[SOCKET-AUTH] Evento protegido aguardando autenticação:', eventName);
 
         // Se o socket foi desconectado após uma falha anterior, reabra-o.
