@@ -15,6 +15,21 @@
   let authStateUser = null;
   const protectedEvents = new Set(['createRoom', 'joinRoom', 'randomMatch', 'reconnectToGame', 'leaveRoom', 'playCard', 'callBet', 'respondBet', 'respondMaoDe11', 'fleeHand', 'refreshPlayerProfile']);
 
+  function requestSocketAuthentication(socket, token) {
+    return new Promise((resolve) => {
+      let settled = false;
+      let timeoutId = null;
+      const finish = (response) => {
+        if (settled) return;
+        settled = true;
+        if (timeoutId) clearTimeout(timeoutId);
+        resolve(response || { error: 'Resposta de autenticação vazia.' });
+      };
+      socket.__trucoOriginalEmit('authenticate', token, finish);
+      timeoutId = setTimeout(() => finish({ error: 'Tempo limite ao autenticar o socket.' }), 10000);
+    });
+  }
+
   async function authenticateSocket(socket, reason) {
     if (!socket || !socket.connected) return false;
     if (typeof firebase === 'undefined' || !firebase.auth) {
@@ -22,10 +37,8 @@
       return false;
     }
 
-    const user = firebase.auth().currentUser;
-    if (!user) {
-      // currentUser pode ficar temporariamente null enquanto o Firebase restaura
-      // a persistência. Não descarte a fila: onIdTokenChanged concluirá o fluxo.
+    const initialUser = firebase.auth().currentUser;
+    if (!initialUser) {
       console.info('[SOCKET-AUTH] Aguardando restauração da sessão Firebase.');
       return null;
     }
@@ -33,11 +46,17 @@
     if (socket.__trucoAuthPromise) return socket.__trucoAuthPromise;
 
     socket.__trucoAuthPromise = (async () => {
+      socket.__trucoAuthRetrying = true;
       try {
-        // Se a conta mudar durante a obtenção do token, obtenha o token
-        // da identidade atualmente ativa antes de autenticar o socket.
-        let authUser = user;
-        let token = await authUser.getIdToken();
+        let authUser = initialUser;
+        let token;
+        try {
+          token = await authUser.getIdToken();
+        } catch (tokenError) {
+          console.warn('[SOCKET-AUTH] Token ainda não disponível; tentando renovação controlada:', tokenError.message);
+          await new Promise(resolve => setTimeout(resolve, 250));
+          token = await authUser.getIdToken(true);
+        }
         if (!socket.connected) return false;
 
         for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -51,38 +70,50 @@
 
         const latestUser = firebase.auth().currentUser;
         if (!latestUser || latestUser.uid !== authUser.uid) {
-          // Houve mais trocas que o limite seguro; uma nova conexão
-          // começará com a identidade estável, sem enviar token antigo.
           socket.disconnect();
           socket.connect();
           return false;
         }
 
-        return await new Promise((resolve) => {
-          let settled = false;
-          const finish = (ok) => {
-            if (settled) return;
-            settled = true;
-            resolve(ok);
-          };
+        let response = await requestSocketAuthentication(socket, token);
+        if (!socket.connected) return false;
 
-          socket.__trucoOriginalEmit('authenticate', token, (response) => {
-            if (response && response.ok) {
-              socket.__trucoAuthUid = authUser.uid;
-              console.info('[SOCKET-AUTH] Socket autenticado:', reason || 'ok');
-              finish(true);
-              return;
-            }
-            console.error('[SOCKET-AUTH] Falha na autenticação:', response?.error || 'resposta inválida');
-            finish(false);
-          });
+        // Uma rejeição isolada pode ocorrer quando o Chrome acabou de restaurar
+        // a sessão anônima e o SDK ainda está renovando o ID token. Atualize uma
+        // única vez antes de tratar a sessão como inválida.
+        if (!response?.ok && response?.code !== 'ACCOUNT_BANNED' && response?.code !== 'RATE_LIMITED') {
+          const activeUser = firebase.auth().currentUser;
+          if (!activeUser) {
+            response = { error: 'Sessão Firebase indisponível.' };
+          } else {
+            authUser = activeUser;
+            const refreshedToken = await authUser.getIdToken(true);
+            if (!socket.connected) return false;
+            console.warn('[SOCKET-AUTH] Primeira validação recusada; repetindo uma vez com ID token renovado.');
+            response = await requestSocketAuthentication(socket, refreshedToken);
+          }
+        }
 
-          setTimeout(() => finish(false), 10000);
-        });
+        if (response?.ok) {
+          socket.__trucoAuthUid = authUser.uid;
+          socket.__trucoAuthPendingError = null;
+          console.info('[SOCKET-AUTH] Socket autenticado:', reason || 'ok');
+          return true;
+        }
+
+        console.error('[SOCKET-AUTH] Falha definitiva na autenticação:', response?.error || 'resposta inválida');
+        document.dispatchEvent(new CustomEvent('truco-auth-required', {
+          detail: { reason: 'socket-auth-rejected', message: response?.error || 'Sessão inválida' }
+        }));
+        return false;
       } catch (error) {
         console.error('[SOCKET-AUTH] Erro ao obter/validar token:', error.message);
+        document.dispatchEvent(new CustomEvent('truco-auth-required', {
+          detail: { reason: 'socket-auth-unavailable', message: error.message }
+        }));
         return false;
       } finally {
+        socket.__trucoAuthRetrying = false;
         socket.__trucoAuthPromise = null;
       }
     })();
