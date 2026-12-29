@@ -549,7 +549,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 ### Balão de Truco do bot no assento esquerdo — 29/12/2026
 
 - [x] Reutilizar a arte existente `docs/truco jogador esquerda.png`; não duplicar nem mover o arquivo para outra pasta.
-- [x] Integrar o balão dinamicamente no assento visual esquerdo `#p3`, preservando a estrutura atual dos quatro assentos e a rotação relativa ao jogador humano.
+- [x] Integrar o balão dinamicamente no assento visual esquerdo `#p1` (o CSS posiciona `#p1` à esquerda e `#p3` à direita; o índice relativo é a posição 3 da rotação), preservando a estrutura atual dos quatro assentos e a rotação relativa ao jogador humano.
 - [x] Vincular a exibição aos eventos reais `betCalled` e `betRaised`; mostrar somente quando o índice do desafiante corresponder ao assento visual esquerdo e o participante estiver marcado como bot.
 - [x] Exibir nome do bot e valor atualizado da aposta (3, 6, 9 ou 12 pontos); ao restaurar uma partida em andamento, reconstruir o balão a partir de `gameStateRestore.betState`.
 - [x] Ocultar o balão após aceitar, encerrar a mão, iniciar nova mão, entrar em Mão de 11 ou encerrar a partida; manter o painel de resposta existente independente.
