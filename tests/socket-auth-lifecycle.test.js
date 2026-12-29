@@ -22,7 +22,13 @@ test('sessão Firebase ainda em restauração não descarta eventos protegidos',
 });
 
 
-test('fila protegida só é liberada pelo callback de autenticação confirmado', () => {\n  assert.match(source, /completeAuthentication\\(socket, 'conexão'\\)/);\n  assert.doesNotMatch(source, /socket\\.on\\('authenticated'/);\n  assert.match(source, /if \(ok\) \{[\\s\\S]*?flushQueue\\(socket, true\\)/);\n});\n\ntest('rejeição de autenticação pelo servidor encaminha o usuário ao login', () => {
+test('fila protegida só é liberada pelo callback de autenticação confirmado', () => {
+  assert.match(source, /completeAuthentication\(socket, 'conexão'\)/);
+  assert.doesNotMatch(source, /socket\.on\('authenticated'/);
+  assert.match(source, /if \(ok\) \{[\s\S]*?flushQueue\(socket, true\)/);
+});
+
+test('rejeição de autenticação pelo servidor encaminha o usuário ao login', () => {
   assert.match(source, /socket\.on\('authError',[\s\S]*?truco-auth-required/);
   assert.match(source, /reason: 'socket-auth-rejected'/);
 });
