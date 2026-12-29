@@ -155,3 +155,47 @@ test('logout durante espera de conexão libera callback da fila com erro', async
   assert.match(callbackResult?.error || '', /Sessão não autenticada/);
   assert.equal(bridge.emitted.includes('joinRoom'), false);
 });
+
+
+test('evento protegido expira da fila se a sessão Firebase não for restaurada', async () => {
+  const handlers = {};
+  const emitted = [];
+  const timers = new Map();
+  let timerId = 0;
+  let callbackResult = null;
+  const socket = {
+    connected: false,
+    on(event, callback) { handlers[event] = callback; return this; },
+    emit(event, ...args) { emitted.push(event); return this; },
+    disconnect() { this.connected = false; handlers.disconnect?.(); },
+    connect() { this.connected = true; handlers.connect?.(); return this; }
+  };
+  const auth = {
+    currentUser: null,
+    onIdTokenChanged(callback) { handlers.token = callback; }
+  };
+  const document = {
+    getElementById() { return null; },
+    createElement() { return { style: {}, setAttribute() {}, id: '' }; },
+    body: { appendChild() {} }
+  };
+  const window = {};
+  vm.runInNewContext(source, {
+    window,
+    io: () => socket,
+    firebase: { auth: () => auth },
+    document,
+    console: { info() {}, warn() {}, error() {} },
+    setTimeout(callback, delay) { const id = ++timerId; timers.set(id, { callback, delay }); return id; },
+    clearTimeout(id) { timers.delete(id); }
+  });
+  const wrapped = window.io();
+  wrapped.emit('createRoom', { playerName: 'Teste' }, result => { callbackResult = result; });
+  assert.equal(wrapped.__trucoAuthQueue.length, 1);
+  const pending = [...timers.entries()].find(([, timer]) => timer.delay === 15000);
+  assert.ok(pending, 'timeout de segurança deve ser registrado');
+  pending[1].callback();
+  assert.equal(wrapped.__trucoAuthQueue.length, 0);
+  assert.match(callbackResult?.error || '', /Tempo esgotado ao validar sua sessão/);
+  assert.deepEqual(emitted, []);
+});
