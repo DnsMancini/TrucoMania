@@ -201,7 +201,11 @@
   let dragCard = null;
   const cards = () => [...mao.querySelectorAll('.playerCard')];
   const cardFrom = target => target?.closest?.('#mao .playerCard');
-  const clearSelection = except => cards().forEach(card => { if (card !== except) card.classList.remove('carta-selecionada'); });
+  const clearSelection = except => cards().forEach(card => {
+    if (card === except) return;
+    card.classList.remove('carta-selecionada');
+    card.setAttribute('aria-pressed', 'false');
+  });
   const playerCanPlay = () => {
     const badge = document.getElementById('myTurnBadge');
     const badgeConfirmsTurn = Boolean(badge?.classList.contains('is-my-turn'));
@@ -237,12 +241,15 @@
     }
     const hidden = card.classList.toggle('virada');
     card.classList.remove('carta-selecionada');
+    card.setAttribute('aria-pressed', 'false');
     card.dataset.encoberta = hidden ? '1' : '0';
     card.setAttribute('aria-pressed', hidden ? 'true' : 'false');
     if (hidden) card.innerHTML = '';
     else card.innerHTML = card.dataset.faceHtml || '';
   };
   mao.addEventListener('pointerdown', event => {
+    // Ignora botões secundários e ponteiros simultâneos; somente o gesto primário inicia a interação.
+    if (event.isPrimary === false || (event.pointerType === 'mouse' && event.button !== 0)) return;
     const card = cardFrom(event.target);
     if (!card) return;
     if (gesture?.timer) clearTimeout(gesture.timer);
@@ -295,6 +302,7 @@
     } else {
       clearSelection(card);
       card.classList.add('carta-selecionada');
+      card.setAttribute('aria-pressed', 'true');
     }
   }, true);
   mao.addEventListener('pointercancel', () => {
