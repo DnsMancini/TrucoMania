@@ -28,7 +28,7 @@ test('fila protegida só é liberada pelo callback de autenticação confirmado'
   assert.match(source, /if \(ok\) \{[\s\S]*?flushQueue\(socket, true\)/);
 });
 
-test('rejeição de autenticação pelo servidor encaminha o usuário ao login', () => {
+test('prazo da fila cobre as duas tentativas limitadas de autenticação', () => {\n  assert.match(source, /Tempo limite ao autenticar o socket\\.'\), 10000\)/);\n  assert.match(source, /\}, 22000\)/);\n});\n\ntest('rejeição de autenticação pelo servidor encaminha o usuário ao login', () => {
   assert.match(source, /socket\.on\('authError',[\s\S]*?truco-auth-required/);
   assert.match(source, /reason: 'socket-auth-rejected'/);
 });
