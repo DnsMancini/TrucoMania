@@ -32,62 +32,35 @@
     socket.on('handStart', data => {
       const round = data?.round ?? data?.currentRound ?? 1;
       if (round != null) addEvent(`Rodada ${round}`, 'round');
-      window.limparAnuncioTruco?.();
     });
     socket.on('cardPlayed', data => addEvent(`${playerName(data?.playerIndex ?? data?.player ?? 0)} jogou uma carta.`));
     socket.on('betCalled', data => {
       addEvent(`${playerName(data?.playerIndex ?? data?.player ?? 0)} pediu Truco!`, 'bet');
-      window.mostrarAnuncioTruco?.(data?.level || 'truco');
     });
     socket.on('betRaised', data => {
       const value = data?.value ?? data?.bet ?? '';
       addEvent(`${playerName(data?.playerIndex ?? data?.player ?? 0)} aumentou${value ? ` para ${value}` : ''}!`, 'bet');
-      window.mostrarAnuncioTruco?.(data?.level || data?.bet || data?.value);
     });
     socket.on('betAccepted', data => {
       addEvent(`${playerName(data?.playerIndex ?? data?.player ?? 0)} aceitou.`, 'bet');
-      window.limparAnuncioTruco?.();
     });
     socket.on('betFled', data => {
       addEvent(`${playerName(data?.playerIndex ?? data?.player ?? 0)} correu.`, 'bet');
-      window.limparAnuncioTruco?.();
     });
-    socket.on('betRejected', () => window.limparAnuncioTruco?.());
     socket.on('roundResult', data => {
       if (data?.winner === -1) addEvent('Rodada empatada.', 'round');
       else if (data?.winner != null) addEvent(`Mão para ${playerName(data.winner)}.`, 'round');
       else addEvent('Mão encerrada.', 'round');
-      window.limparAnuncioTruco?.();
     });
     socket.on('handEnd', () => {
       addEvent('Mão encerrada.', 'round');
-      window.limparAnuncioTruco?.();
     });
     socket.on('setStart', data => addEvent(`Novo set — ${data?.scores?.[0] ?? 0} x ${data?.scores?.[1] ?? 0}`, 'round'));
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup, { once: true });
   else setup();
 })();
-
-(() => {
-  'use strict';
-  const labels = { truco: 'TRUCO!', retruco: 'SEIS!', valenove: 'NOVE!', valedoze: 'DOZE!', '6': 'SEIS!', '9': 'NOVE!', '12': 'DOZE!' };
-  window.mostrarAnuncioTruco = level => {
-    const text = labels[level] || labels.truco;
-    let el = document.getElementById('anuncioTruco');
-    if (!el) { el = document.createElement('div'); el.id = 'anuncioTruco'; (document.getElementById('gameWrapper') || document.body).appendChild(el); }
-    el.innerHTML = '';
-    [...text].forEach((char, index) => {
-      const span = document.createElement('span');
-      span.textContent = char === ' ' ? '\u00a0' : char;
-      span.style.setProperty('--i', index);
-      span.style.setProperty('--n', text.length);
-      el.appendChild(span);
-    });
-    el.classList.add('visivel');
-  };
-  window.limparAnuncioTruco = () => document.getElementById('anuncioTruco')?.classList.remove('visivel');
-})();
+;
 
 (() => {
   'use strict';
@@ -112,7 +85,6 @@
       if (vira) { vira.innerHTML = ''; vira.classList.add('oculto'); }
       btnTruco?.classList.add('oculto');
       btnCorrer?.classList.add('oculto');
-      window.limparAnuncioTruco?.();
       window.getRooms?.();
     };
     if (!socket?.connected) { mostrarLobby(); if (novaPartida) setTimeout(() => document.getElementById('randomMatchBtn')?.click(), 0); return; }
