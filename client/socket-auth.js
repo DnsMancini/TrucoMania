@@ -271,7 +271,10 @@
             ? eventArgs[eventArgs.length - 1]
             : null;
           console.error('[SOCKET-AUTH] Tempo esgotado aguardando autenticação:', eventName);
-          callback?.({ error: 'Tempo esgotado ao validar sua sessão. Verifique sua conexão e tente novamente.' });
+          document.dispatchEvent(new CustomEvent('truco-auth-required', {
+            detail: { reason: 'protected-event-timeout', eventName }
+          }));
+          callback?.({ error: 'Tempo esgotado ao validar sua sessão. Faça login novamente.', code: 'AUTH_REQUIRED' });
         }, 22000);
         console.warn('[SOCKET-AUTH] Evento protegido aguardando autenticação:', eventName);
 
