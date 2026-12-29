@@ -276,8 +276,14 @@
 
     socket.on('authError', (data) => {
       socket.__trucoManiaAuthenticated = false;
+      socket.__trucoAuthUid = null;
+      socket.__trucoRoomsLoadedUid = null;
       flushQueue(socket, false);
       console.error('[SOCKET-AUTH] Servidor recusou a sessão:', data?.message || 'Sessão inválida');
+      // Não mantenha o jogador no lobby com ações protegidas indisponíveis.
+      document.dispatchEvent(new CustomEvent('truco-auth-required', {
+        detail: { reason: 'socket-auth-rejected', message: data?.message || 'Sessão inválida' }
+      }));
     });
 
     socket.on('disconnect', () => {
