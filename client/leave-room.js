@@ -1,6 +1,9 @@
 (() => {
   const setup = () => {
     const gameWrapper = document.getElementById('gameWrapper');
+    const authOverlay = document.getElementById('authOverlay');
+    const splashScreen = document.getElementById('splashScreen');
+    const lobby = document.getElementById('lobby');
     if (!gameWrapper || typeof socket === 'undefined') return;
 
     let button = document.getElementById('btnSairSala');
@@ -29,12 +32,23 @@
     if (!button.textContent.trim()) button.innerHTML = '<span class="exit-room-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M3 12h12m-4-4 4 4-4 4"/><path d="M14 3v4m0 10v4"/></svg></span><span class="exit-room-label">Sair</span>';
     button.setAttribute('aria-label', 'Sair da sala');
 
+    const isVisibleScreen = (element) => !!element && element.style.display !== 'none';
     const updateExitVisibility = () => {
-      button.style.display = gameWrapper.classList.contains('game-hidden') ? 'none' : 'block';
+      const matchIsActive = !gameWrapper.classList.contains('game-hidden');
+      const authIsOpen = isVisibleScreen(authOverlay);
+      const splashIsOpen = isVisibleScreen(splashScreen);
+      const lobbyIsOpen = isVisibleScreen(lobby);
+      const showExit = matchIsActive && !authIsOpen && !splashIsOpen && !lobbyIsOpen;
+      button.style.display = showExit ? 'inline-flex' : 'none';
+      button.setAttribute('aria-hidden', showExit ? 'false' : 'true');
+      button.tabIndex = showExit ? 0 : -1;
     };
-    new MutationObserver(updateExitVisibility).observe(gameWrapper, {
-      attributes: true,
-      attributeFilter: ['class']
+    const visibilityObserver = new MutationObserver(updateExitVisibility);
+    [gameWrapper, authOverlay, splashScreen, lobby].filter(Boolean).forEach((element) => {
+      visibilityObserver.observe(element, {
+        attributes: true,
+        attributeFilter: ['class', 'style']
+      });
     });
     updateExitVisibility();
   };
