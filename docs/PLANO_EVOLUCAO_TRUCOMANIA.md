@@ -544,3 +544,16 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Deploy Render `dep-dcpvcsbqlpks73bu1vm0` confirmado como **Live** no commit `f682476f`.
 
 - [ ] Validar no Chrome anônimo: terminar partida → F5 no lobby → clicar uma vez em Criar Sala. Confirmar que cria a sala no primeiro clique; se a sessão estiver realmente inválida, deve abrir o login sem alerta enganoso.
+
+ 
+### Balão de Truco do bot no assento esquerdo — 29/12/2026
+
+- [x] Reutilizar a arte existente `docs/truco jogador esquerda.png`; não duplicar nem mover o arquivo para outra pasta.
+- [x] Integrar o balão dinamicamente no assento visual esquerdo `#p3`, preservando a estrutura atual dos quatro assentos e a rotação relativa ao jogador humano.
+- [x] Vincular a exibição aos eventos reais `betCalled` e `betRaised`; mostrar somente quando o índice do desafiante corresponder ao assento visual esquerdo e o participante estiver marcado como bot.
+- [x] Exibir nome do bot e valor atualizado da aposta (3, 6, 9 ou 12 pontos); ao restaurar uma partida em andamento, reconstruir o balão a partir de `gameStateRestore.betState`.
+- [x] Ocultar o balão após aceitar, encerrar a mão, iniciar nova mão, entrar em Mão de 11 ou encerrar a partida; manter o painel de resposta existente independente.
+- [x] Adicionar brilho dourado ao avatar, animação de entrada, texto acessível e posicionamento responsivo; invalidar caches para `style.css?v=98`, `mesa-v2.css?v=27` e `game.js?v=27`.
+- [x] Adicionar teste estrutural para asset, vínculo ao assento, eventos, restauração e limpeza do balão.
+- [ ] Executar a suíte completa e o Firebase Emulator no GitHub Actions; corrigir falhas antes do deploy.
+- [ ] Confirmar Render Live e inspecionar visualmente a imagem, proporção, texto, posicionamento e ocultação em desktop e celular.
