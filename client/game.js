@@ -55,7 +55,7 @@ const nomesSlots={p0:document.querySelector('#p0 .name'),p1:document.querySelect
 const SLOT_ORDER=['p0','p3','p2','p1']; const HAND_SLOTS=[null,hand3,hand2,hand1];
 let opponentCardsRemaining=[3,3,3,3],myPlayerIndex=null,playerHand=[],currentPlayers=[],gameActive=false,aguardandoResposta=false,isMyTurn=false,currentGameCode=null,currentHandValue=1,myNickname='',isMaoDe11Decision=false,isMaoDe11Hand=false,isMaoDeFerro=false,currentBetLevel=null,lastBetTeam=null,isRespondingToBet=false,renderedRound=-1,renderGeneration=0,betResponsePanel=null,trucoBubbleTimerLeft=null;
 function ensureLeftTrucoBubble(){
- const seatEl=document.getElementById('p3');
+ const seatEl=document.getElementById('p1');
  if(!seatEl)return null;
  let bubbleEl=document.getElementById('truco-bubble-left');
  if(bubbleEl)return{seatEl,bubbleEl};
@@ -82,7 +82,7 @@ function ensureLeftTrucoBubble(){
 }
 function showLeftPlayerTrucoBubble(playerName='Bot adversário',points=3,durationMs=0,challenger=myPlayerIndex,level='truco'){
  if(myPlayerIndex===null||!Number.isInteger(challenger))return hideLeftPlayerTrucoBubble();
- const leftPlayerIndex=rotateArrayForPlayer([0,1,2,3],myPlayerIndex)[1];
+ const leftPlayerIndex=rotateArrayForPlayer([0,1,2,3],myPlayerIndex)[3];
  const player=currentPlayers[challenger];
  if(challenger!==leftPlayerIndex||!player?.isBot)return hideLeftPlayerTrucoBubble();
  const elements=ensureLeftTrucoBubble();
@@ -102,7 +102,7 @@ function showLeftPlayerTrucoBubble(playerName='Bot adversário',points=3,duratio
 }
 function hideLeftPlayerTrucoBubble(){
  if(trucoBubbleTimerLeft){clearTimeout(trucoBubbleTimerLeft);trucoBubbleTimerLeft=null;}
- const seatEl=document.getElementById('p3');
+ const seatEl=document.getElementById('p1');
  const bubbleEl=document.getElementById('truco-bubble-left');
  if(bubbleEl){bubbleEl.classList.remove('is-animating');bubbleEl.classList.add('hidden');}
  if(seatEl)seatEl.classList.remove('calling-truco');
