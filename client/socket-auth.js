@@ -306,6 +306,11 @@
     });
 
     socket.on('authError', (data) => {
+      if (socket.__trucoAuthRetrying) {
+        socket.__trucoAuthPendingError = data || null;
+        console.warn('[SOCKET-AUTH] Rejeição inicial recebida; aguardando tentativa única com token renovado.');
+        return;
+      }
       socket.__trucoManiaAuthenticated = false;
       socket.__trucoAuthUid = null;
       socket.__trucoRoomsLoadedUid = null;
