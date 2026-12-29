@@ -22,6 +22,11 @@ test('sessão Firebase ainda em restauração não descarta eventos protegidos',
 });
 
 
+test('rejeição de autenticação pelo servidor encaminha o usuário ao login', () => {
+  assert.match(source, /socket\.on\('authError',[\s\S]*?truco-auth-required/);
+  assert.match(source, /reason: 'socket-auth-rejected'/);
+});
+
 test('estado nulo inicial do token não encerra a sessão antes da confirmação do estado Firebase', () => {
   assert.match(source, /authStateInitialized/);
   assert.match(source, /Ignorando estado nulo inicial até confirmar a restauração Firebase/);
