@@ -546,14 +546,15 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [ ] Validar no Chrome anônimo: terminar partida → F5 no lobby → clicar uma vez em Criar Sala. Confirmar que cria a sala no primeiro clique; se a sessão estiver realmente inválida, deve abrir o login sem alerta enganoso.
 
  
-### Balão de Truco do bot no assento esquerdo — 29/12/2026
+### Balões de Truco nos três assentos remotos — 29/12/2026
 
-- [x] Reutilizar a arte existente `docs/truco jogador esquerda.png`; não duplicar nem mover o arquivo para outra pasta.
-- [x] Integrar o balão dinamicamente no assento visual esquerdo `#p1` (o CSS posiciona `#p1` à esquerda e `#p3` à direita; o índice relativo é a posição 3 da rotação), preservando a estrutura atual dos quatro assentos e a rotação relativa ao jogador humano.
-- [x] Vincular a exibição aos eventos reais `betCalled` e `betRaised`; mostrar somente quando o índice do desafiante corresponder ao assento visual esquerdo e o participante estiver marcado como bot.
-- [x] Exibir nome do bot e valor atualizado da aposta (3, 6, 9 ou 12 pontos); ao restaurar uma partida em andamento, reconstruir o balão a partir de `gameStateRestore.betState`.
-- [x] Ocultar o balão após aceitar, encerrar a mão, iniciar nova mão, entrar em Mão de 11 ou encerrar a partida; manter o painel de resposta existente independente.
-- [x] Adicionar brilho dourado ao avatar, animação de entrada reiniciável a cada aumento de aposta, texto acessível e posicionamento responsivo; invalidar caches para `style.css?v=100`, `mesa-v2.css?v=29` e `game.js?v=29`.
-- [x] Adicionar teste estrutural para asset, vínculo ao assento, eventos, restauração e limpeza do balão.
-- [ ] Executar a suíte completa e o Firebase Emulator no GitHub Actions; corrigir falhas antes do deploy.
-- [ ] Confirmar Render Live e inspecionar visualmente a imagem, proporção, texto, posicionamento e ocultação em desktop e celular.
+- [x] Confirmar no repositório as três artes originais: esquerda, direita e superior; manter os arquivos em `docs/` sem duplicar ou mover.
+- [x] Reutilizar os quatro assentos e a rotação real do cliente: esquerda `#p1` (índice relativo 3), direita `#p3` (índice 1), superior `#p2` (índice 2); não criar elementos de jogador duplicados no HTML.
+- [x] Criar os balões dinamicamente com as três imagens correspondentes, texto seguro via `textContent`, acessibilidade e timers independentes por posição.
+- [x] Exibir para qualquer participante remoto, bot ou jogador humano, identificando o assento a partir do índice do desafiante e da rotação local; o jogador da posição inferior não recebe balão remoto.
+- [x] Integrar `betCalled`, `betRaised` e restauração `gameStateRestore.betState`; atualizar o texto para TRUCO, SEIS, NOVE ou DOZE e respectivos pontos.
+- [x] Ocultar os três balões ao aceitar, encerrar/iniciar mão, entrar em Mão de 11 ou encerrar partida; manter o painel de resposta existente independente.
+- [x] Aplicar posicionamento e animação específicos para a ponta superior, brilho no avatar e ajustes responsivos; invalidar caches para `style.css?v=101`, `mesa-v2.css?v=30` e `game.js?v=30`.
+- [x] Atualizar teste estrutural para verificar as três artes, posições, rotação, eventos e compatibilidade com bots e humanos.
+- [ ] Executar a suíte completa e o Firebase Emulator no GitHub Actions; corrigir falhas antes de considerar a etapa validada.
+- [ ] Confirmar Render Live e inspecionar visualmente os três balões em desktop e celular.
