@@ -775,3 +775,10 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel #betRaiseBtn.has-rais
     gap: 8px !important;
   }
 }
+
+
+/* Mão do jogador: mantém tamanho e proporção originais, deixando apenas 60% das cartas visíveis. */
+html body #gameWrapper:not(.game-hidden) #game #mao {
+  bottom: 0 !important;
+  transform: translate(-50%, 40%) !important;
+}
