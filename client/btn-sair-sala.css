@@ -1,36 +1,6 @@
-/* Saída da sala: controle compacto, discreto e sempre acessível no canto inferior esquerdo. */
-#btnSairSala {
-  box-sizing: border-box !important;
-  position: fixed !important;
-  top: auto !important;
-  right: auto !important;
-  bottom: max(12px, env(safe-area-inset-bottom)) !important;
-  left: max(12px, env(safe-area-inset-left)) !important;
-  z-index: 10000 !important;
-  width: auto !important;
-  min-width: 0 !important;
-  height: 30px !important;
-  min-height: 30px !important;
-  padding: 0 10px !important;
-  border: 1px solid rgba(255,255,255,.18) !important;
-  border-radius: 8px !important;
-  background: rgba(8,12,16,.58) !important;
-  background-image: none !important;
-  color: rgba(255,255,255,.82) !important;
-  font: 600 11px/1 system-ui, sans-serif !important;
-  text-indent: 0 !important;
-  white-space: nowrap !important;
-  box-shadow: 0 2px 8px rgba(0,0,0,.2) !important;
-  backdrop-filter: blur(4px) !important;
-  -webkit-backdrop-filter: blur(4px) !important;
-  cursor: pointer !important;
-  opacity: .78;
-  transition: opacity .15s ease, background-color .15s ease;
-}
-#btnSairSala:hover,
-#btnSairSala:focus-visible {
-  opacity: 1;
-  background: rgba(8,12,16,.82) !important;
-}
-#btnSairSala:active { transform: scale(.97); }
-#btnSairSala:disabled { opacity: .55; cursor: wait !important; }
+/* Saída integrada ao tema: feltro escuro, filete dourado e símbolo de porta. */
+#btnSairSala{box-sizing:border-box!important;position:fixed!important;top:auto!important;right:auto!important;bottom:max(12px,env(safe-area-inset-bottom))!important;left:max(12px,env(safe-area-inset-left))!important;z-index:10000!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:auto!important;min-width:0!important;height:34px!important;min-height:34px!important;padding:0 12px 0 9px!important;border:1px solid rgba(226,181,87,.62)!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(20,42,29,.88),rgba(7,20,13,.9))!important;background-image:none!important;color:#e7c879!important;font:700 10px/1 system-ui,sans-serif!important;letter-spacing:1.1px!important;text-indent:0!important;text-transform:uppercase!important;white-space:nowrap!important;box-shadow:0 3px 10px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.07)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;cursor:pointer!important;opacity:.82;transition:opacity .16s ease,border-color .16s ease,background-color .16s ease,transform .16s ease}
+#btnSairSala .exit-room-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:17px!important;height:17px!important;flex:0 0 17px!important;color:#f0d58a!important}
+#btnSairSala .exit-room-mark svg{display:block!important;width:17px!important;height:17px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+#btnSairSala:hover,#btnSairSala:focus-visible{opacity:1;border-color:rgba(240,213,138,.9)!important;background:linear-gradient(180deg,rgba(27,55,37,.96),rgba(9,26,16,.96))!important;outline:2px solid rgba(226,181,87,.22)!important;outline-offset:2px!important}
+#btnSairSala:active{transform:scale(.96)}#btnSairSala:disabled{opacity:.55;cursor:wait!important}
