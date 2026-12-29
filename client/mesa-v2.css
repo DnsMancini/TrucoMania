@@ -705,3 +705,7 @@ html body #gameWrapper:not(.game-hidden) #betResponsePanel .bet-response-actions
   display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
   gap:12px!important;flex-wrap:wrap!important;margin:0!important;padding:0!important;
 }
+
+/* Indicador de turno com o asset oficial Sua Vez.png */
+#gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-image{display:none;width:clamp(104px,12vw,150px);height:auto;max-height:54px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.72));pointer-events:none;user-select:none}
+#gameWrapper:not(.game-hidden) #myTurnBadge.is-my-turn .my-turn-image,#gameWrapper:not(.game-hidden) #myTurnBadge.is-decision .my-turn-image{display:block!important}
