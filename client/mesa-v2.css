@@ -784,7 +784,10 @@ html body #gameWrapper:not(.game-hidden) #game #mao {
 }
 
 
-/* Ao receber um Truco, oculta apenas o assento inferior (nome "Você" e avatar). */
-html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 {
+/* Ao responder a um Truco, oculta diretamente o avatar e o nome do jogador inferior. */
+html body #gameWrapper.bet-response-active:not(.game-hidden) #p0,
+html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 .avatar,
+html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 .name {
+  display: none !important;
   visibility: hidden !important;
 }
