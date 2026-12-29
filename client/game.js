@@ -82,10 +82,135 @@ function CartaSprite(card){
  return '<div class="carta-face carta-sprite" role="img" aria-label="'+card.rank+' de '+card.suit+'" style="--sprite-x:'+x.toFixed(4)+'%;--sprite-y:'+y.toFixed(4)+'%"></div>';
 }
 function createCardHTML(card){return CartaSprite(assertCartaValida(card,'createCardHTML'));}
-createBtn.onclick=()=>{const name=getPlayerName();const options={visibility:roomVisibilityEl?.value||'public',fillWithBots:roomFillBotsEl?roomFillBotsEl.checked:true};socket.emit('createRoom',{playerName:name,options},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});};
-function joinRoomFromList(code){const name=getPlayerName();socket.emit('joinRoom',{roomCode:code,playerName:name},res=>{if(res?.error)return alert(res.error);currentGameCode=res.roomCode;enterWaitingRoom(res);});}
-if(joinCodeBtn)joinCodeBtn.onclick=()=>{const code=roomCodeInput?.value.trim().toUpperCase();if(!code)return alert('Informe o código da sala.');joinRoomFromList(code);};
-if(randomMatchBtn)randomMatchBtn.onclick=()=>{const name=getPlayerName();socket.emit('randomMatch',{playerName:name},res=>{if(res?.error)return alert(res.error);if(res?.createNew){socket.emit('createRoom',{playerName:name,options:{visibility:'public',fillWithBots:true}},createRes=>{if(createRes?.error)return alert(createRes.error);currentGameCode=createRes.roomCode;enterWaitingRoom(createRes);});return;}currentGameCode=res.roomCode;enterWaitingRoom(res);});};
+function exibirErroAcaoLobby(result, fallback) {
+ if (result?.code === 'AUTH_REQUIRED') return;
+ alert(result?.error || fallback);
+}
+function joinRoomFromList(code) {
+ const name = getPlayerName();
+ socket.emit('joinRoom', { roomCode: code, playerName: name }, result => {
+  if (result?.error) return exibirErroAcaoLobby(result, 'Não foi possível entrar na sala.');
+  if (!result?.roomCode) return alert('O servidor não confirmou sua entrada na sala.');
+  currentGameCode = result.roomCode;
+  hideReconnectButton();
+  enterWaitingRoom(result);
+ });
+}
+let creatingRoom = false;
+const createButtonLabel = createBtn?.textContent || 'Criar Sala';
+function finishCreateRoomRequest() {
+ creatingRoom = false;
+ if (!createBtn) return;
+ createBtn.disabled = false;
+ createBtn.removeAttribute('aria-busy');
+ createBtn.textContent = createButtonLabel;
+}
+if (createBtn) createBtn.addEventListener('click', event => {
+ event.preventDefault();
+ if (creatingRoom || createBtn.disabled) return;
+ creatingRoom = true;
+ createBtn.disabled = true;
+ createBtn.setAttribute('aria-busy', 'true');
+ createBtn.textContent = 'Conectando...';
+ const name = getPlayerName();
+ const options = {
+  visibility: roomVisibilityEl?.value || 'public',
+  fillWithBots: roomFillBotsEl?.checked !== false
+ };
+ socket.emit('createRoom', { playerName: name, options }, result => {
+  finishCreateRoomRequest();
+  if (result?.error) return exibirErroAcaoLobby(result, 'Não foi possível criar a sala.');
+  if (!result?.roomCode) {
+   console.error('[LOBBY] createRoom retornou uma resposta sem roomCode:', result);
+   return alert('O servidor não confirmou a criação da sala. Tente novamente.');
+  }
+  currentGameCode = result.roomCode;
+  hideReconnectButton();
+  enterWaitingRoom(result);
+ });
+});
+if (joinCodeBtn) joinCodeBtn.addEventListener('click', () => {
+ const code = roomCodeInput?.value.trim().toUpperCase();
+ if (!code) return alert('Informe o código da sala.');
+ joinRoomFromList(code);
+});
+if (roomCodeInput) roomCodeInput.addEventListener('keydown', event => {
+ if (event.key === 'Enter') joinCodeBtn?.click();
+});
+if (roomCodeInput) roomCodeInput.addEventListener('input', () => {
+ roomCodeInput.value = roomCodeInput.value.replace(/[^a-zA-Z0-9]/g, '').toUpperCase().slice(0, 4);
+});
+if (randomMatchBtn) randomMatchBtn.addEventListener('click', () => {
+ if (randomMatchBtn.disabled) return;
+ randomMatchBtn.disabled = true;
+ randomMatchBtn.textContent = '🎲 Procurando partida...';
+ const restore = () => {
+  randomMatchBtn.disabled = false;
+  randomMatchBtn.textContent = '🎲 Partida Aleatória';
+ };
+ const name = getPlayerName();
+ socket.emit('randomMatch', { playerName: name }, result => {
+  if (result?.error) {
+   restore();
+   return exibirErroAcaoLobby(result, 'Não foi possível encontrar uma partida.');
+  }
+  if (result?.createNew) {
+   socket.emit('createRoom', { playerName: name, options: { visibility: 'public', fillWithBots: true } }, createResult => {
+    restore();
+    if (createResult?.error) return exibirErroAcaoLobby(createResult, 'Não foi possível criar a sala.');
+    if (!createResult?.roomCode) return alert('O servidor não confirmou a criação da sala.');
+    currentGameCode = createResult.roomCode;
+    hideReconnectButton();
+    enterWaitingRoom(createResult);
+   });
+   return;
+  }
+  restore();
+  if (!result?.roomCode) return alert('O servidor não confirmou sua entrada na partida.');
+  currentGameCode = result.roomCode;
+  hideReconnectButton();
+  enterWaitingRoom(result);
+ });
+});
+function hideReconnectButton() {
+ const button = document.getElementById('reconnectGameBtn');
+ if (button) button.style.display = 'none';
+}
+function showReconnectButton() {
+ const entryPanel = document.querySelector('.entry-panel');
+ if (!entryPanel || !socket) return;
+ let button = document.getElementById('reconnectGameBtn');
+ if (!button) {
+  button = document.createElement('button');
+  button.id = 'reconnectGameBtn';
+  button.className = 'lobby-button';
+  button.style.cssText = 'width:100%;margin-top:10px;border:1px solid rgba(241,196,15,.45);background:rgba(241,196,15,.08);color:#f1c40f;font-weight:700;';
+  button.textContent = '↩️ Retornar à partida';
+  entryPanel.appendChild(button);
+  button.addEventListener('click', () => {
+   if (button.disabled) return;
+   button.disabled = true;
+   button.textContent = '↩️ Retornando...';
+   socket.emit('reconnectToGame', result => {
+    if (result?.ok) {
+     hideReconnectButton();
+     return;
+    }
+    button.disabled = false;
+    button.textContent = '↩️ Retornar à partida';
+    exibirErroAcaoLobby(result, 'Não foi possível retornar à partida.');
+   });
+  });
+ }
+ button.disabled = false;
+ button.textContent = '↩️ Retornar à partida';
+ button.style.display = 'block';
+}
+socket.on('authenticated', data => data?.reconnectAvailable ? showReconnectButton() : hideReconnectButton());
+socket.on('gameStateRestore', hideReconnectButton);
+socket.on('authError', hideReconnectButton);
+socket.on('disconnect', hideReconnectButton);
+document.addEventListener('truco-auth-required', hideReconnectButton);
 function enterWaitingRoom(res){lobbyDiv.classList.add('game-hidden');gameWrapper.classList.remove('game-hidden');contagemEl.classList.remove('oculto');contagemNumero.textContent='15';maoDiv.innerHTML='';mesaCartas.innerHTML='';viraEl.classList.add('oculto');btnTruco.classList.add('oculto');btnCorrer.classList.add('oculto');telaFinal.classList.remove('show');esconderPainelResposta();esconderSeta();}
 socket.on('connect',()=>socket.emit('getRooms'));
 socket.on('roomsUpdate',rooms=>{if(!roomsListEl)return;roomsListEl.innerHTML='';if(!rooms.length){roomsListEl.innerHTML='<div class="lobby-empty">Nenhuma sala disponível no momento</div>';return;}rooms.forEach(room=>{const div=document.createElement('div');div.className='room-item';div.innerHTML=`<div class="room-item-main"><div class="room-tier">Mesa competitiva</div><strong class="room-code">Sala ${room.code}</strong><div class="room-meta">${room.players}/4 jogadores <span class="room-live-dot"></span> Ao vivo</div></div><button class="join-room-btn">Entrar</button>`;div.querySelector('.join-room-btn').addEventListener('click',()=>joinRoomFromList(room.code));roomsListEl.appendChild(div);});});
