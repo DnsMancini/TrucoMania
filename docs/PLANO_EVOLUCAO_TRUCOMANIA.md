@@ -495,3 +495,13 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Cache do `socket-auth.js` atualizado para `v=2`.
 - [ ] Validar CI e Render; testar login persistido, renovação de token, lobby, criação/entrada de sala, mesa, saída voluntária e reconexão após queda de rede.
 - [ ] Source maps Firebase: avisos CSP não afetam autenticação; manter bloqueio e não liberar `www.gstatic.com` em `connect-src` sem necessidade funcional.
+
+
+## Auditoria de criação de sala — 29/12/2026
+
+- [x] Confirmado que o cliente envia o formato de payload aceito pelo evento `createRoom` do servidor.
+- [x] Identificado que eventos protegidos podiam permanecer indefinidamente na fila enquanto a sessão Firebase não fosse restaurada, mantendo o botão em “Conectando...”.
+- [x] Adicionado prazo de 15 segundos para eventos protegidos aguardando autenticação; ao expirar, o evento é removido da fila e o callback recebe erro, sem criar uma sala atrasada depois.
+- [x] Adicionada validação defensiva da resposta de criação: a interface só entra na sala quando o servidor retorna um `roomCode`.
+- [ ] Validar testes automatizados e confirmar o deploy de produção.
+- [ ] Testar no navegador a criação de sala com bots e sem bots, além de falha/atraso de autenticação.
