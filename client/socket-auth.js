@@ -92,15 +92,15 @@
     socket.__trucoAuthQueue = [];
     if (!queue.length) return;
 
-    if (!ok) {
-      queue.forEach(({ args }) => {
-        const callback = typeof args[args.length - 1] === 'function' ? args[args.length - 1] : null;
+    queue.forEach((entry) => {
+      if (entry.timeoutId) clearTimeout(entry.timeoutId);
+      if (!ok) {
+        const callback = typeof entry.args[entry.args.length - 1] === 'function' ? entry.args[entry.args.length - 1] : null;
         callback?.({ error: 'Sessão não autenticada. Faça login novamente.' });
-      });
-      return;
-    }
-
-    queue.forEach(({ args }) => socket.__trucoOriginalEmit(...args));
+        return;
+      }
+      socket.__trucoOriginalEmit(...entry.args);
+    });
   }
 
   function completeAuthentication(socket, reason) {
@@ -176,7 +176,22 @@
 
     socket.emit = function (eventName, ...eventArgs) {
       if (protectedEvents.has(eventName) && !socket.__trucoManiaAuthenticated) {
-        socket.__trucoAuthQueue.push({ eventName, args: [eventName, ...eventArgs] });
+        const queuedEvent = { eventName, args: [eventName, ...eventArgs], timeoutId: null };
+        socket.__trucoAuthQueue.push(queuedEvent);
+        // Uma sessão Firebase que não restaura não pode deixar o botão de
+        // criação/entrada preso para sempre. Remova apenas este evento da fila
+        // antes de devolver o erro, evitando que ele seja executado mais tarde.
+        queuedEvent.timeoutId = setTimeout(() => {
+          const queue = socket.__trucoAuthQueue || [];
+          const index = queue.indexOf(queuedEvent);
+          if (index < 0) return;
+          queue.splice(index, 1);
+          const callback = typeof eventArgs[eventArgs.length - 1] === 'function'
+            ? eventArgs[eventArgs.length - 1]
+            : null;
+          console.error('[SOCKET-AUTH] Tempo esgotado aguardando autenticação:', eventName);
+          callback?.({ error: 'Tempo esgotado ao validar sua sessão. Verifique sua conexão e tente novamente.' });
+        }, 15000);
         console.warn('[SOCKET-AUTH] Evento protegido aguardando autenticação:', eventName);
 
         // Se o socket ainda está conectando, o listener "connect" fará a
