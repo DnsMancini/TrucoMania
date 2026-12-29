@@ -19,6 +19,7 @@ test('primeiro clique seleciona e segundo clique solicita a jogada', () => {
   assert.match(events, /card\.classList\.add\('carta-selecionada'\)/);
   assert.match(events, /card\.setAttribute\('aria-pressed', 'true'\)/);
   assert.match(events, /card\.setAttribute\('aria-pressed', 'false'\)/);
+  assert.match(events, /card\.setAttribute\('aria-label', 'Carta encoberta'\)/);
 });
 
 test('pressão longa alterna carta encoberta e arraste só joga ao soltar na mesa', () => {
