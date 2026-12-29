@@ -4,3 +4,5 @@
 #btnSairSala .exit-room-mark svg{display:block!important;width:17px!important;height:17px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important}
 #btnSairSala:hover,#btnSairSala:focus-visible{opacity:1;border-color:rgba(240,213,138,.9)!important;background:linear-gradient(180deg,rgba(27,55,37,.96),rgba(9,26,16,.96))!important;outline:2px solid rgba(226,181,87,.22)!important;outline-offset:2px!important}
 #btnSairSala:active{transform:scale(.96)}#btnSairSala:disabled{opacity:.55;cursor:wait!important}
+
+#btnSairSala[hidden]{display:none!important;visibility:hidden!important;pointer-events:none!important}
