@@ -571,3 +571,14 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Regras Firestore e Storage aprovadas no Firebase Emulator (run `52596586099`).
 - [x] Deploy Render `dep-dcq0ji2rj3oc73a8uuj0` confirmado como **Live** no commit `4f6f685b`.
 - [ ] Inspecionar visualmente em desktop e celular se os três balões ficam acima do log e do painel de resposta sem cobrir os botões de decisão nem a tela final.
+
+
+### Artes oficiais nos botões de resposta ao Truco — 29/12/2026
+
+- [x] Reutilizar as imagens existentes em `docs/aceitar truco.png` e `docs/aceitar seis.png`, sem duplicar ou mover arquivos.
+- [x] O botão ACEITAR alterna para a arte “aceitar truco” quando a aposta pendente é TRUCO e para “aceitar seis” quando a aposta pendente é SEIS (retruco).
+- [x] Preservar a ação original `respondBet: accept`, o botão AUMENTAR e o botão CORRER; para apostas de NOVE/DOZE, manter o rótulo textual ACEITAR para não exibir uma arte com pontuação incorreta.
+- [x] Adicionar texto alternativo e rótulo acessível dinâmico, com fallback textual se não houver arte específica.
+- [x] Atualizar caches para `style.css?v=105`, `mesa-v2.css?v=34` e `game.js?v=33`; adicionar teste estrutural de assets, mapeamento e preservação da ação.
+- [ ] Executar suíte completa e Firebase Emulator; corrigir qualquer falha antes de encerrar a etapa.
+- [ ] Confirmar deploy Render Live e inspecionar visualmente os dois estados do botão em desktop e celular.
