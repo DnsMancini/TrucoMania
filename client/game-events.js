@@ -212,14 +212,7 @@
     });
   };
   const setRoomCode = code => { const normalized = normalizarCodigo(code); if (!normalized) return; roomCode = normalized; criarUI(); atualizarHint(); };
-  const originalEmit = socket.emit.bind(socket);
-  socket.emit = function (eventName, ...args) {
-    const last = args[args.length - 1];
-    if (typeof last === 'function' && ['createRoom', 'joinRoom', 'randomMatch'].includes(eventName)) {
-      args[args.length - 1] = function (res, ...rest) { if (res?.roomCode) setRoomCode(res.roomCode); return last.call(this, res, ...rest); };
-    }
-    return originalEmit(eventName, ...args);
-  };
+  window.trucoSetRoomCode = setRoomCode;
   socket.on('gameStateRestore', data => setRoomCode(data?.roomCode));
   socket.on('handStart', data => setRoomCode(data?.roomCode));
   socket.on('setStart', data => setRoomCode(data?.roomCode));
