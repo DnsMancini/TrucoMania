@@ -601,3 +601,8 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Cache atualizado para `leave-room.js?v=6`; teste estrutural de regressão incluído.
 - [ ] Executar suíte completa e Firebase Emulator; corrigir falhas encontradas.
 - [ ] Confirmar deploy Render Live e validar login, lobby, início de partida e saída da sala no navegador.
+
+
+- [x] 29/12/2026 — Correção complementar do botão Sair: causa identificada na cascata CSS (`display:inline-flex!important` sobrepondo o `display:none` inline). Adicionado seletor `#btnSairSala[hidden]` com ocultação prioritária; JavaScript sincroniza `hidden` e `display` com prioridade `important`. Cache de `btn-sair-sala.css` atualizado para v6 e `leave-room.js` para v7; teste de regressão ampliado.
+- [ ] Executar suíte completa e Firebase Emulator; corrigir eventuais falhas.
+- [ ] Confirmar deploy Render Live e validar que o botão não aparece no login/lobby e aparece durante partida.
