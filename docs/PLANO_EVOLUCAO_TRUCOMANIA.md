@@ -581,5 +581,5 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Adicionar texto alternativo e rótulo acessível dinâmico, com fallback textual se não houver arte específica.
 - [x] Atualizar caches para `style.css?v=106`, `mesa-v2.css?v=35` e `game.js?v=34`; adicionar teste estrutural de assets, mapeamento e preservação da ação.
 - [x] Auditoria após falha visual: removidos fundo verde, borda, sombra e dimensões fixas do botão quando a arte está ativa; a imagem passa a respeitar proporção intrínseca e tem fallback textual no erro de carregamento. URL versionada das duas artes atualizada para `v=2`.
-- [ ] Executar suíte completa e Firebase Emulator; corrigir qualquer falha antes de encerrar a etapa.
+- [ ] Corrigir o mapeamento da arte “aceitar seis”: exibi-la no botão de aumento para SEIS, preservando ACEITAR e CORRER.\n- [ ] Executar suíte completa e Firebase Emulator; corrigir qualquer falha antes de encerrar a etapa.
 - [ ] Confirmar deploy Render Live e inspecionar visualmente os dois estados do botão em desktop e celular.
