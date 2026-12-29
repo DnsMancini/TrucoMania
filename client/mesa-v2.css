@@ -796,14 +796,16 @@ html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 .name {
 /* Botões de ação no vão entre as cartas da mesa e a mão inferior. */
 @media (orientation: portrait) and (max-width: 700px) {
   html body #gameWrapper:not(.game-hidden) .game-button-truco,
-  html body #gameWrapper:not(.game-hidden) .game-button-correr {
+  html body #gameWrapper:not(.game-hidden) .game-button-correr,
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel {
     top: auto !important;
     bottom: calc(clamp(104px, 15vh, 132px) + var(--mv-b)) !important;
   }
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
   html body #gameWrapper:not(.game-hidden) .game-button-truco,
-  html body #gameWrapper:not(.game-hidden) .game-button-correr {
+  html body #gameWrapper:not(.game-hidden) .game-button-correr,
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel {
     top: auto !important;
     bottom: calc(clamp(58px, 14vh, 76px) + var(--mv-b)) !important;
   }
@@ -811,7 +813,36 @@ html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 .name {
 
 @media (min-width: 701px) and (orientation: landscape) and (min-height: 501px) {
   html body #gameWrapper:not(.game-hidden) .game-button-truco,
-  html body #gameWrapper:not(.game-hidden) .game-button-correr {
+  html body #gameWrapper:not(.game-hidden) .game-button-correr,
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel {
+    top: 78vh !important;
+    bottom: auto !important;
+  }
+}
+
+
+/* Todos os controles de aposta compartilham a mesma faixa vertical: TRUCO, CORRER e painel ACEITAR/AUMENTAR. */
+html body #gameWrapper:not(.game-hidden) #betResponsePanel {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%) !important;
+  margin: 0 !important;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel {
+    top: auto !important;
+    bottom: calc(clamp(104px, 15vh, 132px) + var(--mv-b)) !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (max-width: 900px) {
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel {
+    top: auto !important;
+    bottom: calc(clamp(58px, 14vh, 76px) + var(--mv-b)) !important;
+  }
+}
+@media (min-width: 701px) and (orientation: landscape) and (min-height: 501px) {
+  html body #gameWrapper:not(.game-hidden) #betResponsePanel {
     top: 78vh !important;
     bottom: auto !important;
   }
