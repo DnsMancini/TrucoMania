@@ -608,3 +608,7 @@ html body #gameWrapper:not(.game-hidden) .player .name:empty{
   padding:0!important;
   margin:0!important;
 }
+
+/* Última camada: o aviso da vez cobre visualmente a placa "Você", sem transparência. */
+html body #gameWrapper:not(.game-hidden) #myTurnBadge{z-index:60!important;isolation:isolate!important}
+html body #gameWrapper:not(.game-hidden) #myTurnBadge .my-turn-active{box-sizing:border-box!important;min-width:104px!important;min-height:27px!important;padding:5px 13px!important;border:1px solid #f0d58a!important;border-radius:999px!important;background:linear-gradient(180deg,#176b35 0%,#063d1d 100%)!important;background-color:#063d1d!important;box-shadow:0 4px 12px rgba(0,0,0,.72),0 0 0 2px rgba(5,20,10,.82),inset 0 1px rgba(255,255,255,.18)!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.6)!important;opacity:1!important}
