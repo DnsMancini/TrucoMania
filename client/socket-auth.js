@@ -134,11 +134,15 @@
       authStateObserverRegistered = true;
       authInstance.onAuthStateChanged((user) => {
         authStateInitialized = true;
-        authStateUser = user || null;
+        const activeUser = authInstance.currentUser || firebase.auth().currentUser;
+        // Um callback nulo atrasado não pode derrubar uma sessão que já foi
+        // restaurada/reativada pelo Firebase.
+        const resolvedUser = user || activeUser || null;
+        authStateUser = resolvedUser;
         const socket = currentSocket;
         if (!socket) return;
 
-        if (user) {
+        if (resolvedUser) {
           if (socket.connected) completeAuthentication(socket, 'estado de autenticação restaurado');
           else socket.connect();
           return;
@@ -149,12 +153,18 @@
         socket.__trucoRoomsLoadedUid = null;
         flushQueue(socket, false);
         if (socket.connected) socket.disconnect();
+        document.dispatchEvent(new CustomEvent('truco-auth-required', {
+          detail: { reason: 'firebase-session-missing' }
+        }));
       });
     }
 
     authInstance.onIdTokenChanged(async (user) => {
       const socket = currentSocket;
       if (!user) {
+        // Quando onAuthStateChanged existe, ele é a fonte única para decidir
+        // logout. onIdTokenChanged(null) pode chegar duplicado ou fora de ordem.
+        if (authStateObserverRegistered) return;
         if (!authStateInitialized) {
           console.info('[SOCKET-AUTH] Ignorando estado nulo inicial até confirmar a restauração Firebase.');
           return;
@@ -167,6 +177,9 @@
         // Só é logout depois de o observador de estado confirmar a inicialização.
         flushQueue(socket, false);
         if (socket.connected) socket.disconnect();
+        document.dispatchEvent(new CustomEvent('truco-auth-required', {
+          detail: { reason: 'firebase-session-missing' }
+        }));
         return;
       }
 
@@ -231,9 +244,20 @@
         }, 15000);
         console.warn('[SOCKET-AUTH] Evento protegido aguardando autenticação:', eventName);
 
-        // Se o socket ainda está conectando, o listener "connect" fará a
-        // autenticação e liberará a fila. Não descarte o evento prematuramente.
-        if (!socket.connected) return socket;
+        // Se o socket foi desconectado após uma falha anterior, reabra-o.
+        // O listener "connect" autenticará a sessão e liberará a fila.
+        if (!socket.connected) {
+          const activeUser = firebase.auth().currentUser;
+          if (authStateInitialized && !authStateUser && !activeUser) {
+            flushQueue(socket, false);
+            document.dispatchEvent(new CustomEvent('truco-auth-required', {
+              detail: { reason: 'protected-event-without-session' }
+            }));
+            return socket;
+          }
+          socket.connect();
+          return socket;
+        }
 
         completeAuthentication(socket, 'evento protegido');
         return socket;
