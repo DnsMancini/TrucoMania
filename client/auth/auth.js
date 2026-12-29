@@ -82,7 +82,7 @@ function forceShowLoginScreen() {
     if (lobby) {
       lobby.style.opacity = '1';
       lobby.style.display = 'none';
-      lobby.classList.add('game-hidden');
+      lobby.classList.remove('game-hidden');
     }
     if (gameWrapper) gameWrapper.classList.add('game-hidden');
     currentUserData = null;
@@ -326,8 +326,10 @@ function enterLobby() {
   }
 
   try {
+    const lobby = document.getElementById('lobby');
+    if (lobby) lobby.classList.remove('game-hidden');
     if (typeof authTransitions !== 'undefined') {
-      authTransitions.authToLobby(authOverlay, document.getElementById('lobby'));
+      authTransitions.authToLobby(authOverlay, lobby;
     } else {
       if (authOverlay) authOverlay.style.display = 'none';
       const lobby = document.getElementById('lobby');
