@@ -782,3 +782,9 @@ html body #gameWrapper:not(.game-hidden) #game #mao {
   bottom: 0 !important;
   transform: translate(-50%, 40%) !important;
 }
+
+
+/* Ao receber um Truco, oculta apenas o assento inferior (nome "Você" e avatar). */
+html body #gameWrapper.bet-response-active:not(.game-hidden) #p0 {
+  visibility: hidden !important;
+}
