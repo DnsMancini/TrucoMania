@@ -616,7 +616,7 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Adicionado cursor de interação, prevenção de seleção/arraste nativo do navegador e feedback visual dedicado durante o arraste.
 - [x] Ignorados cliques de botão secundário e ponteiros simultâneos; sincronizado aria-pressed ao selecionar, limpar seleção e virar a carta.
 - [x] Eliminado conflito entre pressão longa e arraste: depois de virar a carta, mover o ponteiro não inicia uma jogada acidental.
-- [x] Cache atualizado para game.js?v=36, game-events.js?v=9, mesa-v2.css?v=46 e style.css?v=114.
+- [x] Cache atualizado para game.js?v=36, game-events.js?v=10, mesa-v2.css?v=46 e style.css?v=114.
 - [ ] Criar/validar testes de regressão para clique, seleção, segundo clique, pressão longa, arraste, bloqueio fora da vez e Mão de Ferro.
 - [ ] Executar suíte completa e Firebase Emulator; corrigir falhas encontradas antes de avançar.
 - [ ] Confirmar Render Live e validar com mouse físico: hover nas três cartas, seleção individual, segundo clique, arraste para a mesa, clique direito, turno adversário, resposta ao Truco e Mão de Ferro.
