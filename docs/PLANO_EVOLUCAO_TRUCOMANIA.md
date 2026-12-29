@@ -525,3 +525,17 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Adicionados testes para reconexão de socket desconectado, callback nulo atrasado e tratamento de sessão ausente.
 - [ ] Validar a suíte automatizada completa: a execução anterior tinha 14 falhas, incluindo testes de autenticação desatualizados e testes visuais com versões antigas de CSS; corrigir todas as falhas confirmadas sem mascarar regressões.
 - [ ] Confirmar deploy Render Live e repetir no navegador: terminar partida, F5 no lobby, confirmar restauração do login e criar sala com um único clique.
+
+
+### Auditoria do primeiro clique após F5 em janela anônima — 29/12/2026
+
+- [x] Identificada duplicidade concreta: `client/game.js` registrava o clique de Criar Sala e `server/app.js` injetava um segundo script que sobrescrevia o manipulador, além de registrar outro `onAuthStateChanged` e repetir ouvintes Socket.IO.
+- [x] Removido o script legado injetado na resposta HTML. A rota inicial agora entrega apenas o HTML com metadados; não compete mais com os módulos do cliente.
+- [x] Centralizadas em `client/game.js` as ações de criar sala, entrar por código, partida aleatória e retorno à partida; o botão de criação bloqueia cliques duplicados e recupera o estado após a resposta.
+- [x] Padronizado o erro de sessão com código `AUTH_REQUIRED`; a interface não mostra alerta redundante quando a ação protegida exige autenticação.
+- [x] O servidor agora emite `authError` também quando uma ação protegida chega sem identidade válida, inclusive quando existe callback; a interface recebe o evento e encaminha ao login.
+- [x] Cache do `game.js` atualizado para `v=25`.
+- [x] Criado `tests/lobby-auth-flow.test.js` para impedir a volta da injeção duplicada, validar o único manipulador de Criar Sala e preservar o retorno à partida.
+- [ ] Executar a suíte completa e os testes Firebase no GitHub Actions; corrigir toda falha antes de considerar a auditoria concluída.
+- [ ] Confirmar deploy Render Live.
+- [ ] Validar no Chrome anônimo: terminar partida → F5 no lobby → clicar uma vez em Criar Sala. Confirmar que cria a sala no primeiro clique; se a sessão estiver realmente inválida, deve abrir o login sem alerta enganoso.
