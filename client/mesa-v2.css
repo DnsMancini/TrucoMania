@@ -596,3 +596,15 @@ html body #gameWrapper:not(.game-hidden) #p2.player.bot-image-seat .avatar img.b
     flex:0 0 192px!important;
   }
 }
+
+
+/* Não renderizar a placa dourada quando o assento ainda não tem nome. */
+html body #gameWrapper:not(.game-hidden) .player .name:empty{
+  display:none!important;
+  visibility:hidden!important;
+  border:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+}
