@@ -8,7 +8,8 @@
     panel.id = 'painelEventosPartida';
     panel.setAttribute('aria-live', 'polite');
     panel.innerHTML = '<button type="button" class="eventos-toggle" aria-expanded="false">LOG DE AÇÕES ▾</button><div class="eventos-partida-lista"></div><span id="gameEventsInitialized" hidden></span>';
-    document.body.appendChild(panel);
+    const gameWrapper=document.getElementById('gameWrapper');
+    (gameWrapper||document.body).appendChild(panel);
     const toggle = panel.querySelector('.eventos-toggle');
     toggle.addEventListener('click', () => {
       const open = panel.classList.toggle('eventos-abertos');
