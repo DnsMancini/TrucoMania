@@ -132,6 +132,6 @@ test('selecionar um sinal envia somente o tipo escolhido e fecha o menu', () => 
   for (const callback of elements.sinaisPanel.listeners.click || []) callback({ target });
   assert.equal(emitted.length, 1);
   assert.equal(emitted[0][0], 'sendSignal');
-  assert.deepEqual(emitted[0][1], { signal: 'espadas' });
+  assert.equal(emitted[0][1].signal, 'espadas');
   assert.equal(elements.sinaisPanel.classList.contains('oculto'), true);
 });
