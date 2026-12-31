@@ -6,6 +6,9 @@ if(!room?.game||room.status!=='playing')return callback?.({error:'Partida não e
 const senderIndex=room.players.findIndex(player=>player.id===socket.id);
 const sender=room.players[senderIndex];
 if(senderIndex<0||!sender||sender.isBot||sender.uid!==socket.user.uid)return callback?.({error:'Jogador inválido.'});
+const game=room.game;
+const controlsActive=(game.turnStage==='play'&&game.currentPlayer===senderIndex)||(game.turnStage==='respond'&&game.betState&&senderIndex%2===game.betState.responderTeam)||(game.turnStage==='mao11Decision'&&game.maoDe11&&!game.maoDe11DecisionMade&&senderIndex%2===game.maoDe11Team);
+if(!controlsActive)return callback?.({error:'Sinais disponíveis somente quando seus controles estão ativos.'});
 const partner=room.players[(senderIndex+2)%4];
 const data={signal:payload.signal,senderIndex};
 socket.emit('privateSignal',data);

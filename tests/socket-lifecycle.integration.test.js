@@ -396,6 +396,13 @@ test('sinais privados chegam somente ao remetente e ao parceiro humano, respeita
 
   for (let senderIndex = 0; senderIndex < 4; senderIndex++) {
     for (const socket of sockets) socket.outgoing.length = 0;
+    room.game.turnStage = 'play';
+    room.game.currentPlayer = (senderIndex + 1) % 4;
+    const blocked = await callbackEvent(sockets[senderIndex], 'sendSignal', { signal: 'copas' });
+    assert.ok(blocked.error, 'não envia sinal fora dos próprios controles');
+    assert.equal(sockets.every(socket => !socket.outgoing.some(item => item.event === 'privateSignal')), true);
+    for (const socket of sockets) socket.outgoing.length = 0;
+    room.game.currentPlayer = senderIndex;
     const result = await callbackEvent(sockets[senderIndex], 'sendSignal', { signal: 'copas' });
     assert.equal(result.ok, true);
     const partnerIndex = (senderIndex + 2) % 4;
@@ -406,6 +413,22 @@ test('sinais privados chegam somente ao remetente e ao parceiro humano, respeita
       assert.deepEqual(signal.data, { signal: 'copas', senderIndex });
     }
   }
+
+  room.game.turnStage = 'respond';
+  room.game.betState = { responderTeam: 1 };
+  for (const socket of sockets) socket.outgoing.length = 0;
+  const responseSignal = await callbackEvent(sockets[1], 'sendSignal', { signal: 'ouros' });
+  assert.equal(responseSignal.ok, true, 'sinais também funcionam durante a resposta ao Truco');
+  assert.deepEqual(sockets.map(socket => socket.outgoing.some(item => item.event === 'privateSignal')), [false, true, false, true]);
+
+  room.game.turnStage = 'mao11Decision';
+  room.game.maoDe11 = true;
+  room.game.maoDe11DecisionMade = false;
+  room.game.maoDe11Team = 0;
+  for (const socket of sockets) socket.outgoing.length = 0;
+  const mao11Signal = await callbackEvent(sockets[0], 'sendSignal', { signal: 'tres' });
+  assert.equal(mao11Signal.ok, true, 'sinais também funcionam durante a decisão da Mão de 11');
+  assert.deepEqual(sockets.map(socket => socket.outgoing.some(item => item.event === 'privateSignal')), [true, false, true, false]);
 
   for (const socket of sockets) socket.outgoing.length = 0;
   const invalid = await callbackEvent(sockets[0], 'sendSignal', { signal: 'mensagem-livre' });

@@ -114,3 +114,9 @@ test('menu fecha ao clicar fora, pressionar Esc ou perder os controles', () => {
 test('implementação de sinais não instala MutationObserver', () => {
   assert.doesNotMatch(source, /MutationObserver/);
 });
+
+
+test('botão de sinais acompanha controles da vez e não herda turno antigo durante resposta', () => {
+  const game = fs.readFileSync(path.join(__dirname, '..', 'client', 'game.js'), 'utf8');
+  assert.match(game, /isMaoDe11Decision\|\|\(aguardandoResposta\?isRespondingToBet:isMyTurn\)/);
+});
