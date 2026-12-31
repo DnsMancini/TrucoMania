@@ -367,3 +367,57 @@ test('mesma conta não pode entrar em duas salas diferentes', async () => {
   rooms.delete(publicRoom.roomCode);
   rooms.delete(privateRoom.roomCode);
 });
+
+
+test('sinais privados chegam somente ao remetente e ao parceiro humano, respeitando todos os assentos', async () => {
+  const io = new FakeIO();
+  handleSocket(io);
+  const sockets = [];
+  for (let i = 0; i < 4; i++) {
+    const socket = new FakeSocket('signal-socket-' + i);
+    io.connect(socket);
+    const auth = await callbackEvent(socket, 'authenticate', 'token-signal-user-' + i);
+    assert.equal(auth.ok, true);
+    sockets.push(socket);
+  }
+  const created = await callbackEvent(sockets[0], 'createRoom', {
+    playerName: 'Sinal 0', options: { fillWithBots: false, visibility: 'private' }
+  });
+  assert.equal(created.ok, true);
+  const roomCode = created.roomCode;
+  for (let i = 1; i < 4; i++) {
+    const joined = await callbackEvent(sockets[i], 'joinRoom', { roomCode, playerName: 'Sinal ' + i });
+    assert.equal(joined.ok, true);
+  }
+  const room = rooms.get(roomCode);
+  assert.ok(room?.game);
+  assert.equal(room.players.length, 4);
+  assert.equal(room.players.every(player => !player.isBot && player.online), true);
+
+  for (let senderIndex = 0; senderIndex < 4; senderIndex++) {
+    for (const socket of sockets) socket.outgoing.length = 0;
+    const result = await callbackEvent(sockets[senderIndex], 'sendSignal', { signal: 'copas' });
+    assert.equal(result.ok, true);
+    const partnerIndex = (senderIndex + 2) % 4;
+    const recipients = sockets.map(socket => socket.outgoing.some(item => item.event === 'privateSignal'));
+    assert.deepEqual(recipients, sockets.map((_, index) => index === senderIndex || index === partnerIndex));
+    for (const index of [senderIndex, partnerIndex]) {
+      const signal = sockets[index].last('privateSignal');
+      assert.deepEqual(signal.data, { signal: 'copas', senderIndex });
+    }
+  }
+
+  for (const socket of sockets) socket.outgoing.length = 0;
+  const invalid = await callbackEvent(sockets[0], 'sendSignal', { signal: 'mensagem-livre' });
+  assert.equal(invalid.ok, undefined);
+  assert.ok(invalid.error);
+  assert.equal(sockets.every(socket => !socket.outgoing.some(item => item.event === 'privateSignal')), true);
+  assert.equal(Object.prototype.hasOwnProperty.call(room, 'signals'), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(room, 'privateSignals'), false);
+
+  for (const timer of room.offlineTimers.values()) clearTimeout(timer);
+  room.offlineTimers.clear();
+  room.game?.cancelTimers?.();
+  if (room.game?.offlineActionTimer) clearTimeout(room.game.offlineActionTimer);
+  rooms.delete(roomCode);
+});
