@@ -4,7 +4,6 @@
   const socket = window.trucoSocket;
   const wrapper = document.getElementById('gameWrapper');
   const runButton = document.getElementById('btnCorrer');
-  const responsePanel = document.getElementById('betResponsePanel');
   const signalButton = document.getElementById('btnSinais');
   const signalPanel = document.getElementById('painelSinais');
   const SIGNAL_ASSETS = Object.freeze({
@@ -29,6 +28,7 @@
 
   function controlsAvailable() {
     if (wrapper.classList.contains('game-hidden')) return false;
+    const responsePanel = document.getElementById('betResponsePanel');
     return elementVisible(runButton) || elementVisible(responsePanel);
   }
 
