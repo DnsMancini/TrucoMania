@@ -901,3 +901,15 @@ html body #gameWrapper:not(.game-hidden) #mao .playerCard.carta-arrastando {
   filter: brightness(1.12) drop-shadow(0 12px 10px rgba(0,0,0,.65)) !important;
   transform: translateY(-24px) scale(1.06) !important;
 }
+
+
+/* Carta encoberta pelo jogador: o elemento continua com a dimensão da carta,
+   mas sua face branca é substituída pelo verso oficial do baralho. */
+html body #gameWrapper:not(.game-hidden) #mao .playerCard.virada {
+  background: #8b1725 url("/docs/fundo.png?v=5") center / 100% 100% no-repeat !important;
+  background-color: #8b1725 !important;
+  background-image: url("/docs/fundo.png?v=5") !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
