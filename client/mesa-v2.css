@@ -985,3 +985,52 @@ html body #gameWrapper:not(.game-hidden) #mesaCartas .cartaMesa > .carta.virada 
     bottom: calc(var(--mv-b) + 112px) !important;
   }
 }
+
+
+/* Arte original recortada de docs/botao truco correr.png: manter os controles e eventos existentes. */
+html body #gameWrapper:not(.game-hidden) .game-button {
+  width: clamp(160px, 15.3vw, 205px) !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 535 / 235 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+html body #gameWrapper:not(.game-hidden) .game-button .game-button-art {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  html body #gameWrapper:not(.game-hidden) .game-button {
+    width: min(42vw, 190px) !important;
+    height: auto !important;
+    aspect-ratio: 535 / 235 !important;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  html body #gameWrapper:not(.game-hidden) .game-button {
+    width: clamp(118px, 17vw, 150px) !important;
+    height: auto !important;
+    aspect-ratio: 535 / 235 !important;
+  }
+}
+@media (min-width: 701px) and (orientation: landscape) and (min-height: 501px) {
+  html body #gameWrapper:not(.game-hidden) .game-button {
+    width: 205px !important;
+    height: auto !important;
+    aspect-ratio: 535 / 235 !important;
+  }
+  html body #gameWrapper:not(.game-hidden) #btnSinais {
+    right: calc(50% - 265px + 205px + 8px) !important;
+  }
+}
