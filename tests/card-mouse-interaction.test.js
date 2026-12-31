@@ -19,7 +19,11 @@ test('primeiro clique seleciona e segundo clique solicita a jogada', () => {
   assert.match(events, /card\.classList\.add\('carta-selecionada'\)/);
   assert.match(events, /card\.setAttribute\('aria-pressed', 'true'\)/);
   assert.match(events, /card\.setAttribute\('aria-pressed', 'false'\)/);
-  assert.match(events, /card\.setAttribute\('aria-label', 'Carta encoberta'\)/);\n  assert.match(events, /card\.classList\.toggle\('virada'\)/);\n  assert.match(events, /if \(hidden\) card\.innerHTML = ''/);\n  const css = read('client/mesa-v2.css');\n  assert.match(css, /\.playerCard\.virada\s*\{[^}]*background-image:\s*url\("\\/docs\\/fundo\.png\\?v=5"\)/s);
+  assert.match(events, /card\.setAttribute\('aria-label', 'Carta encoberta'\)/);
+  assert.match(events, /card\.classList\.toggle\('virada'\)/);
+  assert.match(events, /if \(hidden\) card\.innerHTML = ''/);
+  const css = read('client/mesa-v2.css');
+  assert.match(css, /\.playerCard\.virada\s*\{[^}]*background-image:\s*url\("\\/docs\\/fundo\.png\\?v=5"\)/s);
 });
 
 test('pressão longa alterna carta encoberta e arraste só joga ao soltar na mesa', () => {
