@@ -938,3 +938,50 @@ html body #gameWrapper:not(.game-hidden) #mesaCartas .cartaMesa > .carta.virada 
 @media(orientation:landscape) and (max-height:500px){#gameWrapper:not(.game-hidden) #btnSinais{bottom:8px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}#gameWrapper:not(.game-hidden) #sinaisPanel{bottom:60px!important;width:min(90vw,310px)!important;padding:6px!important;gap:5px!important}#gameWrapper:not(.game-hidden) #sinaisPanel .signal-option{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}}
 @media(orientation:portrait) and (max-width:700px){#gameWrapper:not(.game-hidden) #btnSinais{bottom:calc(var(--mv-b) + 5px)!important;width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}#gameWrapper:not(.game-hidden) #sinaisPanel{bottom:calc(var(--mv-b) + 58px)!important;width:min(90vw,300px)!important;padding:7px!important;gap:5px!important}#gameWrapper:not(.game-hidden) #sinaisPanel .signal-option{width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important}#gameWrapper:not(.game-hidden).bet-response-active #sinaisPanel{bottom:calc(var(--mv-b) + 112px)!important}}
 @media(orientation:landscape) and (max-height:500px){#gameWrapper:not(.game-hidden).bet-response-active #sinaisPanel{bottom:112px!important}}
+
+
+/* Posiciona Sinais ao lado de Correr, nunca no centro da mesa. */
+#gameWrapper:not(.game-hidden) #btnSinais {
+  position: fixed !important;
+  left: auto !important;
+  right: calc(50% - 230px + 218px) !important;
+  bottom: 164px !important;
+  top: auto !important;
+  transform: none !important;
+  z-index: 72 !important;
+}
+#gameWrapper:not(.game-hidden) #sinaisPanel {
+  left: auto !important;
+  right: calc(50% - 230px + 218px - 141px) !important;
+  bottom: 230px !important;
+  top: auto !important;
+  transform: none !important;
+}
+@media (min-width: 701px) and (orientation: landscape) and (max-height: 500px) {
+  #gameWrapper:not(.game-hidden) #btnSinais {
+    right: calc(50% - 180px + clamp(118px, 17vw, 150px) + 8px) !important;
+    bottom: 8px !important;
+  }
+  #gameWrapper:not(.game-hidden) #sinaisPanel {
+    right: calc(50% - 180px + clamp(118px, 17vw, 150px) + 8px - 141px) !important;
+    bottom: 60px !important;
+  }
+}
+@media (orientation: portrait) and (max-width: 700px) {
+  #gameWrapper:not(.game-hidden) #btnSinais {
+    right: calc(var(--mv-r) + 5px + min(42vw, 190px) + 8px) !important;
+    bottom: calc(var(--mv-b) + 5px) !important;
+    width: 46px !important;
+    height: 46px !important;
+    min-width: 46px !important;
+    min-height: 46px !important;
+  }
+  #gameWrapper:not(.game-hidden) #sinaisPanel {
+    right: calc(var(--mv-r) + 5px + min(42vw, 190px) + 8px - 127px) !important;
+    bottom: calc(var(--mv-b) + 58px) !important;
+    width: min(90vw, 300px) !important;
+  }
+  #gameWrapper:not(.game-hidden).bet-response-active #sinaisPanel {
+    bottom: calc(var(--mv-b) + 112px) !important;
+  }
+}
