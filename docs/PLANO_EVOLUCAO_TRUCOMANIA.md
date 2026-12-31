@@ -621,3 +621,12 @@ Adicionar uma entrada ao concluir cada tarefa ou revisão importante:
 - [x] Suíte automatizada concluída: 179 testes aprovados, 0 falhas. Firebase Emulator também aprovado.
 - [x] Deploy Render confirmado como Live no commit b84d52215f4d889801009fa57a0149e06ddfd6b6.
 - [ ] Validação física com mouse no navegador: hover nas três cartas, seleção individual, segundo clique, arraste para a mesa, clique direito, turno adversário, resposta ao Truco e Mão de Ferro.\n\n### Correção do virar/encobrir carta e fundo branco — 31/12/2026\n\n- [x] Auditoria confirmou que o gesto de pressão longa alternava a classe `.virada` e apagava o conteúdo HTML da face, mas o CSS da mão mantinha `background:#fbf8ef`; por isso a carta ficava branca em vez de mostrar o verso.\n- [x] Adicionado estilo prioritário para `.playerCard.virada` com o asset original `/docs/fundo.png?v=5`, cobrindo a superfície branca sem alterar tamanho, proporção, posição ou comportamento de seleção. Ao desvirar, a classe sai e a face salva é restaurada.\n- [x] Cache de `mesa-v2.css` atualizado para v47; teste estrutural cobre classe de virada e imagem de verso.\n- [ ] Executar CI, Firebase Emulator e confirmar Render Live.\n- [ ] Validar com mouse físico: pressionar 900 ms para encobrir, confirmar verso (sem branco), pressionar novamente para mostrar a face e depois jogar a carta.
+
+
+### Correção complementar do verso branco nas cartas já jogadas na mesa — 31/12/2026
+
+- [x] Identificada a diferença estrutural: cartas na mão são `.playerCard`, enquanto cartas jogadas usam `.cartaMesa` com um elemento interno `.carta.virada`; a regra anterior só cobria a mão.
+- [x] Aplicada a arte original `/docs/fundo.png?v=6` também ao elemento interno de cartas encobertas na mesa, mantendo face descoberta e dimensões/posicionamento intactos.
+- [x] Cache de CSS atualizado para `mesa-v2.css?v=48`.
+- [ ] CI, Firebase Emulator e deploy Render Live pendentes de confirmação.
+- [ ] Validar no navegador: encobrir na mão, jogar encoberta e confirmar que o verso permanece visível na mesa.
