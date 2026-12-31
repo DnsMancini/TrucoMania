@@ -913,3 +913,14 @@ html body #gameWrapper:not(.game-hidden) #mao .playerCard.virada {
   background-size: 100% 100% !important;
   background-repeat: no-repeat !important;
 }
+
+
+/* Carta encoberta já jogada na mesa: aplicar o verso ao elemento interno .carta.virada. */
+html body #gameWrapper:not(.game-hidden) #mesaCartas .cartaMesa > .carta.virada {
+  background: #8b1725 url("/docs/fundo.png?v=6") center / 100% 100% no-repeat !important;
+  background-color: #8b1725 !important;
+  background-image: url("/docs/fundo.png?v=6") !important;
+  background-position: center !important;
+  background-size: 100% 100% !important;
+  background-repeat: no-repeat !important;
+}
