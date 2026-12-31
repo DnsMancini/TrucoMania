@@ -54,14 +54,15 @@ function loadSignals({ withDom = false } = {}) {
     createElement() { return createElement(); },
     addEventListener(name, callback) { (documentListeners[name] ||= []).push(callback); }
   };
-  const socket = { on(name, callback) { handlers[name] = callback; }, emit() {} };
+  const emitted = [];
+  const socket = { on(name, callback) { handlers[name] = callback; }, emit(...args) { emitted.push(args); } };
   const window = {
     myPlayerIndex: 0, trucoSocket: socket,
     setTimeout(callback, delay) { const id = nextTimer++; timers.set(id, { callback, delay }); return id; },
     clearTimeout(id) { cleared.push(id); timers.delete(id); }
   };
   vm.runInNewContext(source, { window, document, console });
-  return { window, document, elements, handlers, timers, cleared, documentListeners, body };
+  return { window, document, elements, handlers, timers, cleared, documentListeners, body, emitted };
 }
 
 test('rotação posiciona cada assento corretamente para os quatro jogadores locais', () => {
@@ -119,4 +120,18 @@ test('implementação de sinais não instala MutationObserver', () => {
 test('botão de sinais acompanha controles da vez e não herda turno antigo durante resposta', () => {
   const game = fs.readFileSync(path.join(__dirname, '..', 'client', 'game.js'), 'utf8');
   assert.match(game, /isMaoDe11Decision\|\|\(aguardandoResposta\?isRespondingToBet:isMyTurn\)/);
+});
+
+
+test('selecionar um sinal envia somente o tipo escolhido e fecha o menu', () => {
+  const { window, elements, emitted } = loadSignals({ withDom: true });
+  window.trucoSignals.setControlsAvailable(true);
+  elements.btnSinais.click();
+  const option = { dataset: { sinal: 'espadas' } };
+  const target = { closest(selector) { return selector === '[data-sinal]' ? option : null; } };
+  for (const callback of elements.sinaisPanel.listeners.click || []) callback({ target });
+  assert.equal(emitted.length, 1);
+  assert.equal(emitted[0][0], 'sendSignal');
+  assert.deepEqual(emitted[0][1], { signal: 'espadas' });
+  assert.equal(elements.sinaisPanel.classList.contains('oculto'), true);
 });

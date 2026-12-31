@@ -435,6 +435,20 @@ test('sinais privados chegam somente ao remetente e ao parceiro humano, respeita
   assert.equal(invalid.ok, undefined);
   assert.ok(invalid.error);
   assert.equal(sockets.every(socket => !socket.outgoing.some(item => item.event === 'privateSignal')), true);
+
+  const humanPartner = room.players[2];
+  room.players[2] = { ...humanPartner, isBot: true };
+  room.game.turnStage = 'play';
+  room.game.currentPlayer = 0;
+  for (const socket of sockets) socket.outgoing.length = 0;
+  const botPartnerSignal = await callbackEvent(sockets[0], 'sendSignal', { signal: 'zap' });
+  assert.equal(botPartnerSignal.ok, true);
+  assert.equal(sockets[0].last('privateSignal')?.data.signal, 'zap');
+  assert.equal(sockets[2].last('privateSignal'), undefined, 'parceiro bot não recebe sinais');
+  assert.equal(sockets[1].last('privateSignal'), undefined);
+  assert.equal(sockets[3].last('privateSignal'), undefined);
+  room.players[2] = humanPartner;
+
   assert.equal(Object.prototype.hasOwnProperty.call(room, 'signals'), false);
   assert.equal(Object.prototype.hasOwnProperty.call(room, 'privateSignals'), false);
 
